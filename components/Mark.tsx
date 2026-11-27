@@ -1,24 +1,51 @@
-/** Interim mark: a 3×3 pixel tile from the mosaic palette. Replace with the real vector mark from Figma. */
-export default function Mark({ size = 28 }: { size?: number }) {
-  const c = ['#A6E890', '#D3F2CB', '#8FCFE8', '#D3F2CB', '#1E4A2A', '#A6E890', '#8FCFE8', '#A6E890', '#DCF4FC'];
+'use client';
+import { useId } from 'react';
+import { MARK_GRADIENT as G, MARK_PATH, WORD_PATHS } from '@/lib/logo';
+
+/** The Breathe ESG mark. Brand gradient by default; pass `mono` for a one-colour version. */
+export default function Mark({ size = 28, mono }: { size?: number; mono?: string }) {
+  const id = useId().replace(/:/g, '');
   return (
-    <svg width={size} height={size} viewBox="0 0 3 3" aria-label="Breathe ESG mark (placeholder)" role="img" style={{ borderRadius: size / 7, flexShrink: 0 }}>
-      {c.map((f, i) => <rect key={i} x={i % 3} y={Math.floor(i / 3)} width="1.02" height="1.02" fill={f} />)}
+    <svg width={(size * 85) / 88} height={size} viewBox="0 0 85 88" aria-label="Breathe ESG" role="img" style={{ flexShrink: 0, display: 'block' }}>
+      {!mono && (
+        <defs>
+          <linearGradient id={id} x1={G.x1} y1={G.y1} x2={G.x2} y2={G.y2} gradientUnits="userSpaceOnUse">
+            <stop stopColor={G.from} />
+            <stop offset="1" stopColor={G.to} />
+          </linearGradient>
+        </defs>
+      )}
+      <path d={MARK_PATH} fill={mono ?? `url(#${id})`} />
     </svg>
   );
 }
 
+/** The wordmark alone. `size` is the cap height in px. */
 export function Wordmark({ color = 'currentColor', size = 20 }: { color?: string; size?: number }) {
+  const h = (size * 58) / 54.7;
   return (
-    <span style={{ color, fontSize: size, fontWeight: 600, letterSpacing: '0.04em', lineHeight: 1, whiteSpace: 'nowrap' }}>BREATHE ESG</span>
+    <svg width={(h * 583) / 58} height={h} viewBox="99 14 583 58" aria-label="Breathe ESG" role="img" style={{ display: 'block', flexShrink: 0 }}>
+      {WORD_PATHS.map((d) => <path key={d.slice(0, 24)} d={d} fill={color} />)}
+    </svg>
   );
 }
 
-export function Lockup({ color = 'currentColor', size = 20 }: { color?: string; size?: number }) {
+/** The primary logo: mark and wordmark, exactly as drawn in the official file. `size` is the cap height of the wordmark. */
+export function Lockup({ color = 'currentColor', size = 20, mono }: { color?: string; size?: number; mono?: boolean }) {
+  const id = useId().replace(/:/g, '');
+  const h = (size * 88) / 54.7;
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.45 }}>
-      <Mark size={size * 1.15} />
-      <Wordmark color={color} size={size} />
-    </span>
+    <svg width={(h * 681) / 88} height={h} viewBox="0 0 681 88" aria-label="Breathe ESG" role="img" style={{ display: 'block', flexShrink: 0 }}>
+      {!mono && (
+        <defs>
+          <linearGradient id={id} x1={G.x1} y1={G.y1} x2={G.x2} y2={G.y2} gradientUnits="userSpaceOnUse">
+            <stop stopColor={G.from} />
+            <stop offset="1" stopColor={G.to} />
+          </linearGradient>
+        </defs>
+      )}
+      <path d={MARK_PATH} fill={mono ? color : `url(#${id})`} />
+      {WORD_PATHS.map((d) => <path key={d.slice(0, 24)} d={d} fill={color} />)}
+    </svg>
   );
 }

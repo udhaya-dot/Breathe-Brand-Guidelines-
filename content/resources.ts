@@ -15,7 +15,9 @@ const page: Page = {
         {
           type: 'downloads',
           files: [
-            { name: 'Logo suite', kind: 'SVG, PNG', note: 'Coming soon' },
+            { name: 'Logo: primary', kind: 'SVG', href: '/files/logo/breathe-esg-logo.svg' },
+            { name: 'Logo: for dark grounds', kind: 'SVG', href: '/files/logo/breathe-esg-logo-white.svg' },
+            { name: 'Logo: mark', kind: 'SVG', href: '/files/logo/breathe-esg-mark.svg' },
             { name: 'Colour palette', kind: 'CSS, JSON', href: '/files/breathe-palette.json' },
             { name: 'Geist', kind: 'Google Fonts', href: 'https://fonts.google.com/specimen/Geist' },
             { name: 'Geist Mono', kind: 'Google Fonts', href: 'https://fonts.google.com/specimen/Geist+Mono' },

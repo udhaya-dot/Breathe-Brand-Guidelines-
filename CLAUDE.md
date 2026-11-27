@@ -33,5 +33,14 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 - British spelling, sentence case. INARA always in capitals.
 - Untitled UI icons are shown, never offered for download (licence).
 
+## Logo
+Real vector logo from breatheesg.com is in `public/files/logo/` (colour, black, white, mark, wordmark) and as paths in `lib/logo.ts`; `components/Mark.tsx` renders it (Mark, Wordmark, Lockup). Mark gradient #00AEEF to #39B54A. Never redraw it.
+
+## Cover image (Introduction)
+Set `COVER_IMAGE` (and optionally `COVER_IMAGE_MOBILE`) in `lib/brand.ts` to the Cloudinary URL. The image fills the cover with object-fit: cover.
+- Desktop artwork: 2400 × 1800 (4:3). Keep the bottom-left ~65% width × 40% height calm and light (the "Brand Guidelines" title sits there in Ink) and the top 120px calm (logo left, date right). On wide screens the top and bottom crop by up to ~15%; on 1280px screens the sides crop slightly. Keep key shapes inside the middle 70%.
+- Mobile artwork (optional): 1080 × 1920 (9:16), same calm zones.
+- Export as WebP or high-quality JPG, under 500 KB. With Cloudinary add `f_auto,q_auto` to the URL.
+
 ## Waiting on assets (placeholders today)
-Vector logo (current mark is a temporary 3×3 pixel tile), final palette, photos, application mockups, icon artwork, deck template, social kit, contact for the Contact section.
+Cover image, final palette, photos, application mockups, icon artwork, deck template, social kit, contact for the Contact section.

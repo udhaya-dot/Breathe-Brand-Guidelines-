@@ -187,9 +187,10 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
             return (
               <div key={m} className="tile surface" style={{ aspectRatio: '4/3', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: i === 4 ? undefined : '#fff' }}>
                 {i === 4 && <div style={{ position: 'absolute', inset: 0 }}><Mosaic tone="mixed" seed="busy" cols={12} rows={9} cluster={false} /></div>}
-                <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 8, ...t[i] }}>
-                  <Mark size={20} />
-                  <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: '0.04em', color: (t[i].color as string) ?? COLORS.ink.hex, fontFamily: t[i].fontFamily }}>BREATHE ESG</span>
+                <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 8, ...t[i], color: undefined, fontFamily: undefined }}>
+                  {i === 5 ? (
+                    <><Mark size={22} /><span style={{ fontSize: 19, letterSpacing: '0.02em', color: COLORS.ink.hex, fontFamily: 'Georgia, serif' }}>BREATHE ESG</span></>
+                  ) : <Lockup size={14} color={(t[i].color as string) ?? COLORS.ink.hex} />}
                 </span>
                 <svg style={{ position: 'absolute', inset: 0 }} width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100"><line x1="0" y1="100" x2="100" y2="0" stroke="#C0392B" strokeOpacity=".55" strokeWidth=".5" vectorEffect="non-scaling-stroke" /></svg>
                 <span style={{ position: 'absolute', left: 16, bottom: 12, fontSize: 12.5, color: 'var(--ink-3)', background: i === 4 ? 'rgba(255,255,255,.85)' : undefined, padding: i === 4 ? '2px 6px' : 0, borderRadius: 4 }}>{m}</span>
@@ -198,11 +199,25 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
           })}
         </div>
       );
+    case 'logo-construction':
+      return (
+        <div className="bento cols-1">
+          <div className="surface" style={{ aspectRatio: '16/7', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+            <div style={{ position: 'relative' }}>
+              <Lockup size={72} color={COLORS.ink.hex} />
+              {[0, 1].map((n) => <span key={n} style={{ position: 'absolute', left: -60, right: -60, height: 1, background: 'rgba(0,174,239,.45)', top: n ? `${(69.71 / 88) * 100}%` : `${(15.79 / 88) * 100}%` }} />)}
+              <span className="mono" style={{ position: 'absolute', right: -60, top: `calc(${(15.79 / 88) * 100}% - 18px)`, fontSize: 11, color: 'var(--ink-3)' }}>cap height</span>
+              <span className="mono" style={{ position: 'absolute', right: -60, top: `calc(${(69.71 / 88) * 100}% + 4px)`, fontSize: 11, color: 'var(--ink-3)' }}>baseline</span>
+            </div>
+            <span className="slot-label">Mark and wordmark, from the official file</span>
+          </div>
+        </div>
+      );
     case 'clearspace':
       return (
         <div className="bento cols-1">
           <div className="surface" style={{ aspectRatio: '16/7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ position: 'relative', padding: 40, outline: '1px dashed rgba(17,17,17,.25)', background: 'repeating-linear-gradient(45deg, rgba(166,232,144,.18) 0 6px, transparent 6px 12px)' }}>
+            <div style={{ position: 'relative', padding: 32, outline: '1px dashed rgba(17,17,17,.25)', background: 'repeating-linear-gradient(45deg, rgba(0,174,239,.12) 0 6px, transparent 6px 12px)' }}>
               <div style={{ background: '#fff', padding: 0 }}><Lockup size={40} color={COLORS.ink.hex} /></div>
               {['top', 'bottom', 'left', 'right'].map((s) => (
                 <span key={s} className="mono" style={{ position: 'absolute', fontSize: 11, color: 'var(--ink-3)', ...(s === 'top' ? { top: 12, left: '50%', transform: 'translateX(-50%)' } : s === 'bottom' ? { bottom: 12, left: '50%', transform: 'translateX(-50%)' } : s === 'left' ? { left: 10, top: '50%', transform: 'translateY(-50%)' } : { right: 10, top: '50%', transform: 'translateY(-50%)' }) }}>x</span>
@@ -366,26 +381,28 @@ function TypeTester({ sample }: { sample: string }) {
 }
 
 function LogoTiles() {
-  const [mode, setMode] = useState<Record<string, 'Colour' | 'Ink' | 'Paper'>>({});
+  type Mode = 'Colour' | 'Black' | 'White';
+  const [mode, setMode] = useState<Record<string, Mode>>({});
+  const base = '/files/logo/';
   const tiles = [
-    { k: 'primary', label: 'Primary logo', span: 2, render: (c: string) => <Lockup color={c} size={44} /> },
-    { k: 'mark', label: 'Mark', span: 1, render: () => <Mark size={96} /> },
-    { k: 'word', label: 'Wordmark', span: 1, render: (c: string) => <Wordmark color={c} size={30} /> },
+    { k: 'primary', label: 'Primary logo', span: 2, file: { Colour: 'breathe-esg-logo.svg', Black: 'breathe-esg-logo-black.svg', White: 'breathe-esg-logo-mono-white.svg' }, render: (c: string, m: Mode) => <Lockup color={c} size={44} mono={m !== 'Colour'} /> },
+    { k: 'mark', label: 'Mark', span: 1, file: { Colour: 'breathe-esg-mark.svg', Black: 'breathe-esg-mark-black.svg', White: 'breathe-esg-mark-white.svg' }, render: (c: string, m: Mode) => <Mark size={96} mono={m === 'Colour' ? undefined : c} /> },
+    { k: 'word', label: 'Wordmark', span: 1, file: { Colour: 'breathe-esg-wordmark-black.svg', Black: 'breathe-esg-wordmark-black.svg', White: 'breathe-esg-wordmark-white.svg' }, render: (c: string) => <Wordmark color={c} size={30} /> },
   ];
   return (
     <div className="bento" style={{ gridTemplateColumns: '1fr 1fr' }}>
       {tiles.map((t) => {
         const m = mode[t.k] ?? 'Colour';
-        const bg = m === 'Paper' ? COLORS.night.hex : '#fff';
-        const fg = m === 'Paper' ? '#fff' : COLORS.ink.hex;
+        const bg = m === 'White' ? COLORS.night.hex : '#fff';
+        const fg = m === 'White' ? '#fff' : COLORS.ink.hex;
         return (
-          <div key={t.k} className="slot" style={{ gridColumn: `span ${t.span}`, background: bg, aspectRatio: t.span === 2 ? '16/6' : '4/3', alignItems: 'center', justifyContent: 'center', transition: 'background-color .25s var(--ease-arrive)' }}>
+          <div key={t.k} className="slot logo-tile" style={{ gridColumn: `span ${t.span}`, background: bg, aspectRatio: t.span === 2 ? '16/6' : '4/3', alignItems: 'center', justifyContent: 'center', transition: 'background-color .25s var(--ease-arrive)' }}>
             <div style={{ position: 'absolute', top: 14, left: 14, zIndex: 3 }} className="seg">
-              {(['Colour', 'Ink', 'Paper'] as const).map((v) => <button key={v} className={m === v ? 'on' : ''} style={{ height: 26, fontSize: 12.5, padding: '0 10px' }} onClick={() => setMode({ ...mode, [t.k]: v })}>{v}</button>)}
+              {(['Colour', 'Black', 'White'] as const).map((v) => <button key={v} className={m === v ? 'on' : ''} onClick={() => setMode({ ...mode, [t.k]: v })}>{v}</button>)}
             </div>
-            {t.render(fg)}
+            {t.render(fg, m)}
             <span className="slot-label" style={{ color: fg }}>{t.label}</span>
-            <span style={{ position: 'absolute', right: 14, bottom: 12, fontSize: 12, color: fg, opacity: 0.55 }}>Placeholder until the vector files arrive</span>
+            <a className="btn-pill light dl-pill" href={base + t.file[m]} download>Download SVG</a>
           </div>
         );
       })}

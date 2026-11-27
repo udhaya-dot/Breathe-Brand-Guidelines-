@@ -45,13 +45,15 @@ function block(b: Block): string {
     case 'slots':
       return 'Reference images: ' + b.items.map((i) => (i.src ? `[${i.label}](${abs(i.src)})` : `${i.label} (not yet published)`)).join('; ') + '.';
     case 'logo-tiles':
-      return 'Logo files: primary logo (mark + wordmark), mark only, wordmark only, each in colour, Ink and Paper versions. Not yet published as vectors: never redraw the logo; leave a marked placeholder and ask for the file.';
+      return `Versions: primary logo (mark and wordmark), mark only, wordmark only, each in colour, black and white. Files: ${SITE.url}/files/logo/`;
+    case 'logo-construction':
+      return '';
     case 'logo-on-colors':
       return 'Logo colour on each background: ' + b.pairs.map((p) => p.name).join(', ') + '.';
     case 'logo-misuse':
       return b.items.map((i) => `- ${i}`).join('\n');
     case 'clearspace':
-      return 'Clearspace: the height of the mark on every side.';
+      return 'Clearspace: half the height of the mark on every side. Minimum width of the primary logo on screen: 96px.';
     case 'mosaic':
       return `${b.label ?? 'Mosaic'} squares: ${MOSAIC[b.tone].join(', ')}.`;
     case 'patterns':

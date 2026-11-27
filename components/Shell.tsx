@@ -49,7 +49,7 @@ export default function Shell({ nav, index, updated, children }: { nav: NavPage[
       <aside className="side">
         <div className="side-top">
           <Link href="/introduction" className="brand-link">
-            <Mark />
+            <Mark size={28} />
             <span style={{ minWidth: 0 }}>
               <span className="brand-name">Breathe ESG</span>
               <span className="brand-sub">Brand guidelines</span>

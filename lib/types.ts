@@ -36,6 +36,7 @@ export type Block =
       note?: string;
     }
   | { type: 'logo-tiles' }
+  | { type: 'logo-construction' }
   | { type: 'logo-on-colors'; pairs: { bg: string; fg: string; name: string }[] }
   | { type: 'logo-misuse'; items: string[] }
   | { type: 'clearspace' }

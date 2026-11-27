@@ -1,5 +1,7 @@
 import type { Page } from '@/lib/types';
-import { COLORS } from '@/lib/brand';
+import { COLORS, SITE } from '@/lib/brand';
+
+const F = (f: string) => `${SITE.url}/files/logo/${f}`;
 
 const page: Page = {
   slug: 'logo',
@@ -10,9 +12,9 @@ const page: Page = {
     {
       id: 'construction',
       title: 'Construction',
-      text: 'The logo is the green mark and the BREATHE ESG wordmark, side by side. The mark and the wordmark share one cap height so they lock together at every size. Always use the files from this guide; never redraw or rebuild either part.',
-      blocks: [{ type: 'slots', layout: 'wide', items: [{ label: 'Logo construction (coming from Figma)', ratio: '16/7', tone: 'paper' }] }],
-      ai: 'Until the vector logo files are published here, do not recreate the logo. Leave a clearly marked logo placeholder and ask for the file.',
+      text: 'The logo is the mark and the BREATHE ESG wordmark, side by side. The mark is a stylised B, filled with our gradient from blue (#00AEEF) to green (#39B54A); the wordmark is set in capitals and drawn to sit on the same baseline. Always use the files from this guide; never redraw or rebuild either part.',
+      blocks: [{ type: 'logo-construction' }],
+      ai: `Logo files (SVG). Primary, colour: ${F('breathe-esg-logo.svg')}. Colour mark with white wordmark, for dark grounds: ${F('breathe-esg-logo-white.svg')}. All black: ${F('breathe-esg-logo-black.svg')}. All white: ${F('breathe-esg-logo-mono-white.svg')}. Mark: ${F('breathe-esg-mark.svg')}. Wordmark: ${F('breathe-esg-wordmark-black.svg')}. Mark gradient: #00AEEF to #39B54A. Never redraw the logo; place the file.`,
     },
     {
       id: 'logos',
@@ -23,13 +25,13 @@ const page: Page = {
     {
       id: 'clearspace',
       title: 'Clearspace',
-      text: 'Give the logo room to breathe. Keep a clear area equal to the height of the mark on every side, and never let type, photographs, other logos or the edge of the format cross into it.',
+      text: 'Give the logo room to breathe. Keep a clear area equal to half the height of the mark on every side, and never let type, photographs, other logos or the edge of the format cross into it. On screen, never set the primary logo smaller than 96px wide.',
       blocks: [{ type: 'clearspace' }],
     },
     {
       id: 'logo-colors',
       title: 'Logo colours',
-      text: 'The wordmark is Ink on light grounds and Paper on dark grounds. The mark keeps its green. One ink at a time for the wordmark, and only on a ground it can be read against.',
+      text: 'Use the colour logo wherever you can: the gradient mark with an Ink wordmark on light grounds, or a Paper wordmark on dark grounds. When only one colour is possible, use the all-black or all-white version.',
       blocks: [
         {
           type: 'logo-on-colors',
@@ -39,7 +41,7 @@ const page: Page = {
             { bg: COLORS.mint.hex, fg: COLORS.ink.hex, name: 'Ink on Mint' },
             { bg: COLORS.ice.hex, fg: COLORS.ink.hex, name: 'Ink on Ice' },
             { bg: COLORS.night.hex, fg: COLORS.paper.hex, name: 'Paper on Night' },
-            { bg: COLORS.forest.hex, fg: COLORS.paper.hex, name: 'Paper on Forest' },
+            { bg: COLORS.depth.hex, fg: COLORS.paper.hex, name: 'Paper on Depth' },
           ],
         },
       ],
@@ -51,7 +53,7 @@ const page: Page = {
       blocks: [
         {
           type: 'logo-misuse',
-          items: ['Don’t stretch or squash it', 'Don’t recolour the wordmark green', 'Don’t add shadows, glows or outlines', 'Don’t rotate it', 'Don’t place it on a busy photograph', 'Don’t rebuild it in another typeface'],
+          items: ['Don’t stretch or squash it', 'Don’t recolour the logo', 'Don’t add shadows, glows or outlines', 'Don’t rotate it', 'Don’t place it on a busy photograph', 'Don’t rebuild it in another typeface'],
         },
       ],
     },

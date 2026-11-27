@@ -11,6 +11,11 @@ export const SITE = {
   website: 'https://www.breatheesg.com',
 };
 
+/** Cover artwork for the Introduction. Paste the image URL (Cloudinary or /files/...) here.
+ * Design it at 2400 × 1800 (4:3). See the cover spec in CLAUDE.md. Empty = plain ground. */
+export const COVER_IMAGE = '';
+export const COVER_IMAGE_MOBILE = '';
+
 export const PALETTE_STATUS =
   'Draft. Sampled from breatheesg.com. Final values are still being decided; treat names and roles as stable, hex values as provisional.';
 

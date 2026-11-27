@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Page } from '@/lib/types';
 import { PAGES } from '@/content';
-import { SITE } from '@/lib/brand';
+import { COVER_IMAGE, COVER_IMAGE_MOBILE, SITE } from '@/lib/brand';
 import { isDark } from '@/lib/contrast';
 import Area from './Area';
 import BlockView from './Blocks';
@@ -34,8 +34,12 @@ export default function PageView({ page }: { page: Page }) {
     <article className="g-scale">
       {isIntro ? (
         <header className="cover" data-hero data-dark="0" style={{ background: '#EEF3F3', color: '#1B1B1B' }}>
-          <div className="mosaic-bg"><Mosaic tone="mixed" seed="cover" cols={12} rows={9} /></div>
-          <div className="hero-wash" style={{ background: 'linear-gradient(180deg, rgba(238,243,243,.7) 0%, rgba(238,243,243,0) 12%, rgba(238,243,243,0) 55%, rgba(238,243,243,.85) 92%)' }} />
+          {COVER_IMAGE && (
+            <picture>
+              {COVER_IMAGE_MOBILE && <source media="(max-width: 767px)" srcSet={COVER_IMAGE_MOBILE} />}
+              <img className="cover-img" src={COVER_IMAGE} alt="" />
+            </picture>
+          )}
           <div className="cover-top">
             <Lockup color="#1B1B1B" size={18} />
             <span style={{ fontSize: 13, opacity: 0.8, paddingTop: 6 }}>Updated {fmtLong(SITE.updated)}</span>
