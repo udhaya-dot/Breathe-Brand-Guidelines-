@@ -9,6 +9,13 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 1. People: new joiners should read it and feel the brand.
 2. AI tools: the team pastes the site link (or /brand.md) into Claude, ChatGPT or Cursor to make decks, posts and one-pagers.
 
+**Read `docs/joisti-reference.md` before changing layout, motion or any page.** It has every measured value from Joisti: the motion sequence (curves, durations, delays, triggers), frame sizes, tile patterns and the Logo page spec. Motion is the main reason the site feels good: never approximate it, never add new curves.
+
+## Working rules
+- Run `npm run dev` to preview at http://localhost:3000. Don't run `npm run build` while the dev server is running (they share `.next`; if it breaks with "Cannot find module './vendor-chunks/...'", stop the server, delete `.next`, restart).
+- Before pushing: stop the dev server, `npm run build` must pass, then commit and push to `main`. Never commit the `.claude/` folder.
+- Design source: Figma file "Breathe ESG Reskin" (key UfxHDpyh3XyF65Ec8WDTo8), Playground page. Logo page design: frame "Brand guide / Logo · 1440" (built to the Joisti /logo spec, without the Logo colours section). Cover bars: frame 1819:2.
+
 ## How it is built
 - Next.js 15 (static export), plain CSS in `app/globals.css`, Geist + Geist Mono via the `geist` package.
 - `content/*.ts`: one file per page. **All copy and rules live here.** Types in `lib/types.ts`.
@@ -36,11 +43,17 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 ## Logo
 Real vector logo from breatheesg.com is in `public/files/logo/` (colour, black, white, mark, wordmark) and as paths in `lib/logo.ts`; `components/Mark.tsx` renders it (Mark, Wordmark, Lockup). Mark gradient #00AEEF to #39B54A. Never redraw it.
 
-## Cover image (Introduction)
-Set `COVER_IMAGE` (and optionally `COVER_IMAGE_MOBILE`) in `lib/brand.ts` to the Cloudinary URL. The image fills the cover with object-fit: cover.
-- Desktop artwork: 2400 × 1800 (4:3). Keep the bottom-left ~65% width × 40% height calm and light (the "Brand Guidelines" title sits there in Ink) and the top 120px calm (logo left, date right). On wide screens the top and bottom crop by up to ~15%; on 1280px screens the sides crop slightly. Keep key shapes inside the middle 70%.
-- Mobile artwork (optional): 1080 × 1920 (9:16), same calm zones.
-- Export as WebP or high-quality JPG, under 500 KB. With Cloudinary add `f_auto,q_auto` to the URL.
+## Cover (Introduction)
+The cover is an animated grid drawn on a canvas. `components/CoverGrid.tsx` picks the style set by `COVER_STYLE` in `lib/coverGrid.ts`; each style is its own file in `components/covers/`.
+- **Falling blocks (`covers/FallingBlocks.tsx`, style `blocks`) is the user's approved favourite. Never delete or rewrite it; add new styles as new files and switch back to `blocks` when asked.**
+- Breathing wave (`covers/BreathingWave.tsx`, style `wave`, settings in `BREATH`): the selected cover, approved by the user. A slow, calm breath (9.5-12s, varied depth). Each breath uses one of four still shapes (clouds, rings, diagonal bands, bloom; never the same twice in a row) and morphs smoothly into the next across the whole out-breath (the next breath is always prepared in advance so the blend works). Bar colours drift slowly across greens, blues and lilacs. Base rule: no colour behind the title words. At most 10% of bars there may glow at 10% (`titleLeakShare`, `titleLeak`). Around the words the dark area has a soft, uneven, slowly shifting edge that only ever widens it (the user did not want a perfect box, but colour must never come in over the words); the bottom right gets extra colour. Keep it calm: no sparkles, no sliding shapes, no tiles or rising columns (all tried and rejected).
+- Bars and colours come from Figma (Breathe ESG Reskin): frame 1819:2 for the grid, node 1816:5016 for the solid colours. 24 x 109 bars, 73 x 8, on #080B12; base bars are white at 4%.
+- One block = one column x 4 bars. Pieces of 3-4 blocks fall smoothly, drift sideways into place, land with a soft glow and stack on a floor just above the title. Full rows light up and clear; if the stack passes 45% of the space, the bottom row clears. No stepping: all motion is continuous.
+- Tune speed, spawn rate and clearing in `COVER_MOTION`.
+- Pauses off screen and in hidden tabs; reduced motion shows a still stack.
+- No logo or date on the cover. Title is white, always two lines (Brand / Guidelines).
+- To use a still image instead, set `COVER_IMAGE` in `lib/brand.ts` (2400 x 1800, dark artwork, keep the bottom-left calm).
+- Don't run `npm run build` while `npm run dev` is running: they share `.next` and the dev server breaks.
 
 ## Waiting on assets (placeholders today)
 Cover image, final palette, photos, application mockups, icon artwork, deck template, social kit, contact for the Contact section.

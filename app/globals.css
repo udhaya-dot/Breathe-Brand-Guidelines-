@@ -273,3 +273,7 @@ a.pager:hover { filter: brightness(0.95); }
 .logo-tile:hover .dl-pill, .logo-tile:focus-within .dl-pill { opacity: 1; transform: none; }
 @media (pointer: coarse) { .logo-tile .dl-pill { opacity: 1; transform: none; } }
 .cover-img { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); object-fit: cover; z-index: 0; }
+.cover-grid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+/* Cover title: always two lines (Brand / Guidelines), sitting at the bottom. */
+.cover .cover-title { margin-top: auto; }
+.cover .cover-title > span { display: block; }

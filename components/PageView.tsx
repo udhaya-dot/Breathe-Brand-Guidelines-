@@ -7,6 +7,8 @@ import Area from './Area';
 import BlockView from './Blocks';
 import LineReveal from './LineReveal';
 import Mosaic from './Mosaic';
+import CoverGrid from './CoverGrid';
+import { GRID } from '@/lib/coverGrid';
 
 const RIGHT = new Set(['numbered', 'list']);
 
@@ -31,12 +33,14 @@ export default function PageView({ page }: { page: Page }) {
   return (
     <article className="g-scale">
       {isIntro ? (
-        <header className="cover" data-hero data-dark="0" style={{ background: '#EEF3F3', color: '#1B1B1B' }}>
-          {COVER_IMAGE && (
+        <header className="cover" data-hero data-dark="1" style={{ background: GRID.bg, color: '#FFFFFF' }}>
+          {COVER_IMAGE ? (
             <picture>
               {COVER_IMAGE_MOBILE && <source media="(max-width: 767px)" srcSet={COVER_IMAGE_MOBILE} />}
               <img className="cover-img" src={COVER_IMAGE} alt="" />
             </picture>
+          ) : (
+            <CoverGrid />
           )}
           <LineReveal className="cover-title" text="Brand Guidelines" />
         </header>
