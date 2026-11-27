@@ -1,16 +1,14 @@
 import Link from 'next/link';
 import type { Page } from '@/lib/types';
 import { PAGES } from '@/content';
-import { COVER_IMAGE, COVER_IMAGE_MOBILE, SITE } from '@/lib/brand';
+import { COVER_IMAGE, COVER_IMAGE_MOBILE } from '@/lib/brand';
 import { isDark } from '@/lib/contrast';
 import Area from './Area';
 import BlockView from './Blocks';
 import LineReveal from './LineReveal';
 import Mosaic from './Mosaic';
-import { Lockup } from './Mark';
 
 const RIGHT = new Set(['numbered', 'list']);
-const fmtLong = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
 // Plain text with URLs turned into links (Joisti's For AI row links the brand file inline).
 function Linked({ text }: { text: string }) {
@@ -40,10 +38,6 @@ export default function PageView({ page }: { page: Page }) {
               <img className="cover-img" src={COVER_IMAGE} alt="" />
             </picture>
           )}
-          <div className="cover-top">
-            <Lockup color="#1B1B1B" size={18} />
-            <span style={{ fontSize: 13, opacity: 0.8, paddingTop: 6 }}>Updated {fmtLong(SITE.updated)}</span>
-          </div>
           <LineReveal className="cover-title" text="Brand Guidelines" />
         </header>
       ) : noHero ? null : (
