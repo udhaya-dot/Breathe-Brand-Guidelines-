@@ -6,13 +6,13 @@ const p = (bg: keyof typeof C, fg: keyof typeof C) => ({ bg: C[bg].hex, fg: C[fg
 const page: Page = {
   slug: 'color',
   title: 'Colour',
-  description: 'The Breathe ESG palette, how much of each colour to use, approved pairs and misuse.',
+  description: 'The Breathe ESG palette, gradients, how much of each colour to use, approved pairs and misuse.',
   hero: { bg: C.mist.hex, fg: C.ink.hex },
   sections: [
     {
       id: 'palette',
       title: 'Palette',
-      text: 'Ink and Paper do most of the work. Two families carry the brand: Leaf runs from Mint to Forest, Sky runs from Ice to Depth. Night is the ground for our dark, AI-led moments. Click any swatch to copy its value.\n\nThis palette is a draft sampled from the website. Names and roles are stable; values may still change.',
+      text: 'Ink and Paper do most of the work. Colour comes from five pixel colours, Sky, Light sky, Leaf, Mint and Lilac, which arrive through the mosaic and gradients. Night is our dark ground, with its own colours for text and lines. Click any swatch to copy its value.\n\nThese values were checked against breatheesg.com. Names and roles are stable; values may still change.',
       ai: PALETTE_STATUS,
       blocks: [
         {
@@ -23,46 +23,72 @@ const page: Page = {
               colors: [
                 { ...C.ink, role: 'Primary', note: 'Headlines, body copy, the wordmark' },
                 { ...C.paper, role: 'Primary', note: 'The main ground' },
+                { ...C.white, note: 'Cards and raised surfaces on Paper' },
                 { ...C.fog, note: 'Quiet panels and slide backgrounds' },
                 { ...C.graphite, note: 'Secondary text' },
                 { ...C.stone, note: 'Body copy on the website, captions' },
-                { ...C.night, role: 'Accent ground', note: 'Dark sections, AI and data moments' },
               ],
             },
             {
-              name: 'Leaf',
+              name: 'Dark',
               colors: [
-                { ...C.mint, note: 'Tint: grounds, highlight panels' },
-                { ...C.leaf, note: 'The colour: the mark, positive change, mosaic' },
-                { ...C.forest, note: 'Deep: text on Mint, dark grounds' },
+                { ...C.night, role: 'Dark ground', note: 'Dark sections, AI and data moments' },
+                { ...C.nightRaised, note: 'Cards and bands on Night' },
+                { ...C.lineDark, note: 'Lines and dividers on Night' },
+                { ...C.onDark, note: 'Text on Night' },
+                { ...C.onDarkMuted, note: 'Secondary text on Night' },
+                { ...C.iceText, note: 'Accent text on Night' },
               ],
             },
             {
-              name: 'Sky',
+              name: 'Colour: the five pixel colours',
               colors: [
-                { ...C.ice, note: 'Tint: grounds, on-dark accent text' },
-                { ...C.sky, note: 'The colour: data, mosaic' },
-                { ...C.depth, note: 'Deep: text on Ice, dark grounds' },
+                { ...C.sky, note: 'Pixels, gradients, data' },
+                { ...C.lightSky, note: 'Pixels, gradients' },
+                { ...C.leaf, note: 'Pixels, gradients, positive change' },
+                { ...C.mint, note: 'Pixels, gradients, highlight panels' },
+                { ...C.lilac, note: 'Pixels, gradients' },
               ],
             },
-            { name: 'Support', colors: [{ ...C.mist, note: 'Cool grey between the families in the mosaic' }] },
+            {
+              name: 'Soft tints',
+              colors: [
+                { ...C.ice, note: 'Field gradients, light grounds' },
+                { ...C.lavender, note: 'Field gradients' },
+                { ...C.haze, note: 'Field gradients' },
+              ],
+            },
+            {
+              name: 'Logo only',
+              colors: [
+                { ...C.logoBlue, note: 'The mark gradient, start' },
+                { ...C.logoGreen, note: 'The mark gradient, end' },
+              ],
+            },
           ],
         },
       ],
     },
     {
+      id: 'gradients',
+      title: 'Gradients',
+      text: 'Colour on Breathe ESG mostly arrives as gradients: small pixels that shift from one pastel to the next, and soft fields of light behind product shots. Every gradient uses the five pixel colours, light on dark or light on light. The logo gradient belongs to the mark alone.',
+      blocks: [{ type: 'gradients' }],
+    },
+    {
       id: 'proportion',
       title: 'Proportion',
-      text: 'Breathe ESG is mostly white space and ink, with colour arriving through the mosaic and a few confident fields. Lead each piece with one family. Night is for moments, not for everything.',
+      text: 'Breathe ESG is mostly Paper and Ink, with Night for about a fifth of the space: the dark bands that carry AI and data. Colour arrives in small amounts, through pixels and gradients, never as large flat fields.',
       blocks: [
         {
           type: 'proportion',
           parts: [
-            { name: 'Paper', hex: C.paper.hex, pct: 50 },
-            { name: 'Ink', hex: C.ink.hex, pct: 20 },
-            { name: 'Leaf family', hex: C.leaf.hex, pct: 12 },
-            { name: 'Sky family', hex: C.sky.hex, pct: 10 },
-            { name: 'Night', hex: C.night.hex, pct: 8 },
+            { name: 'Paper', hex: C.paper.hex, pct: 44 },
+            { name: 'Night', hex: C.night.hex, pct: 22 },
+            { name: 'Ink', hex: C.ink.hex, pct: 16 },
+            { name: 'Sky and Light sky', hex: C.sky.hex, pct: 8 },
+            { name: 'Leaf and Mint', hex: C.leaf.hex, pct: 7 },
+            { name: 'Lilac', hex: C.lilac.hex, pct: 3 },
           ],
         },
       ],
@@ -70,20 +96,20 @@ const page: Page = {
     {
       id: 'combinations',
       title: 'Combinations',
-      text: 'Pairs live inside one family, and the gap in lightness does the work: a tint ground with its deep on it, or a deep ground with its tint. Ink on Paper stays the reading pair. The ratio shows what text a pair can carry.',
+      text: 'Text is Ink on light grounds and Text on dark on Night. The pixel colours carry text only on Night, where their lightness does the work. Ink on Paper stays the reading pair. The ratio shows what text a pair can carry.',
       blocks: [
         {
           type: 'pairs',
-          pairs: [p('paper', 'ink'), p('fog', 'ink'), p('mint', 'forest'), p('forest', 'mint'), p('ice', 'depth'), p('depth', 'ice'), p('night', 'paper'), p('night', 'leaf'), p('night', 'ice')],
+          pairs: [p('paper', 'ink'), p('fog', 'ink'), p('mint', 'ink'), p('ice', 'ink'), p('lightSky', 'ink'), p('night', 'onDark'), p('nightRaised', 'onDarkMuted'), p('night', 'iceText'), p('night', 'leaf')],
         },
       ],
     },
     {
       id: 'misuse',
       title: 'Misuse',
-      text: 'If the hues differ or the lightness nearly matches, it is not a Breathe pair. Never set text in Leaf or Sky on a light ground; they are for marks, fields and the mosaic.',
+      text: 'If the lightness nearly matches, it is not a Breathe pair. Never set text in a pixel colour on a light ground: they are for pixels, gradients and the mosaic. On Night, keep secondary text to Muted on dark, not Stone.',
       blocks: [
-        { type: 'misuse-pairs', pairs: [p('paper', 'leaf'), p('paper', 'sky'), p('mint', 'sky'), p('ice', 'leaf'), p('forest', 'depth'), p('sky', 'paper')] },
+        { type: 'misuse-pairs', pairs: [p('paper', 'leaf'), p('paper', 'sky'), p('paper', 'lilac'), p('mint', 'sky'), p('sky', 'paper'), p('night', 'stone')] },
       ],
     },
     {

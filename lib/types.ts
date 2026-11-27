@@ -17,6 +17,7 @@ export type Block =
   | { type: 'swatches'; groups: { name: string; colors: Swatch[] }[] }
   | { type: 'proportion'; parts: { name: string; hex: string; pct: number }[] }
   | { type: 'pairs'; pairs: { bg: string; fg: string; bgName: string; fgName: string }[] }
+  | { type: 'gradients' }
   | { type: 'misuse-pairs'; pairs: { bg: string; fg: string; bgName: string; fgName: string }[] }
   | {
       type: 'specimens';

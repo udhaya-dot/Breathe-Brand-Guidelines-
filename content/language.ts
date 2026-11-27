@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'language',
   title: 'Language',
   description: 'How Breathe ESG sounds: voice, writing rules, spelling and examples.',
-  hero: { bg: COLORS.mint.hex, fg: COLORS.forest.hex },
+  hero: { bg: COLORS.mint.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'overview',

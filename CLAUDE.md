@@ -20,7 +20,7 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 - Next.js 15 (static export), plain CSS in `app/globals.css`, Geist + Geist Mono via the `geist` package.
 - `content/*.ts`: one file per page. **All copy and rules live here.** Types in `lib/types.ts`.
 - The same content builds the pages and, in `prebuild`, the AI files: `public/brand.md`, `public/<slug>.md`, `public/llms.txt` (`scripts/generate-md.ts`, `lib/markdown.ts`). Those generated files are git-ignored.
-- `lib/brand.ts`: site URL, palette (DRAFT, sampled from breatheesg.com), mosaic colours, easing curves.
+- `lib/brand.ts`: site URL, palette (DRAFT, revised against breatheesg.com in `docs/colour-review.md`: neutrals, dark, the five pixel colours Sky / Light sky / Leaf / Mint / Lilac, soft tints, logo-only blue and green; no Forest or Depth), `GRADIENTS` (logo, pixel, field, rules; also written to brand.md), mosaic colours, easing curves.
 - `components/Blocks.tsx`: every visual block type. `components/PageView.tsx`: hero, rows, showcase, pager. `components/Shell.tsx`: sidebar, search, scroll spy.
 - Run: `npm install`, `npm run dev`, `npm run build` (must pass before pushing).
 

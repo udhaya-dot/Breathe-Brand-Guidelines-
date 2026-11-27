@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'typography',
   title: 'Typography',
   description: 'Geist and Geist Mono: roles, weights, the type tester and the hierarchy.',
-  hero: { bg: COLORS.mint.hex, fg: COLORS.forest.hex },
+  hero: { bg: COLORS.mint.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'typeface',

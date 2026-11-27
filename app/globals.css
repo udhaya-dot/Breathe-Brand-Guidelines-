@@ -196,7 +196,7 @@ input, textarea { font: inherit; color: inherit; }
 .dd-group { display: contents; }
 .dd { background: var(--white); border-radius: var(--r); padding: 20px; min-height: 140px; display: flex; flex-direction: column; gap: 14px; }
 .dd-label { font-size: 12.5px; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
-.dd-bar { width: 3px; height: 14px; border-radius: 2px; background: #1e4a2a; }
+.dd-bar { width: 3px; height: 14px; border-radius: 2px; background: #78de6b; }
 .dd-text { font-size: 19px; line-height: 1.3; letter-spacing: -0.025em; }
 .dd.dont .dd-text { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(17, 17, 17, 0.35); }
 
@@ -326,3 +326,29 @@ a.pager:hover { filter: brightness(0.95); }
   .lg-tile.lg-has-ui { aspect-ratio: auto !important; height: 240px; }
 }
 @media (max-width: 520px) { .tile-grid.lg-misuse { grid-template-columns: 1fr !important; } }
+
+/* ---------- Colour page: gradients (docs/colour-review.md) ---------- */
+.gr-tile, .gr-logo, .gr-dont, .gr-strip { position: relative; display: block; width: 100%; border-radius: var(--r); overflow: hidden; text-align: left; }
+.gr-tile { background: var(--fill-2); }
+.gr-field { position: absolute; left: 20px; right: 20px; top: 20px; bottom: 76px; border-radius: 2px; }
+.gr-name { position: absolute; left: 20px; bottom: 36px; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--ink); }
+.gr-note { color: var(--ink-2); }
+.gr-stops { position: absolute; left: 20px; bottom: 14px; font-size: 11px; line-height: 16.5px; color: var(--ink-2); }
+.gr-cap { position: absolute; z-index: 2; left: 20px; bottom: 14px; font-size: 11px; line-height: 16.5px; letter-spacing: -0.11px; color: var(--ink-2); }
+.gr-cap.light { color: rgba(255, 255, 255, 0.85); }
+.gr-copy { position: absolute; z-index: 2; right: 20px; bottom: 14px; font-size: 11px; line-height: 16.5px; color: var(--ink-2); display: grid; justify-items: end; }
+.gr-copy.light { color: rgba(255, 255, 255, 0.85); }
+.gr-copy > span { grid-area: 1 / 1; transition: opacity 0.25s var(--ease-arrive); }
+.gr-copy .b { opacity: 0; }
+.gr-copy.did .a { opacity: 0; }
+.gr-copy.did .b { opacity: 1; }
+.gr-tile:focus-visible, .gr-logo:focus-visible { outline: 2px solid #00aeef; outline-offset: 2px; }
+.gr-logo-mark { position: absolute; left: 20px; bottom: 44px; width: 54px; }
+.gr-logo-hex { position: absolute; z-index: 2; right: 20px; bottom: 36px; font-size: 12px; line-height: 18px; color: #fff; }
+.gr-strip svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gr-dont { background: var(--fill-2); aspect-ratio: 276 / 280; }
+.gr-dont-stage { position: absolute; inset: 0 0 32px; display: flex; align-items: center; justify-content: center; }
+.gr-demo { display: flex; align-items: center; justify-content: center; width: 62%; aspect-ratio: 16 / 10; border-radius: 2px; }
+.gr-demo-text { font-size: 17px; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); text-align: center; padding: 0 10%; }
+.gr-demo-pill { width: auto; aspect-ratio: auto; height: 36px; padding: 0 18px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 500; }
+.gr-dont .gr-cap { right: 20px; }

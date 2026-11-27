@@ -4,6 +4,7 @@ import type { Block } from '@/lib/types';
 import { COLORS, EASE, SITE } from '@/lib/brand';
 import { contrast, grade, hexToRgb, isDark } from '@/lib/contrast';
 import Mosaic from './Mosaic';
+import Gradients from './GradientBlocks';
 import { LogoClearspace, LogoConstruction, LogoMisuse, LogoVersions } from './LogoBlocks';
 import Mark, { Lockup, Wordmark } from './Mark';
 
@@ -12,7 +13,7 @@ const TONES: Record<string, string> = {
 };
 
 function copy(text: string) {
-  try { navigator.clipboard.writeText(text); } catch { /* clipboard blocked */ }
+  try { navigator.clipboard.writeText(text).catch(() => { /* clipboard blocked */ }); } catch { /* no clipboard */ }
 }
 
 function useFlash(): [string | null, (k: string) => void] {
@@ -114,6 +115,8 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
           })}
         </div>
       );
+    case 'gradients':
+      return <Gradients />;
     case 'misuse-pairs':
       return (
         <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
@@ -426,7 +429,7 @@ function TileBuild() {
 
 function LineDemo() {
   return (
-    <div style={{ position: 'absolute', inset: 24, fontSize: 'clamp(22px, 2.4vw, 34px)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.05, color: COLORS.forest.hex }}>
+    <div style={{ position: 'absolute', inset: 24, fontSize: 'clamp(22px, 2.4vw, 34px)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.05, color: COLORS.ink.hex }}>
       {['Every number', 'has a source.'].map((l, i) => (
         <span key={l} className="g-word" style={{ display: 'block' }}><span className="g-word-in" style={{ animation: `g-line-up 1s ${EASE.glide} forwards`, animationDelay: `${i * 90 + 200}ms` }}>{l}</span></span>
       ))}
@@ -575,7 +578,7 @@ function Slides() {
   return (
     <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
       <S bg={N.night.hex} fg="#fff" name="1. Cover"><div style={{ position: 'absolute', inset: 0, opacity: 0.7 }}><Mosaic tone="night" seed="s1" cols={24} rows={14} /></div><div style={{ position: 'relative', ...h(28) }}>Sustainability infrastructure</div><div style={{ position: 'absolute', left: '5%', bottom: '7%' }}><Lockup color="#fff" size={9} /></div></S>
-      <S bg={N.mint.hex} fg={N.forest.hex} name="2. Section divider"><div className="mono" style={{ fontSize: 10 }}>02</div><div style={{ ...h(24), marginTop: 6 }}>How it works</div></S>
+      <S bg={N.mint.hex} fg={N.ink.hex} name="2. Section divider"><div className="mono" style={{ fontSize: 10 }}>02</div><div style={{ ...h(24), marginTop: 6 }}>How it works</div></S>
       <S bg="#fff" name="3. Statement"><div style={{ ...h(24), position: 'absolute', left: '5%', right: '20%', top: '30%' }}>Sustainability should run on connected data.</div></S>
       <S bg="#fff" name="4. Content"><div style={h(18)}>One dataset, many frameworks</div><div className="mono" style={{ fontSize: 9, color: N.stone.hex, marginTop: 12, lineHeight: 1.7 }}>01 Collect once<br />02 Validate with evidence<br />03 Report everywhere</div></S>
       <S bg="#fff" name="5. Data"><div style={h(16)}>Scope 3 is 84% of the footprint</div><div style={{ display: 'flex', alignItems: 'flex-end', gap: '8%', height: '55%', marginTop: '6%' }}>{[0.9, 0.85, 0.78, 0.7].map((v, i) => <div key={i} style={{ flex: 1, height: `${v * 100}%`, display: 'flex', flexDirection: 'column' }}><div style={{ flex: 0.84, background: '#5AAFD6' }} /><div style={{ flex: 0.06, background: '#6CC24A' }} /><div style={{ flex: 0.1, background: '#1E4A2A' }} /></div>)}</div></S>
@@ -598,11 +601,11 @@ function Social() {
   const logo = (c: string) => <div style={{ position: 'absolute', left: '7%', bottom: '6%' }}><Lockup color={c} size={8} /></div>;
   return (
     <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-      <P bg={N.mint.hex} fg={N.forest.hex} name="Statement"><div style={h}>Spend less time chasing numbers.</div>{logo(N.forest.hex)}</P>
+      <P bg={N.mint.hex} fg={N.ink.hex} name="Statement"><div style={h}>Spend less time chasing numbers.</div>{logo(N.ink.hex)}</P>
       <P bg="#fff" name="Stat"><div style={{ fontSize: 'clamp(56px, 7vw, 96px)', fontWeight: 300, letterSpacing: '-0.05em', lineHeight: 1 }}>40+</div><div className="mono" style={{ fontSize: 11, color: N.stone.hex, marginTop: 8 }}>enterprises run sustainability on Breathe ESG</div>{logo(N.ink.hex)}</P>
       <P bg="#EEF3F3" name="Mosaic"><div style={{ position: 'absolute', inset: 0 }}><Mosaic tone="mixed" seed="soc3" cols={12} rows={15} /></div><div style={{ position: 'relative', background: '#fff', borderRadius: 6, padding: '6%', ...h, fontSize: 'clamp(15px, 1.5vw, 20px)' }}>Sustainability should run on connected data.</div></P>
       <P bg={N.fog.hex} name="Product"><div style={{ ...h, fontSize: 'clamp(15px, 1.5vw, 20px)' }}>Every answer shows its evidence.</div><div style={{ position: 'absolute', left: '12%', right: '-6%', bottom: '-4%', height: '58%', background: '#fff', borderRadius: 'var(--r)', boxShadow: '0 10px 30px -12px rgba(0,0,0,.25)' }} /></P>
-      <P bg={N.ice.hex} fg={N.depth.hex} name="Quote"><div style={{ width: '42%', aspectRatio: '1', borderRadius: '50%', background: N.sky.hex, opacity: 0.6 }} /><div style={{ ...h, fontSize: 'clamp(14px, 1.4vw, 19px)', marginTop: '8%' }}>“It gave us confidence.”</div><div className="mono" style={{ fontSize: 10, marginTop: 6, opacity: 0.7 }}>Name, role, company</div></P>
+      <P bg={N.ice.hex} fg={N.ink.hex} name="Quote"><div style={{ width: '42%', aspectRatio: '1', borderRadius: '50%', background: N.sky.hex, opacity: 0.6 }} /><div style={{ ...h, fontSize: 'clamp(14px, 1.4vw, 19px)', marginTop: '8%' }}>“It gave us confidence.”</div><div className="mono" style={{ fontSize: 10, marginTop: 6, opacity: 0.7 }}>Name, role, company</div></P>
       <P bg={N.night.hex} fg="#fff" name="Event"><div style={{ position: 'absolute', inset: 0, opacity: 0.6 }}><Mosaic tone="night" seed="soc6" cols={12} rows={15} /></div><div style={{ position: 'relative' }}><div className="mono" style={{ fontSize: 10, opacity: 0.6 }}>BREATHE ZERO</div><div style={{ ...h, marginTop: 8 }}>The CSO roundtable</div></div>{logo('#fff')}</P>
     </div>
   );
@@ -651,7 +654,7 @@ function GridDemo() {
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', maxWidth: fm.ratio >= 1 ? '100%' : 420, background: COLORS.paper.hex, borderRadius: 6, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.08)' }}>
           {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={m + i * (cw + g)} y={m} width={cw} height={H - 2 * m} fill={COLORS.mint.hex} opacity=".55" />)}
-          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} fill="none" stroke={COLORS.forest.hex} strokeDasharray="6 6" opacity=".5" />
+          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} fill="none" stroke={COLORS.ink.hex} strokeDasharray="6 6" opacity=".5" />
           <text x={m} y={m + 64} fontSize="56" fontWeight="300" letterSpacing="-2" fill={COLORS.ink.hex} style={{ fontFamily: 'var(--font-sans)' }}>Headline on the margin</text>
           <g transform={`translate(${m}, ${H - m - 22})`}>
             <rect width="22" height="22" fill={COLORS.leaf.hex} />

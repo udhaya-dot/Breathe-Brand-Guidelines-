@@ -11,7 +11,7 @@ const page: Page = {
   slug: 'iconography',
   title: 'Iconography',
   description: 'Untitled UI line icons: the approved set, grid, stroke and sizes.',
-  hero: { bg: COLORS.sky.hex, fg: COLORS.depth.hex },
+  hero: { bg: COLORS.sky.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'overview',

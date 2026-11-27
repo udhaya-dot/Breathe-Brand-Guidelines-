@@ -21,7 +21,7 @@ const page: Page = {
     {
       id: 'mosaic',
       title: 'The mosaic',
-      text: 'Squares on a strict grid, never rotated, never rounded. Colours come only from the Leaf and Sky families and Mist. Lighter squares dominate; deeper squares cluster, like a hotspot in a dataset.\n\nUse the mosaic large: a hero band, a full slide, a whole post. It can carry a single message panel or a product screenshot on top.',
+      text: 'Squares on a strict grid, never rotated, never rounded. Colours come only from the five pixel colours (Sky, Light sky, Leaf, Mint, Lilac) and Mist. Lighter squares dominate; deeper squares cluster, like a hotspot in a dataset.\n\nUse the mosaic large: a hero band, a full slide, a whole post. It can carry a single message panel or a product screenshot on top.',
       blocks: [
         { type: 'mosaic', tone: 'mixed', label: 'Mixed mosaic', height: 360 },
         { type: 'mosaic', tone: 'mint', label: 'Leaf mosaic', height: 220 },
@@ -49,7 +49,7 @@ const page: Page = {
           groups: [
             { label: 'Scale', do: 'Use the mosaic big, as a field or a frame.', dont: 'Shrink it into a small decorative strip.' },
             { label: 'Shape', do: 'Hard square pixels on a strict grid.', dont: 'Rounded, rotated or blurred squares.' },
-            { label: 'Colour', do: 'One family leads; Mist balances.', dont: 'Rainbow squares from outside the palette.' },
+            { label: 'Colour', do: 'One or two pixel colours lead; Mist balances.', dont: 'Rainbow squares from outside the palette.' },
             { label: 'Clichés', do: 'Let data and squares tell the climate story.', dont: 'Leaves, globes, hands holding plants or wind turbines as decoration.' },
           ],
         },

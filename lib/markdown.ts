@@ -1,6 +1,6 @@
 import type { Block, Page } from './types';
 import { PAGES } from '@/content';
-import { COLORS, MOSAIC, PALETTE_STATUS, SITE, EASE } from './brand';
+import { COLORS, GRADIENTS, MOSAIC, PALETTE_STATUS, SITE, EASE, gradientCss } from './brand';
 import { contrast, grade, hexToRgb } from './contrast';
 
 const abs = (href: string) => (href.startsWith('http') ? href : `${SITE.url}${href}`);
@@ -30,6 +30,14 @@ function block(b: Block): string {
           return `- On ${p.bgName} (${p.bg}): ${p.fgName} (${p.fg}), ${r.toFixed(1)}:1, ${grade(r)}`;
         }).join('\n')
       );
+    case 'gradients': {
+      const row = (g: typeof GRADIENTS.logo) => [g.name, `${g.angle}°`, g.stops.map(([c, p]) => `${c} ${p}%`).join(', '), g.use, `\`${gradientCss(g)}\``];
+      return [
+        table(['Gradient', 'Angle', 'Stops', 'Use', 'CSS'], [row(GRADIENTS.logo), ...GRADIENTS.pixel.map(row), ...GRADIENTS.field.map(row)]),
+        'Pixel gradients run along the long side (90°); field gradients run top to bottom (180°). Every gradient except the logo gradient uses only the five pixel colours, light on dark or light on light.',
+        'Rules:\n' + GRADIENTS.rules.map((r) => `- ${r}`).join('\n'),
+      ].join('\n\n');
+    }
     case 'misuse-pairs':
       return 'Pairs to avoid:\n' + b.pairs.map((p) => `- ${p.fgName} on ${p.bgName}`).join('\n');
     case 'specimens':

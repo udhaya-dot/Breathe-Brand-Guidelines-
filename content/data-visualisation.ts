@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'data-visualisation',
   title: 'Data visualisation',
   description: 'Charts for decks, social and reports: fixed scope colours, number style and chart rules.',
-  hero: { bg: COLORS.ice.hex, fg: COLORS.depth.hex },
+  hero: { bg: COLORS.ice.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'overview',
@@ -40,7 +40,7 @@ const page: Page = {
                 { name: 'Focus', hex: '#1B1B1B', note: 'The series the story is about' },
                 { name: 'Context', hex: '#C9CDD1', note: 'Every other series' },
                 { name: 'Target', hex: '#0E3A52', note: 'Targets and baselines, dashed' },
-                { name: 'Reduction', hex: '#A6E890', note: 'Positive change' },
+                { name: 'Reduction', hex: '#78DE6B', note: 'Positive change (Leaf)' },
               ],
             },
           ],
