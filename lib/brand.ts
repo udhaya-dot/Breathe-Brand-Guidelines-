@@ -5,7 +5,7 @@
 export const SITE = {
   name: 'Breathe ESG',
   guideName: 'Brand guidelines',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://breathe-brand-guidelines.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://breathe-brand-guide-rho.vercel.app',
   updated: '2026-11-27',
   contact: 'the brand team',
   website: 'https://www.breatheesg.com',

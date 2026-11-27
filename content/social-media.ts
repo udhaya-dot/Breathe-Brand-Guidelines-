@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'social-media',
   title: 'Social media',
   description: 'Profiles, post types, sizes and caption voice for LinkedIn, X, Instagram and YouTube.',
-  hero: { bg: COLORS.ice.hex, fg: COLORS.depth.hex, mosaic: 'sky' },
+  hero: { bg: COLORS.ice.hex, fg: COLORS.depth.hex },
   sections: [
     {
       id: 'overview',

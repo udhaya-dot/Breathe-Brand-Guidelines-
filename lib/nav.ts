@@ -3,7 +3,7 @@ import { PAGES } from '@/content';
 export type NavPage = { slug: string; title: string; sections: { id: string; title: string }[] };
 export type SearchItem = { group: 'Downloads' | 'Pages' | 'In the guide'; title: string; snippet?: string; href: string; where?: string };
 
-export const NAV: NavPage[] = PAGES.map((p) => ({ slug: p.slug, title: p.title, sections: p.sections.map((s) => ({ id: s.id, title: s.title })) }));
+export const NAV: NavPage[] = PAGES.map((p) => ({ slug: p.slug, title: p.title, sections: p.sections.filter((s) => s.nav !== false).map((s) => ({ id: s.id, title: s.title })) }));
 
 export function searchIndex(): SearchItem[] {
   const items: SearchItem[] = [];

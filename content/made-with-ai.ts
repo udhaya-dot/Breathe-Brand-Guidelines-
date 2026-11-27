@@ -7,7 +7,7 @@ const page: Page = {
   slug: 'made-with-ai',
   title: 'Made with AI',
   description: 'How to use this guide with Claude, ChatGPT and Cursor: the brand file, ready prompts and a review checklist.',
-  hero: { bg: COLORS.night.hex, fg: '#FFFFFF', mosaic: 'night' },
+  hero: { bg: COLORS.night.hex, fg: '#FFFFFF' },
   sections: [
     {
       id: 'overview',

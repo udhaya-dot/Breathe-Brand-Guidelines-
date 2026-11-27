@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'imagery',
   title: 'Imagery',
   description: 'Photography of people and places, product imagery and rules for AI-generated images.',
-  hero: { bg: COLORS.fog.hex, fg: COLORS.ink.hex, mosaic: 'sky' },
+  hero: { bg: COLORS.fog.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'overview',

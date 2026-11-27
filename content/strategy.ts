@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'strategy',
   title: 'Strategy',
   description: 'Mission, vision, positioning, audience and the story we tell.',
-  hero: { bg: COLORS.mint.hex, fg: COLORS.ink.hex, mosaic: 'mint' },
+  hero: { bg: COLORS.mint.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'overview',

@@ -7,7 +7,7 @@ const page: Page = {
   slug: 'color',
   title: 'Colour',
   description: 'The Breathe ESG palette, how much of each colour to use, approved pairs and misuse.',
-  hero: { bg: C.mist.hex, fg: C.ink.hex, mosaic: 'mixed' },
+  hero: { bg: C.mist.hex, fg: C.ink.hex },
   sections: [
     {
       id: 'palette',

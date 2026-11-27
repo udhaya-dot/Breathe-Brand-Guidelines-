@@ -129,7 +129,7 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       return (
         <div className="bento cols-2">
           {b.fonts.map((f) => (
-            <div key={f.name} className="surface" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 28, minHeight: 460 }}>
+            <div key={f.name} className="surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 28, minHeight: 460 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--ink-3)' }}><span>{f.role}</span><span>{f.source}</span></div>
               <div style={{ fontFamily: f.css, fontWeight: 300, fontSize: 120, lineHeight: 0.9, letterSpacing: '-0.04em' }}>Aa</div>
               <div style={{ fontFamily: f.css, fontWeight: 300, fontSize: 26, letterSpacing: '-0.02em' }}>{f.name}</div>
@@ -234,7 +234,7 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
         <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
           {b.items.map((e) => (
             <div key={e.text} className="tile" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div className="surface" style={{ background: 'var(--tile)', aspectRatio: '16/10', padding: 24, display: 'flex', alignItems: 'flex-start' }}>
+              <div className="surface" style={{ background: 'var(--tile)', aspectRatio: '16/10', padding: 20, display: 'flex', alignItems: 'flex-start' }}>
                 <div style={{ fontSize: 'clamp(22px, 2.2vw, 32px)', lineHeight: 1.15, letterSpacing: '-0.03em', fontWeight: 300 }}>{e.text}</div>
               </div>
               <div style={{ fontSize: 13 }}><div>{e.rule}</div><div style={{ color: 'var(--ink-3)' }}>{e.explain}</div></div>
@@ -251,7 +251,7 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
         <div className="slot" style={{ background: COLORS.night.hex, color: '#fff', padding: '56px 40px 48px', display: 'block' }}>
           <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(8, 1fr)', gap: 8 }}>
             {b.names.map((n) => (
-              <div key={n} className="tile" title={n} style={{ aspectRatio: '1', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              <div key={n} className="tile" title={n} style={{ aspectRatio: '1', border: '1px solid rgba(255,255,255,.12)', borderRadius: 'var(--r)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                 <span style={{ width: 24, height: 24, border: '1.5px dashed rgba(255,255,255,.35)', borderRadius: 6 }} />
                 <span className="mono" style={{ fontSize: 10, opacity: 0.55, textAlign: 'center', padding: '0 4px' }}>{n}</span>
               </div>
@@ -277,7 +277,7 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       return (
         <div className="tile-grid" style={{ gridTemplateColumns: `repeat(${b.items.length}, 1fr)` }}>
           {b.items.map((s) => (
-            <div key={s.label} className="tile surface" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16, minHeight: 200 }}>
+            <div key={s.label} className="tile surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16, minHeight: 200 }}>
               <div style={{ fontSize: 64, fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1 }}>{s.value}</div>
               <div style={{ fontSize: 14, color: 'var(--ink-2)', lineHeight: 1.4 }}>{s.label}</div>
               <div className="mono" style={{ fontSize: 11.5, color: 'var(--ink-3)', marginTop: 'auto' }}>Source: {s.source}</div>
@@ -289,7 +289,7 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       return (
         <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
           {b.items.map((n) => (
-            <div key={n.name} className="tile surface" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div key={n.name} className="tile surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ fontSize: 34, fontWeight: 300, letterSpacing: '-0.03em' }}>{n.name}</div>
               <div style={{ fontSize: 14.5, color: 'var(--ink-2)', lineHeight: 1.45 }}>{n.what}</div>
               <div style={{ fontSize: 13.5, lineHeight: 1.45 }}><span style={{ color: 'var(--ink-3)' }}>Write: </span>{n.write}</div>
@@ -349,7 +349,7 @@ function TypeTester({ sample }: { sample: string }) {
   const [size, setSize] = useState(72);
   const [font, setFont] = useState<'sans' | 'mono'>('sans');
   return (
-    <div className="surface" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 24, minHeight: 420 }}>
+    <div className="surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 24, minHeight: 420 }}>
       <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
         <div className="seg" style={{ alignSelf: 'auto' }}>
           <button className={font === 'sans' ? 'on' : ''} onClick={() => setFont('sans')}>Geist</button>
@@ -384,7 +384,7 @@ function LogoTiles() {
               {(['Colour', 'Ink', 'Paper'] as const).map((v) => <button key={v} className={m === v ? 'on' : ''} style={{ height: 26, fontSize: 12.5, padding: '0 10px' }} onClick={() => setMode({ ...mode, [t.k]: v })}>{v}</button>)}
             </div>
             {t.render(fg)}
-            <span className="slot-label" style={{ position: 'absolute', left: 0, bottom: 0, color: fg }}>{t.label}</span>
+            <span className="slot-label" style={{ color: fg }}>{t.label}</span>
             <span style={{ position: 'absolute', right: 14, bottom: 12, fontSize: 12, color: fg, opacity: 0.55 }}>Placeholder until the vector files arrive</span>
           </div>
         );
@@ -412,7 +412,7 @@ function Curves({ curves, durations }: Omit<Extract<Block, { type: 'curve' }>, '
           const [x1, y1, x2, y2] = pts(c.value);
           const P = (x: number, y: number) => `${20 + x * 260},${280 - y * 260}`;
           return (
-            <div key={c.name} className="surface" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div key={c.name} className="surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: 21, letterSpacing: '-0.03em' }}>{c.name}</span>
                 <span style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{c.use}</span>
@@ -515,7 +515,7 @@ function InaraSteps() {
 }
 
 function Curtain() {
-  return <div style={{ position: 'absolute', inset: 24, bottom: 52, background: COLORS.ice.hex, borderRadius: 8, animation: `g-curtain .8s ${EASE.arrive} backwards`, animationDelay: '150ms' }} />;
+  return <div style={{ position: 'absolute', inset: 24, bottom: 52, background: COLORS.ice.hex, borderRadius: 'var(--r)', animation: `g-curtain .8s ${EASE.arrive} backwards`, animationDelay: '150ms' }} />;
 }
 
 function Voice({ traits }: { traits: Extract<Block, { type: 'voice' }>['traits'] }) {
@@ -582,7 +582,7 @@ function AiFile() {
   const [flash, setFlash] = useFlash();
   const url = `${SITE.url}/brand.md`;
   return (
-    <div className="slot" style={{ background: COLORS.night.hex, color: '#fff', padding: 28, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 20, minHeight: 220 }}>
+    <div className="slot" style={{ background: COLORS.night.hex, color: '#fff', padding: 20, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 20, minHeight: 220 }}>
       <div style={{ position: 'absolute', inset: 0, opacity: 0.5 }}><Mosaic tone="night" seed="aifile" cols={30} rows={7} /></div>
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
         <div>
@@ -633,7 +633,7 @@ function Slides() {
   const N = COLORS;
   const S = ({ bg, fg = N.ink.hex, children, name }: { bg: string; fg?: string; children: React.ReactNode; name: string }) => (
     <div className="tile" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ aspectRatio: '16/9', background: bg, color: fg, borderRadius: 8, position: 'relative', overflow: 'hidden', padding: '5%', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)' }}>{children}</div>
+      <div style={{ aspectRatio: '16/9', background: bg, color: fg, borderRadius: 'var(--r)', position: 'relative', overflow: 'hidden', padding: '5%', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)' }}>{children}</div>
       <span style={{ fontSize: 13 }}>{name}</span>
     </div>
   );
@@ -656,7 +656,7 @@ function Social() {
   const N = COLORS;
   const P = ({ bg, fg = N.ink.hex, name, ratio = '4/5', children }: { bg: string; fg?: string; name: string; ratio?: string; children: React.ReactNode }) => (
     <div className="tile" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ aspectRatio: ratio, background: bg, color: fg, borderRadius: 8, position: 'relative', overflow: 'hidden', padding: '7%', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)' }}>{children}</div>
+      <div style={{ aspectRatio: ratio, background: bg, color: fg, borderRadius: 'var(--r)', position: 'relative', overflow: 'hidden', padding: '7%', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)' }}>{children}</div>
       <span style={{ fontSize: 13 }}>{name}</span>
     </div>
   );
@@ -667,7 +667,7 @@ function Social() {
       <P bg={N.mint.hex} fg={N.forest.hex} name="Statement"><div style={h}>Spend less time chasing numbers.</div>{logo(N.forest.hex)}</P>
       <P bg="#fff" name="Stat"><div style={{ fontSize: 'clamp(56px, 7vw, 96px)', fontWeight: 300, letterSpacing: '-0.05em', lineHeight: 1 }}>40+</div><div className="mono" style={{ fontSize: 11, color: N.stone.hex, marginTop: 8 }}>enterprises run sustainability on Breathe ESG</div>{logo(N.ink.hex)}</P>
       <P bg="#EEF3F3" name="Mosaic"><div style={{ position: 'absolute', inset: 0 }}><Mosaic tone="mixed" seed="soc3" cols={12} rows={15} /></div><div style={{ position: 'relative', background: '#fff', borderRadius: 6, padding: '6%', ...h, fontSize: 'clamp(15px, 1.5vw, 20px)' }}>Sustainability should run on connected data.</div></P>
-      <P bg={N.fog.hex} name="Product"><div style={{ ...h, fontSize: 'clamp(15px, 1.5vw, 20px)' }}>Every answer shows its evidence.</div><div style={{ position: 'absolute', left: '12%', right: '-6%', bottom: '-4%', height: '58%', background: '#fff', borderRadius: 8, boxShadow: '0 10px 30px -12px rgba(0,0,0,.25)' }} /></P>
+      <P bg={N.fog.hex} name="Product"><div style={{ ...h, fontSize: 'clamp(15px, 1.5vw, 20px)' }}>Every answer shows its evidence.</div><div style={{ position: 'absolute', left: '12%', right: '-6%', bottom: '-4%', height: '58%', background: '#fff', borderRadius: 'var(--r)', boxShadow: '0 10px 30px -12px rgba(0,0,0,.25)' }} /></P>
       <P bg={N.ice.hex} fg={N.depth.hex} name="Quote"><div style={{ width: '42%', aspectRatio: '1', borderRadius: '50%', background: N.sky.hex, opacity: 0.6 }} /><div style={{ ...h, fontSize: 'clamp(14px, 1.4vw, 19px)', marginTop: '8%' }}>“It gave us confidence.”</div><div className="mono" style={{ fontSize: 10, marginTop: 6, opacity: 0.7 }}>Name, role, company</div></P>
       <P bg={N.night.hex} fg="#fff" name="Event"><div style={{ position: 'absolute', inset: 0, opacity: 0.6 }}><Mosaic tone="night" seed="soc6" cols={12} rows={15} /></div><div style={{ position: 'relative' }}><div className="mono" style={{ fontSize: 10, opacity: 0.6 }}>BREATHE ZERO</div><div style={{ ...h, marginTop: 8 }}>The CSO roundtable</div></div>{logo('#fff')}</P>
     </div>
@@ -680,16 +680,16 @@ function Signature() {
   const html = `<table cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;color:#1B1B1B"><tr><td style="font-size:14px;font-weight:600;padding-bottom:2px">${d.name}</td></tr><tr><td style="font-size:12px;color:#6D6D6D;padding-bottom:8px">${d.role}, Breathe ESG</td></tr><tr><td style="font-size:12px;color:#6D6D6D">${d.phone} &nbsp; <a href="https://www.breatheesg.com" style="color:#1B1B1B">breatheesg.com</a></td></tr></table>`;
   return (
     <div className="bento cols-2">
-      <div className="surface" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
         {(['name', 'role', 'phone'] as const).map((k) => (
           <label key={k} style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12.5, color: 'var(--ink-3)' }}>
             {k[0].toUpperCase() + k.slice(1)}
-            <input value={d[k]} onChange={(e) => setD({ ...d, [k]: e.target.value })} style={{ height: 38, borderRadius: 8, border: '1px solid var(--line-2)', padding: '0 12px', fontSize: 14, color: 'var(--ink)', outline: 'none' }} />
+            <input value={d[k]} onChange={(e) => setD({ ...d, [k]: e.target.value })} style={{ height: 38, borderRadius: 'var(--r)', border: '1px solid var(--line-2)', padding: '0 12px', fontSize: 14, color: 'var(--ink)', outline: 'none' }} />
           </label>
         ))}
       </div>
-      <div className="surface" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <div style={{ flex: 1, border: '1px solid var(--line)', borderRadius: 8, padding: 24 }} dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div style={{ flex: 1, border: '1px solid var(--line)', borderRadius: 'var(--r)', padding: 24 }} dangerouslySetInnerHTML={{ __html: html }} />
         <button className="btn-pill" style={{ alignSelf: 'flex-start' }} onClick={() => {
           try {
             const item = new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([`${d.name}\n${d.role}, Breathe ESG\n${d.phone}  breatheesg.com`], { type: 'text/plain' }) });
@@ -712,7 +712,7 @@ function GridDemo() {
   const fm = formats[f];
   const W = 1000, H = W / fm.ratio, m = Math.min(W, H) * 0.05, g = m / 2, cw = (W - 2 * m - 11 * g) / 12;
   return (
-    <div className="surface" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div className="surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div className="seg" style={{ alignSelf: 'flex-start' }}>{formats.map((x, i) => <button key={x.name} className={i === f ? 'on' : ''} onClick={() => setF(i)}>{x.name}</button>)}</div>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', maxWidth: fm.ratio >= 1 ? '100%' : 420, background: COLORS.paper.hex, borderRadius: 6, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.08)' }}>

@@ -62,7 +62,6 @@ export default function Shell({ nav, index, updated, children }: { nav: NavPage[
         <button className="search-btn trans" onClick={() => setSearch(true)}>
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="7" cy="7" r="4.6" /><path d="m10.5 10.5 3.2 3.2" strokeLinecap="round" /></svg>
           <span style={{ flex: 1, textAlign: 'left' }}>Search</span>
-          <kbd>⌘K</kbd>
         </button>
         <nav className="nav">
           {nav.map((n) => {

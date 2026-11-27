@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'data-visualisation',
   title: 'Data visualisation',
   description: 'Charts for decks, social and reports: fixed scope colours, number style and chart rules.',
-  hero: { bg: COLORS.ice.hex, fg: COLORS.depth.hex, mosaic: 'sky' },
+  hero: { bg: COLORS.ice.hex, fg: COLORS.depth.hex },
   sections: [
     {
       id: 'overview',

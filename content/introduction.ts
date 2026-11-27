@@ -1,11 +1,11 @@
 import type { Page } from '@/lib/types';
-import { COLORS } from '@/lib/brand';
+import { COLORS, SITE } from '@/lib/brand';
 
 const page: Page = {
   slug: 'introduction',
   title: 'Introduction',
   description: 'Who Breathe ESG is, what we stand for, and how to use this guide.',
-  hero: { bg: COLORS.mist.hex, fg: COLORS.ink.hex, mosaic: 'mixed' },
+  hero: { bg: COLORS.mist.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'overview',
@@ -53,15 +53,15 @@ const page: Page = {
       text: 'This guide shows how Breathe ESG looks, sounds and behaves. Use it whenever you make something in our name: a deck, a LinkedIn post, a one-pager, an event banner or a page on the website.\n\nNew to the team? Read Strategy, Language and Graphics first. They are the quickest way to feel the brand.',
     },
     {
-      id: 'for-ai',
-      title: 'For AI',
-      text: 'Working with Claude, ChatGPT, Cursor or another AI tool? Paste this guide’s link, or give it the brand file at /brand.md. It holds every rule, every value and a link to every file. Made with AI has ready prompts for decks, posts and one-pagers.',
-      blocks: [{ type: 'ai-file' }],
-    },
-    {
       id: 'contact',
       title: 'Contact',
       text: 'Questions about the brand, or need a file that is not here? Write to the brand team and we will help. If something is missing from this guide, ask before improvising.',
+    },
+    {
+      id: 'for-ai',
+      title: 'For AI',
+      nav: false,
+      text: `Designing with AI? Give it this guide’s brand file: ${SITE.url}/brand.md. It holds every rule and links to every file. Made with AI has ready prompts for decks, posts and one-pagers.`,
     },
   ],
 };

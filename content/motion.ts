@@ -5,7 +5,7 @@ const page: Page = {
   slug: 'motion',
   title: 'Motion',
   description: 'One curve, three timings, and how the mosaic and INARA move.',
-  hero: { bg: COLORS.mint.hex, fg: COLORS.forest.hex, mosaic: 'mint' },
+  hero: { bg: COLORS.mint.hex, fg: COLORS.forest.hex },
   sections: [
     {
       id: 'overview',

@@ -64,6 +64,8 @@ export type Section = {
   /** Right-column copy. Plain text, blank line for paragraphs. */
   text?: string;
   blocks?: Block[];
+  /** Hide from the sidebar sub-navigation. */
+  nav?: false;
   /** Extra rules that only the AI file needs (precise values, edge cases). */
   ai?: string;
 };
