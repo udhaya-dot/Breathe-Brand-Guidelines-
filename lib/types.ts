@@ -37,7 +37,6 @@ export type Block =
     }
   | { type: 'logo-tiles' }
   | { type: 'logo-construction' }
-  | { type: 'logo-on-colors'; pairs: { bg: string; fg: string; name: string }[] }
   | { type: 'logo-misuse'; items: string[] }
   | { type: 'clearspace' }
   | { type: 'mosaic'; tone: 'mint' | 'sky' | 'mixed' | 'night'; label?: string; height?: number }

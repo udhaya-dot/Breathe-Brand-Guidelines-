@@ -6,15 +6,15 @@ const F = (f: string) => `${SITE.url}/files/logo/${f}`;
 const page: Page = {
   slug: 'logo',
   title: 'Logo',
-  description: 'The Breathe ESG logo, its versions, clearspace, colours and misuse.',
-  hero: { bg: COLORS.fog.hex, fg: COLORS.ink.hex },
+  description: 'The Breathe ESG logo: construction, versions, clearspace and misuse.',
+  hero: { bg: COLORS.depth.hex, fg: '#FFFFFF' },
   sections: [
     {
       id: 'construction',
       title: 'Construction',
       text: 'The logo is the mark and the BREATHE ESG wordmark, side by side. The mark is a stylised B, filled with our gradient from blue (#00AEEF) to green (#39B54A); the wordmark is set in capitals and drawn to sit on the same baseline. Always use the files from this guide; never redraw or rebuild either part.',
       blocks: [{ type: 'logo-construction' }],
-      ai: `Logo files (SVG). Primary, colour: ${F('breathe-esg-logo.svg')}. Colour mark with white wordmark, for dark grounds: ${F('breathe-esg-logo-white.svg')}. All black: ${F('breathe-esg-logo-black.svg')}. All white: ${F('breathe-esg-logo-mono-white.svg')}. Mark: ${F('breathe-esg-mark.svg')}. Wordmark: ${F('breathe-esg-wordmark-black.svg')}. Mark gradient: #00AEEF to #39B54A. Never redraw the logo; place the file.`,
+      ai: `Logo files, SVG and transparent PNG (same name under /png/). Primary, colour: ${F('breathe-esg-logo.svg')} / ${F('png/breathe-esg-logo.png')}. Colour mark with white wordmark, for dark grounds: ${F('breathe-esg-logo-white.svg')}. All black: ${F('breathe-esg-logo-black.svg')}. All white: ${F('breathe-esg-logo-mono-white.svg')}. Mark: ${F('breathe-esg-mark.svg')}. Wordmark: ${F('breathe-esg-wordmark-black.svg')}. Mark gradient: #00AEEF to #39B54A. Never redraw the logo; place the file.`,
     },
     {
       id: 'logos',
@@ -29,31 +29,13 @@ const page: Page = {
       blocks: [{ type: 'clearspace' }],
     },
     {
-      id: 'logo-colors',
-      title: 'Logo colours',
-      text: 'Use the colour logo wherever you can: the gradient mark with an Ink wordmark on light grounds, or a Paper wordmark on dark grounds. When only one colour is possible, use the all-black or all-white version.',
-      blocks: [
-        {
-          type: 'logo-on-colors',
-          pairs: [
-            { bg: COLORS.paper.hex, fg: COLORS.ink.hex, name: 'Ink on Paper' },
-            { bg: COLORS.fog.hex, fg: COLORS.ink.hex, name: 'Ink on Fog' },
-            { bg: COLORS.mint.hex, fg: COLORS.ink.hex, name: 'Ink on Mint' },
-            { bg: COLORS.ice.hex, fg: COLORS.ink.hex, name: 'Ink on Ice' },
-            { bg: COLORS.night.hex, fg: COLORS.paper.hex, name: 'Paper on Night' },
-            { bg: COLORS.depth.hex, fg: COLORS.paper.hex, name: 'Paper on Depth' },
-          ],
-        },
-      ],
-    },
-    {
       id: 'misuse',
       title: 'Misuse',
-      text: 'Keep the logo as it was drawn. These are the mistakes we see most often.',
+      text: 'Keep the logo as it was drawn. Don’t stretch, rotate, recolour or outline it, add shadows or other effects, or let it fade into the background.',
       blocks: [
         {
           type: 'logo-misuse',
-          items: ['Don’t stretch or squash it', 'Don’t recolour the logo', 'Don’t add shadows, glows or outlines', 'Don’t rotate it', 'Don’t place it on a busy photograph', 'Don’t rebuild it in another typeface'],
+          items: ['Don’t stretch it', 'Don’t rotate it', 'Don’t recolour it', 'Don’t add effects', 'Don’t outline it', 'Don’t let it fade out'],
         },
       ],
     },

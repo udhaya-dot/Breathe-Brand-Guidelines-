@@ -36,18 +36,6 @@ const smoothstep = (a: number, b: number, x: number) => {
 };
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
-// Arrive, the site's main curve: cubic-bezier(0, .01, .38, .95) (docs/joisti-reference.md).
-function arrive(x: number) {
-  if (x <= 0) return 0;
-  if (x >= 1) return 1;
-  const [x1, y1, x2, y2] = [0, 0.01, 0.38, 0.95];
-  const bx = (t: number) => ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t;
-  const by = (t: number) => ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t;
-  let lo = 0, hi = 1, t = x;
-  for (let i = 0; i < 20; i++) { t = (lo + hi) / 2; if (bx(t) < x) lo = t; else hi = t; }
-  return by(t);
-}
-
 // Palette sorted by hue (green → teal → blue → lilac), so neighbours blend nicely.
 const hex = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
 const hue = ([r, g, b]: number[]) => {
@@ -187,7 +175,7 @@ export default function BreathingWave() {
       ctx.fillRect(0, 0, w, h);
       const bw = GRID.barW * scale, bh = Math.max(1, GRID.barH * scale);
       const time = (t - t0) / 1000;
-      const ease = reduce ? 1 : arrive((t - t0) / 1000); // fade-in on load: 1s Arrive, per the motion spec
+      const ease = reduce ? 1 : Math.min(1, (t - t0) / 1500); // gentle fade-in on load
       breathAt(t); // make sure upcoming breaths exist
 
       for (let c = 0; c < cols; c++) {

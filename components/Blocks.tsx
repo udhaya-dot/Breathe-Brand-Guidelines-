@@ -4,6 +4,7 @@ import type { Block } from '@/lib/types';
 import { COLORS, EASE, SITE } from '@/lib/brand';
 import { contrast, grade, hexToRgb, isDark } from '@/lib/contrast';
 import Mosaic from './Mosaic';
+import { LogoClearspace, LogoConstruction, LogoMisuse, LogoVersions } from './LogoBlocks';
 import Mark, { Lockup, Wordmark } from './Mark';
 
 const TONES: Record<string, string> = {
@@ -165,67 +166,13 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
         </div>
       );
     case 'logo-tiles':
-      return <LogoTiles />;
-    case 'logo-on-colors':
-      return (
-        <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-          {b.pairs.map((p) => (
-            <div key={p.name} className="tile" style={{ background: p.bg, aspectRatio: '4/3', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)' }}>
-              <Lockup color={p.fg} size={18} />
-              <span style={{ position: 'absolute', left: 16, bottom: 12, fontSize: 12.5, color: p.fg, opacity: 0.7 }}>{p.name}</span>
-            </div>
-          ))}
-        </div>
-      );
+      return <LogoVersions />;
     case 'logo-misuse':
-      return (
-        <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-          {b.items.map((m, i) => {
-            const t: React.CSSProperties[] = [
-              { transform: 'scaleX(1.5)' }, { color: COLORS.leaf.hex }, { filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.45))' }, { transform: 'rotate(-14deg)' }, {}, { fontFamily: 'Georgia, serif' },
-            ];
-            return (
-              <div key={m} className="tile surface" style={{ aspectRatio: '4/3', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: i === 4 ? undefined : '#fff' }}>
-                {i === 4 && <div style={{ position: 'absolute', inset: 0 }}><Mosaic tone="mixed" seed="busy" cols={12} rows={9} cluster={false} /></div>}
-                <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 8, ...t[i], color: undefined, fontFamily: undefined }}>
-                  {i === 5 ? (
-                    <><Mark size={22} /><span style={{ fontSize: 19, letterSpacing: '0.02em', color: COLORS.ink.hex, fontFamily: 'Georgia, serif' }}>BREATHE ESG</span></>
-                  ) : <Lockup size={14} color={(t[i].color as string) ?? COLORS.ink.hex} />}
-                </span>
-                <svg style={{ position: 'absolute', inset: 0 }} width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100"><line x1="0" y1="100" x2="100" y2="0" stroke="#C0392B" strokeOpacity=".55" strokeWidth=".5" vectorEffect="non-scaling-stroke" /></svg>
-                <span style={{ position: 'absolute', left: 16, bottom: 12, fontSize: 12.5, color: 'var(--ink-3)', background: i === 4 ? 'rgba(255,255,255,.85)' : undefined, padding: i === 4 ? '2px 6px' : 0, borderRadius: 4 }}>{m}</span>
-              </div>
-            );
-          })}
-        </div>
-      );
+      return <LogoMisuse items={b.items} />;
     case 'logo-construction':
-      return (
-        <div className="bento cols-1">
-          <div className="surface" style={{ aspectRatio: '16/7', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
-            <div style={{ position: 'relative' }}>
-              <Lockup size={72} color={COLORS.ink.hex} />
-              {[0, 1].map((n) => <span key={n} style={{ position: 'absolute', left: -60, right: -60, height: 1, background: 'rgba(0,174,239,.45)', top: n ? `${(69.71 / 88) * 100}%` : `${(15.79 / 88) * 100}%` }} />)}
-              <span className="mono" style={{ position: 'absolute', right: -60, top: `calc(${(15.79 / 88) * 100}% - 18px)`, fontSize: 11, color: 'var(--ink-3)' }}>cap height</span>
-              <span className="mono" style={{ position: 'absolute', right: -60, top: `calc(${(69.71 / 88) * 100}% + 4px)`, fontSize: 11, color: 'var(--ink-3)' }}>baseline</span>
-            </div>
-            <span className="slot-label">Mark and wordmark, from the official file</span>
-          </div>
-        </div>
-      );
+      return <LogoConstruction />;
     case 'clearspace':
-      return (
-        <div className="bento cols-1">
-          <div className="surface" style={{ aspectRatio: '16/7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ position: 'relative', padding: 32, outline: '1px dashed rgba(17,17,17,.25)', background: 'repeating-linear-gradient(45deg, rgba(0,174,239,.12) 0 6px, transparent 6px 12px)' }}>
-              <div style={{ background: '#fff', padding: 0 }}><Lockup size={40} color={COLORS.ink.hex} /></div>
-              {['top', 'bottom', 'left', 'right'].map((s) => (
-                <span key={s} className="mono" style={{ position: 'absolute', fontSize: 11, color: 'var(--ink-3)', ...(s === 'top' ? { top: 12, left: '50%', transform: 'translateX(-50%)' } : s === 'bottom' ? { bottom: 12, left: '50%', transform: 'translateX(-50%)' } : s === 'left' ? { left: 10, top: '50%', transform: 'translateY(-50%)' } : { right: 10, top: '50%', transform: 'translateY(-50%)' }) }}>x</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      );
+      return <LogoClearspace />;
     case 'mosaic':
       return (
         <div className="bento cols-1">
@@ -376,36 +323,6 @@ function TypeTester({ sample }: { sample: string }) {
       </div>
       <textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} rows={3}
         style={{ border: 0, outline: 0, resize: 'none', background: 'none', fontFamily: font === 'sans' ? 'var(--font-sans)' : 'var(--font-mono)', fontWeight: 300, fontSize: size, lineHeight: 1.05, letterSpacing: font === 'sans' ? '-0.03em' : '-0.03em', flex: 1 }} />
-    </div>
-  );
-}
-
-function LogoTiles() {
-  type Mode = 'Colour' | 'Black' | 'White';
-  const [mode, setMode] = useState<Record<string, Mode>>({});
-  const base = '/files/logo/';
-  const tiles = [
-    { k: 'primary', label: 'Primary logo', span: 2, file: { Colour: 'breathe-esg-logo.svg', Black: 'breathe-esg-logo-black.svg', White: 'breathe-esg-logo-mono-white.svg' }, render: (c: string, m: Mode) => <Lockup color={c} size={44} mono={m !== 'Colour'} /> },
-    { k: 'mark', label: 'Mark', span: 1, file: { Colour: 'breathe-esg-mark.svg', Black: 'breathe-esg-mark-black.svg', White: 'breathe-esg-mark-white.svg' }, render: (c: string, m: Mode) => <Mark size={96} mono={m === 'Colour' ? undefined : c} /> },
-    { k: 'word', label: 'Wordmark', span: 1, file: { Colour: 'breathe-esg-wordmark-black.svg', Black: 'breathe-esg-wordmark-black.svg', White: 'breathe-esg-wordmark-white.svg' }, render: (c: string) => <Wordmark color={c} size={30} /> },
-  ];
-  return (
-    <div className="bento" style={{ gridTemplateColumns: '1fr 1fr' }}>
-      {tiles.map((t) => {
-        const m = mode[t.k] ?? 'Colour';
-        const bg = m === 'White' ? COLORS.night.hex : '#fff';
-        const fg = m === 'White' ? '#fff' : COLORS.ink.hex;
-        return (
-          <div key={t.k} className="slot logo-tile" style={{ gridColumn: `span ${t.span}`, background: bg, aspectRatio: t.span === 2 ? '16/6' : '4/3', alignItems: 'center', justifyContent: 'center', transition: 'background-color .25s var(--ease-arrive)' }}>
-            <div style={{ position: 'absolute', top: 14, left: 14, zIndex: 3 }} className="seg">
-              {(['Colour', 'Black', 'White'] as const).map((v) => <button key={v} className={m === v ? 'on' : ''} onClick={() => setMode({ ...mode, [t.k]: v })}>{v}</button>)}
-            </div>
-            {t.render(fg, m)}
-            <span className="slot-label" style={{ color: fg }}>{t.label}</span>
-            <a className="btn-pill light dl-pill" href={base + t.file[m]} download>Download SVG</a>
-          </div>
-        );
-      })}
     </div>
   );
 }

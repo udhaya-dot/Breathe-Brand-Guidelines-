@@ -269,11 +269,60 @@ a.pager:hover { filter: brightness(0.95); }
 }
 
 .inline-link { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
-.logo-tile .dl-pill { position: absolute; right: 14px; bottom: 12px; z-index: 3; opacity: 0; transform: translateY(4px); transition: opacity .25s var(--ease-arrive), transform .25s var(--ease-arrive); }
-.logo-tile:hover .dl-pill, .logo-tile:focus-within .dl-pill { opacity: 1; transform: none; }
-@media (pointer: coarse) { .logo-tile .dl-pill { opacity: 1; transform: none; } }
 .cover-img { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); object-fit: cover; z-index: 0; }
 .cover-grid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
 /* Cover title: always two lines (Brand / Guidelines), sitting at the bottom. */
 .cover .cover-title { margin-top: auto; }
 .cover .cover-title > span { display: block; }
+
+/* ---------- Logo page tiles (docs/logo-page-spec.md, Figma 1831:57) ---------- */
+.lg-tile { position: relative; border-radius: var(--r); overflow: hidden; transition: background-color 0.25s var(--ease-arrive); }
+.lg-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.lg-cap { position: absolute; z-index: 2; left: 20px; bottom: 14px; font-size: 11px; line-height: 16.5px; letter-spacing: -0.11px; color: var(--ink-2); transition: color 0.25s var(--ease-arrive); }
+.lg-tile[data-mode='White'] .lg-cap { color: rgba(255, 255, 255, 0.6); }
+
+/* Colour / Black / White toggle */
+.lg-toggle { position: absolute; z-index: 3; left: 12px; top: 10px; display: flex; gap: 2px; }
+.lg-toggle button { height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; line-height: 18px; letter-spacing: -0.12px; color: var(--ink); transition: background-color 0.25s var(--ease-arrive), color 0.25s var(--ease-arrive); }
+.lg-toggle button.on { background: rgba(17, 17, 17, 0.09); }
+.lg-toggle button:focus-visible, .lg-dl a:focus-visible { outline: 2px solid #00aeef; outline-offset: 1px; }
+.lg-tile[data-mode='White'] .lg-toggle button { color: #fff; }
+.lg-tile[data-mode='White'] .lg-toggle button.on { background: rgba(255, 255, 255, 0.14); }
+
+/* SVG + PNG download pills: on hover and keyboard focus, always on touch screens */
+.lg-dl { position: absolute; z-index: 3; right: 14px; bottom: 12px; display: flex; gap: 8px; }
+.lg-dl a { height: 32px; padding: 0 12px; border-radius: 10px; background: rgba(219, 219, 219, 0.92); color: var(--ink); font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.g-live .g-area .lg-tile > .lg-dl, .lg-tile > .lg-dl { opacity: 0; transform: translateY(4px); transition: opacity 0.25s var(--ease-arrive), transform 0.25s var(--ease-arrive); }
+.g-live .g-area .lg-tile:hover > .lg-dl, .g-live .g-area .lg-tile:focus-within > .lg-dl, .lg-tile:hover > .lg-dl, .lg-tile:focus-within > .lg-dl { opacity: 1; transform: none; }
+.g-live .g-area.is-in .lg-tile > .lg-dl { animation: none; }
+@media (hover: none) { .g-live .g-area .lg-tile > .lg-dl, .lg-tile > .lg-dl { opacity: 1; transform: none; } }
+
+/* Construction guides: 1px, #111 at 14%, dash 3 / 3 */
+.lg-guides { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lg-guides line { stroke: #111; stroke-opacity: 0.14; stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; }
+
+/* Clearspace box */
+.lg-clear { position: relative; }
+.lg-clear-box { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lg-clear-box .box { fill: none; stroke: rgba(255, 59, 107, 0.22); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.lg-clear-box .sq { fill: rgba(255, 59, 107, 0.035); }
+.lg-clear-mark { position: absolute; opacity: 0.14; }
+
+/* Misuse: the real logo with CSS treatments, struck through */
+.lg-strike { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.lg-strike line { stroke: #111; stroke-opacity: 0.32; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mis-stretch { transform: scale(1.8, 0.8); }
+.mis-rotate { transform: rotate(-16deg); }
+.mis-recolour path { fill: #ff3b6b; }
+.mis-effects svg { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
+.mis-outline path { fill: none; stroke: #1b1b1b; stroke-width: 0.75px; vector-effect: non-scaling-stroke; }
+.mis-fade path { fill: #d8d8d8; }
+
+/* Phones and small tablets: one logo tile per row; tiles with the toggle and downloads get room for them */
+@media (max-width: 900px) {
+  .tile-grid.lg-grid { grid-template-columns: 1fr !important; }
+  .tile-grid.lg-misuse { grid-template-columns: repeat(2, 1fr) !important; }
+  .lg-grid > .lg-tile { grid-column: auto !important; }
+  .lg-tile.lg-has-ui { aspect-ratio: auto !important; height: 240px; }
+}
+@media (max-width: 520px) { .tile-grid.lg-misuse { grid-template-columns: 1fr !important; } }

@@ -18,6 +18,15 @@ function Linked({ text }: { text: string }) {
   return <>{parts.map((t, i) => (i % 2 ? <a key={i} href={t} className="inline-link">{t.replace(/^https?:\/\//, '')}</a> : t))}</>;
 }
 
+/** Pager chevron, 18px (Joisti reference). */
+function Chevron({ dir }: { dir: 'left' | 'right' }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d={dir === 'left' ? 'M10.5 5 6.5 9l4 4' : 'M7.5 5l4 4-4 4'} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function Paragraphs({ text }: { text: string }) {
   return <div className="sec-text">{text.split(/\n\n+/).map((t, i) => <p key={i}><Linked text={t} /></p>)}</div>;
 }
@@ -87,10 +96,10 @@ export default function PageView({ page }: { page: Page }) {
 
       <nav className="foot-nav" aria-label="Pages">
         {prev ? (
-          <Link href={`/${prev.slug}`} className="pager"><span className="t">{prev.title}</span><span>←</span></Link>
+          <Link href={`/${prev.slug}`} className="pager"><span className="t">{prev.title}</span><Chevron dir="left" /></Link>
         ) : <span className="pager" />}
         {next ? (
-          <Link href={`/${next.slug}`} className="pager end"><span className="t">{next.title}</span><span>→</span></Link>
+          <Link href={`/${next.slug}`} className="pager end"><span className="t">{next.title}</span><Chevron dir="right" /></Link>
         ) : <span className="pager" />}
       </nav>
     </article>

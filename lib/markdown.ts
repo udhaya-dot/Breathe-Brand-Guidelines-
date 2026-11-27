@@ -45,11 +45,9 @@ function block(b: Block): string {
     case 'slots':
       return 'Reference images: ' + b.items.map((i) => (i.src ? `[${i.label}](${abs(i.src)})` : `${i.label} (not yet published)`)).join('; ') + '.';
     case 'logo-tiles':
-      return `Versions: primary logo (mark and wordmark), mark only, wordmark only, each in colour, black and white. Files: ${SITE.url}/files/logo/`;
+      return `Versions: primary logo (mark and wordmark), mark only, wordmark only, each in colour, black and white, as SVG (${SITE.url}/files/logo/<name>.svg) and transparent PNG (${SITE.url}/files/logo/png/<name>.png). Names: breathe-esg-logo, breathe-esg-logo-black, breathe-esg-logo-mono-white, breathe-esg-logo-white (colour mark, white wordmark, for dark grounds), breathe-esg-mark, breathe-esg-mark-black, breathe-esg-mark-white, breathe-esg-wordmark-black, breathe-esg-wordmark-white.`;
     case 'logo-construction':
       return '';
-    case 'logo-on-colors':
-      return 'Logo colour on each background: ' + b.pairs.map((p) => p.name).join(', ') + '.';
     case 'logo-misuse':
       return b.items.map((i) => `- ${i}`).join('\n');
     case 'clearspace':

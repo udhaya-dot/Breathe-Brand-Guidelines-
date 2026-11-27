@@ -57,7 +57,7 @@ CSS tokens: `--ease-arrive`, `--ease-glide` in `app/globals.css`; JS copy in `EA
 
 ### Our additions (not in Joisti, same curves)
 - Mosaic squares build in with `sq-in` (0.5s Arrive, per-square delay).
-- Animated cover (`components/CoverGrid.tsx` and `components/covers/`): see the Cover section in CLAUDE.md for the current style and its rules.
+- Animated cover (`components/CoverGrid.tsx` and `components/covers/`): see the Cover section in CLAUDE.md for the current style and its rules. **The cover animation is exempt from this motion spec** (the owner's decision): its own timings, curves and loops stay as they are. Everything else on the site, including the cover title's line reveal, follows the spec.
 
 **Rules for new motion:** use Arrive unless it is a headline (Glide). Keep durations between 0.25s and 1s. Stagger at 70ms. Nothing bounces, nothing loops except the cover. Always add the reduced-motion end state.
 
