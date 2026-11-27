@@ -42,7 +42,7 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 
 ## Logo
 Real vector logo from breatheesg.com is in `public/files/logo/` (colour, black, white, mark, wordmark) and as paths in `lib/logo.ts`; `components/Mark.tsx` renders it (Mark, Wordmark, Lockup). Mark gradient #00AEEF to #39B54A. Never redraw it.
-- Logo page (`/logo`): built 1:1 with Figma node 1831:57 from `docs/logo-page-spec.md`, in `components/LogoBlocks.tsx` (Construction, Logos, Clearspace, Misuse; no Logo colours for now). Every logo tile has the Colour / Black / White toggle and SVG + PNG downloads (`public/files/logo/` and `public/files/logo/png/`). Misuse tiles apply CSS treatments to the real logo. Hero is Depth #0E3A52 per the spec (still being decided: Figma currently shows the mark gradient).
+- Logo page (`/logo`): built 1:1 with Figma node 1831:57 from `docs/logo-page-spec.md`, in `components/LogoBlocks.tsx` (Construction, Logos, Clearspace, Misuse; no Logo colours for now). Every logo tile has the Colour / Black / White toggle and SVG + PNG downloads (`public/files/logo/` and `public/files/logo/png/`). Misuse tiles apply CSS treatments to the real logo. Hero is the mark gradient, #00AEEF bottom-left to #39B54A top-right, as in Figma (owner's decision; Depth was tried and dropped). Only this hero uses the gradient.
 
 ## Cover (Introduction)
 The cover is an animated grid drawn on a canvas. **Its motion is exempt from the Joisti motion spec** (owner's decision): keep its timings and curves as they are; don't "fix" them to Arrive/Glide. `components/CoverGrid.tsx` picks the style set by `COVER_STYLE` in `lib/coverGrid.ts`; each style is its own file in `components/covers/`.

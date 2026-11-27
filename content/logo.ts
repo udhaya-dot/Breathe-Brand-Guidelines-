@@ -1,5 +1,6 @@
 import type { Page } from '@/lib/types';
-import { COLORS, SITE } from '@/lib/brand';
+import { SITE } from '@/lib/brand';
+import { MARK_GRADIENT } from '@/lib/logo';
 
 const F = (f: string) => `${SITE.url}/files/logo/${f}`;
 
@@ -7,7 +8,8 @@ const page: Page = {
   slug: 'logo',
   title: 'Logo',
   description: 'The Breathe ESG logo: construction, versions, clearspace and misuse.',
-  hero: { bg: COLORS.depth.hex, fg: '#FFFFFF' },
+  // Mark gradient, as in Figma 1831:57: blue bottom-left to green top-right.
+  hero: { bg: '#1CB19F', fg: '#FFFFFF', gradient: `linear-gradient(to top right, ${MARK_GRADIENT.from}, ${MARK_GRADIENT.to})` },
   sections: [
     {
       id: 'construction',

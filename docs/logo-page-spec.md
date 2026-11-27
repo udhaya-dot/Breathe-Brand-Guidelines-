@@ -24,7 +24,7 @@ Download control: on tile hover, a pill group fades in bottom-right (right 14, b
 When the White toggle is active, the tile ground turns to Night (#080B12) so the white logo is visible; Colour and Black use the normal tile #ECECEC.
 
 ## Page
-- Hero: 460px, background **#0E3A52 (Depth)** (being decided: alternatives in Figma are Forest #1E4A2A and the mark gradient). Title "Logo", white, Geist Light 148px, line-height 136.16px (.92), letter-spacing −4.44px (−3%), left 20, top 282.
+- Hero: 460px, background: the **mark gradient**, #00AEEF bottom-left to #39B54A top-right (`linear-gradient(to top right, …)`), as in the Figma frame. Decided by the owner on 2026-11-27 (Depth was tried and dropped). Title "Logo", white, Geist Light 148px, line-height 136.16px (.92), letter-spacing −4.44px (−3%), left 20, top 282.
 - Sections in order: Construction, Logos, Clearspace, Misuse. (No Logo colours section for now.) Sidebar sub-items match these four.
 - Section row: title 24px Regular / 28.8 / −0.72px, #111; body 17px / 24.14 / −0.17px, #5C5C5C; two 552px columns, gap 24; padding 77 top (incl. 1px hairline #E8E8E8, none on the first) and 76 bottom. Showcase follows immediately; 8px gaps; 76px after.
 - Tiles: #ECECEC, radius 4, clipped. Captions 11px / 16.5 / −0.11px, #5C5C5C, left 20, 14px from the bottom.

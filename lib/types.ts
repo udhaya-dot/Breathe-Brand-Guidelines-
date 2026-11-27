@@ -74,6 +74,8 @@ export type Hero = {
   bg: string;
   fg: string;
   mosaic?: 'mint' | 'sky' | 'mixed' | 'night';
+  /** Optional CSS gradient painted over `bg` (bg still sets the light/dark tone of the controls). */
+  gradient?: string;
 };
 
 export type Page = {

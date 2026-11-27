@@ -54,7 +54,7 @@ export default function PageView({ page }: { page: Page }) {
           <LineReveal className="cover-title" text="Brand Guidelines" />
         </header>
       ) : noHero ? null : (
-        <header className="hero" data-hero data-dark={dark ? '1' : '0'} style={{ background: page.hero.bg, color: page.hero.fg }}>
+        <header className="hero" data-hero data-dark={dark ? '1' : '0'} style={{ backgroundColor: page.hero.bg, backgroundImage: page.hero.gradient, color: page.hero.fg }}>
           {page.hero.mosaic && <div className="mosaic-bg"><Mosaic tone={page.hero.mosaic} seed={page.slug} cols={16} rows={6} /></div>}
           <LineReveal className="hero-title" text={page.title} />
         </header>
