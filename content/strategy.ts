@@ -77,11 +77,6 @@ const page: Page = {
         },
       ],
     },
-    {
-      id: 'brand',
-      title: 'The feeling',
-      text: 'Breathe ESG should feel like taking a breath after a reporting deadline: calm, clear and in control. Precise like infrastructure, warm like a team that has done this before. The test: does this make a sustainability lead feel more confident, or does it add one more thing to worry about?',
-    },
   ],
 };
 

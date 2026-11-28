@@ -2,6 +2,7 @@ import type { Block, Page } from './types';
 import { PAGES } from '@/content';
 import { COLORS, GRADIENTS, MOSAIC, PALETTE_STATUS, SITE, EASE, gradientCss } from './brand';
 import { contrast, grade, hexToRgb } from './contrast';
+import { BRAND_ICONS } from './icons';
 
 const abs = (href: string) => (href.startsWith('http') ? href : `${SITE.url}${href}`);
 const esc = (s: string) => s.replace(/\|/g, '\\|');
@@ -79,10 +80,24 @@ function block(b: Block): string {
       return b.files.map((f) => `- **${f.name}** (${f.kind}): ${f.href ? abs(f.href) : f.note ?? 'not yet available'}`).join('\n');
     case 'prompts':
       return b.items.map((p) => `**${p.title}** (${p.when})\n\n\`\`\`\n${p.prompt}\n\`\`\``).join('\n\n');
-    case 'icons':
-      return `Approved icons (Untitled UI, line): ${b.names.join(', ')}.`;
+    case 'brand-icons':
+      return (
+        `Brand icons (Breathe's own, isometric, 64 × 64, one 1px line gradient #5BD302 → #53D0E9, lilac #B566FE at 20–30% on shaded faces). One meaning per icon. All icons: ${abs('/files/icons/breathe-brand-icons-svg.zip')} (SVG zip), ${abs('/files/icons/breathe-brand-icons-png.zip')} (PNG zip).\n\n` +
+        table(['Icon', 'Meaning', 'SVG', 'PNG'], BRAND_ICONS.map((i) => [i.name, i.meaning, abs(`/files/icons/brand/svg/${i.name}.svg`), abs(`/files/icons/brand/png/${i.name}.png`)]))
+      );
+    case 'ui-icons':
+      return (
+        'Interface icons (Untitled UI, from the Breathe UI kit, 16 × 16, 1.5px stroke, line and solid). Use one style per piece; never mix with brand icons or other libraries. Downloadable one SVG at a time only.\n\n' +
+        table(['Icon', 'Line SVG', 'Solid SVG'], b.names.map((n) => [n, abs(`/files/icons/untitled/line/${n}.svg`), abs(`/files/icons/untitled/solid/${n}.svg`)]))
+      );
     case 'icon-sizes':
-      return `Icon sizes: ${b.sizes.map((s) => `${s}px`).join(', ')}. Stroke 1.5 at every size.`;
+      return `Sizes: brand icons at ${b.brand.map((s) => `${s}px`).join(', ')}; interface icons at ${b.ui.map((s) => `${s}px`).join(', ')} with a 1.5px stroke.`;
+    case 'icon-principles':
+      return b.items.map((i) => `- ${i.text}`).join('\n');
+    case 'icon-construction':
+      return 'Construction: 64px square, true isometric (30°), one 1px line from #5BD302 (top) to #53D0E9 (bottom), lilac #B566FE at 20–30% on faces turned away from the light.';
+    case 'icon-usage':
+      return "Don't mix brand and interface icons. Don't recolour brand icons. Don't mix line and solid interface icons.";
     case 'chart-demo':
       return 'Example: title states the insight ("Scope 3 is 82% of our footprint"), stacked bar per year with Scope 1, 2, 3 in their fixed colours, direct labels, source line under the chart.';
     case 'stats':

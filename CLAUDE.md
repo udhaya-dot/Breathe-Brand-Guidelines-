@@ -38,7 +38,7 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 - Mosaic only on the cover and the Graphics header; other headers are solid brand colours.
 - 18 pages (Joisti's 13 adapted plus Products & naming, Data visualisation, Presentations, Social media, Made with AI). Phase 2: Co-branding, Claims & proof.
 - British spelling, sentence case. INARA always in capitals.
-- Untitled UI icons are shown, never offered for download (licence).
+- Interface icons (Untitled UI, from the Breathe UI kit) are downloadable one SVG at a time; never as a full-set zip (licence).
 
 ## Logo
 Real vector logo from breatheesg.com is in `public/files/logo/` (colour, black, white, mark, wordmark) and as paths in `lib/logo.ts`; `components/Mark.tsx` renders it (Mark, Wordmark, Lockup). Mark gradient #00AEEF to #39B54A. Never redraw it.
@@ -55,6 +55,11 @@ The cover is an animated grid drawn on a canvas. **Its motion is exempt from the
 - No logo or date on the cover. Title is white, always two lines (Brand / Guidelines).
 - To use a still image instead, set `COVER_IMAGE` in `lib/brand.ts` (2400 x 1800, dark artwork, keep the bottom-left calm).
 - Don't run `npm run build` while `npm run dev` is running: they share `.next` and the dev server breaks.
+
+## Icons
+- Iconography page built 1:1 with Figma node 1851:310 from `docs/iconography-page-spec.md`, in `components/IconBlocks.tsx`. Never redraw or trace an icon; render only from `lib/icons.ts`.
+- Brand icons (24, isometric, 64 × 64): PNG per icon on hover, all as SVG and PNG zips (`public/files/icons/`). Interface icons (44 Untitled UI, line and solid, 16 × 16): one SVG per icon on hover, no names shown, no full-set zip.
+- `design-source/` holds the Figma exports (`breathe-icons-v2.json`). Keep it. `node scripts/import-icons.mjs ./design-source/breathe-icons-v2.json` regenerates `lib/icons.ts` and the icon files; don't re-run it unless the icons change.
 
 ## Waiting on assets (placeholders today)
 Cover image, final palette, photos, application mockups, icon artwork, deck template, social kit, contact for the Contact section.

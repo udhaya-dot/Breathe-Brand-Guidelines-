@@ -1,17 +1,15 @@
 import type { Page } from '@/lib/types';
 import { COLORS } from '@/lib/brand';
+import { UNTITLED_ORDER } from '@/lib/icons';
 
-export const ICON_SET = [
-  'database-01', 'cloud-01', 'file-06', 'file-check-02', 'target-04', 'scales-02', 'dataflow-03', 'bar-chart-10',
-  'line-chart-up-01', 'users-01', 'building-07', 'truck-01', 'lightning-01', 'droplets-01', 'trash-01', 'globe-02',
-  'shield-tick', 'search-lg', 'stars-02', 'upload-cloud-01', 'link-03', 'clock', 'calendar', 'check-circle',
-];
+// The 44 interface icons shown on the page, in order (same for line and solid). docs/iconography-page-spec.md.
+export const ICON_SET: string[] = UNTITLED_ORDER;
 
 const page: Page = {
   slug: 'iconography',
   title: 'Iconography',
-  description: 'Untitled UI line icons: the approved set, grid, stroke and sizes.',
-  hero: { bg: COLORS.sky.hex, fg: COLORS.ink.hex },
+  description: 'Two icon sets: Breathe’s own isometric brand icons and Untitled UI interface icons, with construction, sizes and usage.',
+  hero: { bg: COLORS.lightSky.hex, fg: COLORS.ink.hex },
   sections: [
     {
       id: 'overview',
@@ -20,42 +18,55 @@ const page: Page = {
         {
           type: 'lead',
           label: 'Overview',
-          text: 'Icons help people scan, never decorate. We use one library, Untitled UI, in its line style, so a deck, a post and the product all speak the same visual language.',
+          text: 'Breathe ESG uses two sets of icons. Brand icons are our own: isometric drawings in one gradient line, made for the website, decks and social posts. Interface icons come from Untitled UI and do the small, practical jobs, like buttons, lists and labels. Each set has its own place; never mix them.',
         },
       ],
     },
     {
-      id: 'icons',
-      title: 'Icons',
-      text: 'This is the approved set for marketing and decks. Each icon has one meaning; use the same icon for the same idea every time. Need one that is not here? Ask the brand team instead of borrowing from another library.',
-      blocks: [{ type: 'icons', names: ICON_SET }],
-      ai: 'Use only Untitled UI icons (https://www.untitledui.com/icons), line style. Never mix with Lucide, Material, Font Awesome or emoji. Untitled UI is a licensed library: icon files are not distributed from this guide.',
+      id: 'brand-icons',
+      title: 'Brand icons',
+      text: 'Twenty-four icons drawn for Breathe ESG. Use them to introduce a feature, a step or an idea on the website, in decks and on social posts. Each icon has one meaning: use the same icon for the same idea every time. Hover an icon to download it as a PNG, or take the whole set below.',
+      blocks: [{ type: 'brand-icons' }],
     },
     {
-      id: 'icon-grid',
-      title: 'Icon grid',
-      text: 'Every icon is drawn on a 24px grid with a 1.5px stroke, round caps and round joins. Keep the stroke at 1.5 whatever the size, so icons stay as light as our type.',
-      blocks: [{ type: 'slots', layout: 'grid', items: [{ label: '24 × 24 keyline grid, light', ratio: '4/3', tone: 'fog' }, { label: '24 × 24 keyline grid, dark', ratio: '4/3', tone: 'night' }] }],
+      id: 'construction',
+      title: 'Construction',
+      text: 'Every brand icon is drawn on a 64px square in true isometric, with lines at 30°. One 1px line runs from green (#5BD302) at the top to cyan (#53D0E9) at the bottom. Faces turned away from the light take a soft lilac fill (#B566FE at 20–30%); everything else stays open.',
+      blocks: [{ type: 'icon-construction' }],
     },
     {
       id: 'principles',
       title: 'Principles',
+      text: 'A few qualities run through the whole set. New icons should follow them so they sit comfortably next to the rest.',
       blocks: [
         {
-          type: 'numbered',
+          type: 'icon-principles',
           items: [
-            { title: 'Line, never filled', text: 'Line icons everywhere in marketing. Filled icons belong to the product’s navigation only.' },
-            { title: 'One colour', text: 'Ink on light grounds, Paper on dark grounds. A Leaf or Sky icon only inside a coloured chip.' },
-            { title: 'With a label', text: 'An icon supports a word; it never replaces one in a headline or a button.' },
+            { icon: 'layers', text: 'Isometric, always at 30°.' },
+            { icon: 'documents', text: 'One 1px line, one gradient.' },
+            { icon: 'pyramid', text: 'Lilac only on the faces in shade.' },
           ],
         },
       ],
     },
     {
+      id: 'interface-icons',
+      title: 'Interface icons',
+      text: 'For buttons, lists, labels and other small jobs we use Untitled UI icons, the same set as the Breathe platform. These are the 44 we use most in brand work, in line and solid. Switch styles at the top left; hover an icon to download its SVG.',
+      blocks: [{ type: 'ui-icons', names: ICON_SET }],
+      ai: 'Use only Untitled UI icons (https://www.untitledui.com/icons) for interface jobs, line or solid, one style per piece. Never mix with Lucide, Material, Font Awesome or emoji. Untitled UI is a licensed library: download icons one at a time from this guide, never redistribute the set.',
+    },
+    {
       id: 'sizes',
       title: 'Sizes',
-      text: 'Icons are drawn for a small set of sizes. Use these rather than scaling freely, so strokes stay crisp.',
-      blocks: [{ type: 'icon-sizes', sizes: [16, 20, 24, 32, 48] }],
+      text: 'Each set is drawn for a few sizes. Use these rather than scaling freely, so lines stay crisp: brand icons from 32 to 96px, interface icons at 16, 20 or 24px with a 1.5px stroke.',
+      blocks: [{ type: 'icon-sizes', brand: [32, 48, 64, 96], ui: [16, 20, 24] }],
+    },
+    {
+      id: 'usage',
+      title: 'Usage',
+      text: 'Keep each set doing its own job. These are the mistakes we see most often.',
+      blocks: [{ type: 'icon-usage' }],
     },
   ],
 };

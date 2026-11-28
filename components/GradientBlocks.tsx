@@ -8,8 +8,6 @@ import { useState } from 'react';
 import { GRADIENTS, gradientCss, type Gradient } from '@/lib/brand';
 import Mark from './Mark';
 
-const NIGHT = '#080B12';
-
 function useCopied(): [string | null, (key: string, text: string) => void] {
   const [k, set] = useState<string | null>(null);
   return [k, (key, text) => {
@@ -39,40 +37,6 @@ function GradientTile({ g, ratio, copied, onCopy, note }: { g: Gradient; ratio: 
       <span className="gr-stops mono">{stopsText(g)}</span>
       <CopyHint on={copied} />
     </button>
-  );
-}
-
-// Deterministic pseudo-random, so the server and browser draw the same strip.
-const hash = (a: number, b: number) => {
-  let h = (a * 374761393 + b * 668265263) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
-};
-const mix = (a: string, b: string, t: number) => {
-  const p = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
-  const [x, y] = [p(a), p(b)];
-  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`;
-};
-
-/** 24 columns of 73 × 8 bars on Night, coloured along the pixel gradients, like the cover. */
-function PixelStrip() {
-  const W = 2400, H = 340, cols = 24, dx = 97, x0 = 48, dy = 16, y0 = 26, rows = Math.floor((H - y0 - 84) / dy) + 1; // bottom kept clear for the caption
-  const bars: React.ReactNode[] = [];
-  for (let r = 0; r < rows; r++) {
-    const g = GRADIENTS.pixel[Math.floor(hash(r, 7) * GRADIENTS.pixel.length)];
-    for (let c = 0; c < cols; c++) {
-      const x = x0 + c * dx, y = y0 + r * dy;
-      // Lit bars cluster in soft waves; the rest stay as faint base bars.
-      const wave = 0.5 + 0.5 * Math.sin(c * 0.45 + r * 0.6 + hash(r, 3) * 6);
-      const lit = hash(c, r) < 0.25 + 0.55 * wave;
-      bars.push(<rect key={`${c}-${r}`} x={x} y={y} width={73} height={8} fill={lit ? mix(g.stops[0][0], g.stops[g.stops.length - 1][0], c / (cols - 1)) : 'rgba(255,255,255,0.04)'} />);
-    }
-  }
-  return (
-    <div className="tile gr-strip" style={{ aspectRatio: '1128 / 160', background: NIGHT }}>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">{bars}</svg>
-      <span className="gr-cap light">In use: pixels on Night</span>
-    </div>
   );
 }
 
@@ -119,7 +83,6 @@ export default function Gradients() {
           <GradientTile key={g.name} g={g} ratio={`${(1128 - 16) / 3} / 280`} copied={copied === g.name} onCopy={() => copy(g.name, gradientCss(g))} note={i === 0 ? 'the most used' : undefined} />
         ))}
       </div>
-      <div className="tile-grid"><PixelStrip /></div>
 
       <div className="group-label">Field gradients · behind product shots and hero visuals</div>
       <div className="tile-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>

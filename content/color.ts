@@ -58,13 +58,6 @@ const page: Page = {
                 { ...C.haze, note: 'Field gradients' },
               ],
             },
-            {
-              name: 'Logo only',
-              colors: [
-                { ...C.logoBlue, note: 'The mark gradient, start' },
-                { ...C.logoGreen, note: 'The mark gradient, end' },
-              ],
-            },
           ],
         },
       ],

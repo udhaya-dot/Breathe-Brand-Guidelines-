@@ -21,7 +21,7 @@ const page: Page = {
     {
       id: 'chart-colours',
       title: 'Chart colours',
-      text: 'Scope colours never change, so a reader learns them once. Ink carries the series that matters; everything else steps back to grey.',
+      text: 'Scope colours never change, so a reader learns them once: Leaf, Sky and Lilac, three of the five pixel colours. Ink carries the series that matters; everything else steps back to grey.\n\nThe pixel colours are light, so label series directly, and separate stacked segments with a 1px Paper gap.',
       blocks: [
         {
           type: 'swatches',
@@ -29,9 +29,9 @@ const page: Page = {
             {
               name: 'Emission scopes',
               colors: [
-                { name: 'Scope 1', hex: '#1E4A2A', note: 'Direct emissions' },
-                { name: 'Scope 2', hex: '#6CC24A', note: 'Purchased energy' },
-                { name: 'Scope 3', hex: '#5AAFD6', note: 'Value chain' },
+                { name: 'Scope 1', hex: '#78DE6B', note: 'Direct emissions (Leaf)' },
+                { name: 'Scope 2', hex: '#61BDF0', note: 'Purchased energy (Sky)' },
+                { name: 'Scope 3', hex: '#B599D9', note: 'Value chain (Lilac)' },
               ],
             },
             {
@@ -39,14 +39,14 @@ const page: Page = {
               colors: [
                 { name: 'Focus', hex: '#1B1B1B', note: 'The series the story is about' },
                 { name: 'Context', hex: '#C9CDD1', note: 'Every other series' },
-                { name: 'Target', hex: '#0E3A52', note: 'Targets and baselines, dashed' },
+                { name: 'Target', hex: '#6D6D6D', note: 'Targets and baselines, dashed (Stone)' },
                 { name: 'Reduction', hex: '#78DE6B', note: 'Positive change (Leaf)' },
               ],
             },
           ],
         },
       ],
-      ai: 'Scope colours are fixed: Scope 1 #1E4A2A, Scope 2 #6CC24A, Scope 3 #5AAFD6. Never use red and green to mean bad and good; use labels.',
+      ai: 'Scope colours are fixed: Scope 1 Leaf #78DE6B, Scope 2 Sky #61BDF0, Scope 3 Lilac #B599D9. Focus series Ink #1B1B1B; context #C9CDD1; targets and baselines Stone #6D6D6D, dashed; reduction Leaf. Label series directly and separate stacked segments with a 1px Paper (#FCFCFC) gap. Never use red and green to mean bad and good; use labels.',
     },
     {
       id: 'example',

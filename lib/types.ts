@@ -48,8 +48,12 @@ export type Block =
   | { type: 'examples'; items: { text: string; rule: string; explain: string }[] }
   | { type: 'downloads'; files: { name: string; kind: string; href?: string; note?: string }[] }
   | { type: 'prompts'; items: { title: string; when: string; prompt: string }[] }
-  | { type: 'icons'; names: string[] }
-  | { type: 'icon-sizes'; sizes: number[] }
+  | { type: 'brand-icons' }
+  | { type: 'icon-construction' }
+  | { type: 'icon-principles'; items: { icon: string; text: string }[] }
+  | { type: 'ui-icons'; names: string[] }
+  | { type: 'icon-sizes'; brand: number[]; ui: number[] }
+  | { type: 'icon-usage' }
   | { type: 'chart-demo' }
   | { type: 'stats'; items: { value: string; label: string; source: string }[] }
   | { type: 'naming'; items: { name: string; what: string; write: string; never: string }[] }

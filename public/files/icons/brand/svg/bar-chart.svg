@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none"><g transform="translate(-320 -160)"><g>
+<g>
+<g>
+<path d="M333.333 194L324 189.333L333.333 183.333V194Z" fill="#AD5EFF" fill-opacity="0.19"/>
+<path d="M322.666 189.333L333.333 194.667" stroke="url(#paint85_linear_2_26)"/>
+<path d="M335.999 206.667L324.14 200.737C323.237 200.285 322.666 199.362 322.666 198.352V190.981C322.666 189.971 323.237 189.048 324.14 188.596L333.333 184" stroke="url(#paint86_linear_2_26)"/>
+<path d="M354.666 197.333V181.333L370.666 173.333V189.333L354.666 197.333Z" fill="#AD5EFF" fill-opacity="0.19"/>
+<path d="M365.332 221.333V202.667L381.332 194.667V213.333L365.332 221.333Z" fill="#AD5EFF" fill-opacity="0.19"/>
+<path d="M344 176L354.667 181.333L370.667 173.333" stroke="url(#paint87_linear_2_26)"/>
+<path d="M354.666 197.333L365.333 202.667L381.333 194.667" stroke="url(#paint88_linear_2_26)"/>
+<path d="M365.332 202.667V220" stroke="url(#paint89_linear_2_26)"/>
+<path d="M333.332 176L343.999 181.333" stroke="url(#paint90_linear_2_26)"/>
+<path d="M354.666 181.333V216" stroke="url(#paint91_linear_2_26)"/>
+<path d="M370.667 189.333V174.981C370.667 173.971 370.096 173.048 369.193 172.596L361.789 168.894C360.663 168.331 359.337 168.331 358.211 168.894L345.474 175.263C344.571 175.715 344 176.638 344 177.648V210.667L354.667 216" stroke="url(#paint92_linear_2_26)"/>
+<path d="M381.333 196.315V211.685C381.333 212.695 380.762 213.619 379.859 214.071L367.121 220.439C365.995 221.002 364.67 221.002 363.544 220.439L354.666 216V198.981C354.666 197.972 355.237 197.048 356.14 196.596L370.666 189.333L379.859 193.93C380.762 194.381 381.333 195.305 381.333 196.315Z" stroke="url(#paint93_linear_2_26)"/>
+<path d="M346.665 212L333.332 205.333V177.648C333.332 176.638 333.903 175.715 334.806 175.263L347.543 168.894C348.669 168.331 349.995 168.331 351.121 168.894L354.665 170.667" stroke="url(#paint94_linear_2_26)"/>
+</g>
+</g>
+</g></g><defs><linearGradient id="paint85_linear_2_26" x1="327.999" y1="189.333" x2="327.999" y2="194.667" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint86_linear_2_26" x1="329.333" y1="184" x2="329.333" y2="206.667" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint87_linear_2_26" x1="357.333" y1="173.333" x2="357.333" y2="181.333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint88_linear_2_26" x1="367.999" y1="194.667" x2="367.999" y2="202.667" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint89_linear_2_26" x1="365.832" y1="202.667" x2="365.832" y2="220" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint90_linear_2_26" x1="338.665" y1="176" x2="338.665" y2="181.333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint91_linear_2_26" x1="355.166" y1="181.333" x2="355.166" y2="216" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint92_linear_2_26" x1="357.333" y1="168.472" x2="357.333" y2="216" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint93_linear_2_26" x1="367.999" y1="189.333" x2="367.999" y2="220.861" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient><linearGradient id="paint94_linear_2_26" x1="343.999" y1="168.472" x2="343.999" y2="212" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5BD302"/>
+<stop offset="1" stop-color="#53D0E9"/>
+</linearGradient></defs></svg>

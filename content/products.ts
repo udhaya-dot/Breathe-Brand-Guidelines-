@@ -4,7 +4,7 @@ import { COLORS } from '@/lib/brand';
 const page: Page = {
   slug: 'products',
   title: 'Products & naming',
-  description: 'How we name and write the company, the platform, INARA, modules and frameworks.',
+  description: 'How we name and write the company, the platform, INARA, Breathe Zero and Breathe Academy.',
   hero: { bg: COLORS.ice.hex, fg: COLORS.ink.hex },
   sections: [
     {
@@ -34,54 +34,6 @@ const page: Page = {
         },
       ],
       ai: 'Product version labels (for example “2.1”) are not part of the INARA name in marketing. Never write “Inara 2.1”.',
-    },
-    {
-      id: 'modules',
-      title: 'Modules',
-      text: 'Module names are written in title case, exactly as below, with the one-line description when you need to explain them.',
-      blocks: [
-        {
-          type: 'table',
-          columns: ['Module', 'One line', 'Short form'],
-          rows: [
-            ['ESG Data Management', 'Organise sustainability data.', 'ESG data'],
-            ['Reporting', 'Prepare disclosures with confidence.', 'Reporting'],
-            ['Carbon Accounting', 'Measure Scope 1 and 2 emissions.', 'Carbon accounting'],
-            ['Scope 3 Emissions', 'Measure indirect emissions.', 'Scope 3'],
-            ['Product Carbon Footprint', 'Calculate product emissions.', 'PCF (after first use)'],
-            ['Materiality Assessment', 'Identify what matters most.', 'Materiality'],
-            ['Decarbonisation', 'Plan carbon reductions.', 'Decarbonisation'],
-            ['Value Chain', 'Collaborate with suppliers.', 'Value chain'],
-          ],
-        },
-      ],
-    },
-    {
-      id: 'plans',
-      title: 'Plans',
-      text: 'Start for free gives anyone INARA with 100 AI credits. Breathe ESG platform is for organisations ready to run ESG, carbon and supplier workflows in one place. Custom Enterprise adds custom implementation, dedicated support and advanced permissions. Prices are never published in marketing material; point people to a conversation instead.',
-    },
-    {
-      id: 'frameworks',
-      title: 'Frameworks and terms',
-      text: 'Our readers know these terms. Write them correctly, spell out the full name once in long documents, and never invent your own abbreviation.',
-      blocks: [
-        {
-          type: 'table',
-          columns: ['Write', 'Means', 'Notes'],
-          rows: [
-            ['BRSR', 'Business Responsibility and Sustainability Reporting', 'India, SEBI'],
-            ['BRSR Core', 'The assured subset of BRSR', 'Two words'],
-            ['CSRD / ESRS', 'Corporate Sustainability Reporting Directive and its standards', 'EU'],
-            ['ISSB', 'International Sustainability Standards Board', 'IFRS S1, IFRS S2'],
-            ['CDP', 'Formerly the Carbon Disclosure Project', 'Never expand it'],
-            ['CBAM', 'Carbon Border Adjustment Mechanism', 'EU'],
-            ['NGRBC', 'National Guidelines on Responsible Business Conduct', 'Nine principles'],
-            ['Scope 1, Scope 2, Scope 3', 'GHG Protocol emission scopes', 'Capital S, numeral, no hyphen'],
-            ['tCO₂e', 'Tonnes of carbon dioxide equivalent', 'Subscript ₂; tCO2e only where subscript is impossible'],
-          ],
-        },
-      ],
     },
   ],
 };

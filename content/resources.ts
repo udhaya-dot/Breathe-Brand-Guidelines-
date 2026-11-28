@@ -21,6 +21,8 @@ const page: Page = {
             { name: 'Colour palette', kind: 'CSS, JSON', href: '/files/breathe-palette.json' },
             { name: 'Geist', kind: 'Google Fonts', href: 'https://fonts.google.com/specimen/Geist' },
             { name: 'Geist Mono', kind: 'Google Fonts', href: 'https://fonts.google.com/specimen/Geist+Mono' },
+            { name: 'Brand icons: SVG (zip)', kind: 'SVG, 24 icons', href: '/files/icons/breathe-brand-icons-svg.zip' },
+            { name: 'Brand icons: PNG (zip)', kind: 'PNG, 24 icons', href: '/files/icons/breathe-brand-icons-png.zip' },
             { name: 'Untitled UI icons', kind: 'Licensed library', href: 'https://www.untitledui.com/icons' },
             { name: 'Deck template', kind: 'Google Slides, PowerPoint', note: 'Coming soon' },
             { name: 'Social kit', kind: 'PNG', note: 'Coming soon' },

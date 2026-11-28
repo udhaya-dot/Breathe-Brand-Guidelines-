@@ -5,6 +5,7 @@ import { COLORS, EASE, SITE } from '@/lib/brand';
 import { contrast, grade, hexToRgb, isDark } from '@/lib/contrast';
 import Mosaic from './Mosaic';
 import Gradients from './GradientBlocks';
+import { BrandIcons, IconConstruction, IconPrinciples, IconSizes, IconUsage, InterfaceIcons } from './IconBlocks';
 import { LogoClearspace, LogoConstruction, LogoMisuse, LogoVersions } from './LogoBlocks';
 import Mark, { Lockup, Wordmark } from './Mark';
 
@@ -211,31 +212,18 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       return <Downloads files={b.files} />;
     case 'prompts':
       return <Prompts items={b.items} />;
-    case 'icons':
-      return (
-        <div className="slot" style={{ background: COLORS.night.hex, color: '#fff', padding: '56px 40px 48px', display: 'block' }}>
-          <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(8, 1fr)', gap: 8 }}>
-            {b.names.map((n) => (
-              <div key={n} className="tile" title={n} style={{ aspectRatio: '1', border: '1px solid rgba(255,255,255,.12)', borderRadius: 'var(--r)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                <span style={{ width: 24, height: 24, border: '1.5px dashed rgba(255,255,255,.35)', borderRadius: 6 }} />
-                <span className="mono" style={{ fontSize: 10, opacity: 0.55, textAlign: 'center', padding: '0 4px' }}>{n}</span>
-              </div>
-            ))}
-          </div>
-          <p style={{ margin: '20px 0 0', fontSize: 12.5, opacity: 0.6 }}>Icon artwork appears here once the approved set is exported from the Breathe UI kit.</p>
-        </div>
-      );
+    case 'brand-icons':
+      return <BrandIcons />;
+    case 'icon-construction':
+      return <IconConstruction />;
+    case 'icon-principles':
+      return <IconPrinciples items={b.items} />;
+    case 'ui-icons':
+      return <InterfaceIcons names={b.names} />;
     case 'icon-sizes':
-      return (
-        <div className="surface" style={{ padding: '48px 28px', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 48, flexWrap: 'wrap' }}>
-          {b.sizes.map((s) => (
-            <div key={s} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-              <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={COLORS.ink.hex} strokeWidth={1.5 * (24 / s)} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>
-              <span className="mono" style={{ fontSize: 12, color: 'var(--ink-3)' }}>{s}px</span>
-            </div>
-          ))}
-        </div>
-      );
+      return <IconSizes brand={b.brand} ui={b.ui} />;
+    case 'icon-usage':
+      return <IconUsage />;
     case 'chart-demo':
       return <ChartDemo />;
     case 'stats':
@@ -540,7 +528,7 @@ function AiFile() {
 function ChartDemo() {
   const years = ['FY22', 'FY23', 'FY24', 'FY25'];
   const data = [[3.1, 2.2, 21.5], [2.9, 1.9, 20.8], [2.6, 1.5, 19.6], [2.3, 1.1, 18.2]];
-  const cols = ['#1E4A2A', '#6CC24A', '#5AAFD6'];
+  const cols = [COLORS.leaf.hex, COLORS.sky.hex, COLORS.lilac.hex]; // Scope 1, 2, 3
   const max = 30;
   return (
     <div className="surface" style={{ padding: 32 }}>
@@ -552,7 +540,7 @@ function ChartDemo() {
           return (
             <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch', height: '100%', justifyContent: 'flex-end' }}>
               <div className="mono" style={{ fontSize: 12.5, textAlign: 'center', marginBottom: 6 }}>{total.toFixed(1)}</div>
-              {[2, 1, 0].map((s) => <div key={s} style={{ height: `${(d[s] / max) * 100}%`, background: cols[s] }} />)}
+              {[2, 1, 0].map((s) => <div key={s} style={{ height: `${(d[s] / max) * 100}%`, background: cols[s], borderTop: s < 2 ? `1px solid ${COLORS.paper.hex}` : undefined }} />)}
             </div>
           );
         })}
@@ -581,7 +569,7 @@ function Slides() {
       <S bg={N.mint.hex} fg={N.ink.hex} name="2. Section divider"><div className="mono" style={{ fontSize: 10 }}>02</div><div style={{ ...h(24), marginTop: 6 }}>How it works</div></S>
       <S bg="#fff" name="3. Statement"><div style={{ ...h(24), position: 'absolute', left: '5%', right: '20%', top: '30%' }}>Sustainability should run on connected data.</div></S>
       <S bg="#fff" name="4. Content"><div style={h(18)}>One dataset, many frameworks</div><div className="mono" style={{ fontSize: 9, color: N.stone.hex, marginTop: 12, lineHeight: 1.7 }}>01 Collect once<br />02 Validate with evidence<br />03 Report everywhere</div></S>
-      <S bg="#fff" name="5. Data"><div style={h(16)}>Scope 3 is 84% of the footprint</div><div style={{ display: 'flex', alignItems: 'flex-end', gap: '8%', height: '55%', marginTop: '6%' }}>{[0.9, 0.85, 0.78, 0.7].map((v, i) => <div key={i} style={{ flex: 1, height: `${v * 100}%`, display: 'flex', flexDirection: 'column' }}><div style={{ flex: 0.84, background: '#5AAFD6' }} /><div style={{ flex: 0.06, background: '#6CC24A' }} /><div style={{ flex: 0.1, background: '#1E4A2A' }} /></div>)}</div></S>
+      <S bg="#fff" name="5. Data"><div style={h(16)}>Scope 3 is 84% of the footprint</div><div style={{ display: 'flex', alignItems: 'flex-end', gap: '8%', height: '55%', marginTop: '6%' }}>{[0.9, 0.85, 0.78, 0.7].map((v, i) => <div key={i} style={{ flex: 1, height: `${v * 100}%`, display: 'flex', flexDirection: 'column' }}><div style={{ flex: 0.84, background: N.lilac.hex }} /><div style={{ flex: 0.06, background: N.sky.hex, borderTop: '1px solid #fff' }} /><div style={{ flex: 0.1, background: N.leaf.hex, borderTop: '1px solid #fff' }} /></div>)}</div></S>
       <S bg={N.fog.hex} name="6. Quote"><div style={{ ...h(16), maxWidth: '80%' }}>“Every emissions figure is easy to explain.”</div><div className="mono" style={{ fontSize: 9, color: N.stone.hex, position: 'absolute', bottom: '8%' }}>Name, role, company</div></S>
       <S bg="#fff" name="7. Logo wall"><div style={h(14)}>Trusted by 40+ enterprises</div><div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '6%', marginTop: '8%' }}>{Array.from({ length: 10 }).map((_, i) => <span key={i} style={{ height: 10, borderRadius: 2, background: '#D9D9D9' }} />)}</div></S>
       <S bg="#EEF3F3" name="8. Closing"><div style={{ position: 'absolute', inset: 0 }}><Mosaic tone="mixed" seed="s8" cols={24} rows={14} /></div><div style={{ position: 'relative', background: '#fff', borderRadius: 6, padding: '4%', width: '60%', ...h(16) }}>Book a demo<div className="mono" style={{ fontSize: 9, color: N.stone.hex, marginTop: 6 }}>breatheesg.com</div></div></S>
