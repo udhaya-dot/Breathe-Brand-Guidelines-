@@ -36,7 +36,7 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 - No AI-mode toggle; AI content is served as markdown files plus a "For AI" row on the Introduction.
 - No "Made in" badge.
 - Mosaic only on the cover and the Graphics header; other headers are solid brand colours.
-- 18 pages (Joisti's 13 adapted plus Products & naming, Data visualisation, Presentations, Social media, Made with AI). Phase 2: Co-branding, Claims & proof.
+- 16 pages (Joisti's 13 adapted plus Products & naming, Data visualisation, Presentations, Social media, Made with AI; Imagery and Layout removed by the owner on 2026-11-28). Phase 2: Co-branding, Claims & proof.
 - British spelling, sentence case. INARA always in capitals.
 - Interface icons (Untitled UI, from the Breathe UI kit) are downloadable one SVG at a time; never as a full-set zip (licence).
 

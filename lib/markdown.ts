@@ -177,7 +177,7 @@ ${PAGES.map((p) => `- [${p.title}](${SITE.url}/${p.slug}): ${p.description} Mark
 export function llmsTxt(): string {
   return `# Breathe ESG brand guidelines
 
-> How the Breathe ESG brand looks, sounds and writes: strategy, naming, logo, colour, typography, graphics, imagery, data visualisation, motion, layout, language, presentations, social media and AI prompts.
+> How the Breathe ESG brand looks, sounds and writes: strategy, naming, logo, colour, typography, graphics, iconography, data visualisation, motion, language, presentations, social media and AI prompts.
 
 The complete guide in one file, for AI tools: ${SITE.url}/brand.md
 

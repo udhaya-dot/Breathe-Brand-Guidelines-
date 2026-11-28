@@ -11,7 +11,7 @@ Render both from `lib/icons.ts` as inline SVG. Never redraw, trace or swap in an
 ## Page
 - Hero: 460px, background **#A6E0F7** (Light sky, website value; palette still being decided), title "Iconography" in Ink #1B1B1B, Geist Light 148 / 136.16 / −4.44px, left 20, top 282.
 - Sidebar sub-items: Overview, Brand icons, Construction, Principles, Interface icons, Sizes, Usage.
-- Pager: previous Graphics (#E9E9E9), next Imagery (#DEDEDE).
+- Pager: previous Graphics (#E9E9E9), next Data visualisation (#DEDEDE). (Imagery page removed.)
 - Section rows, tiles, captions: same as every page (title 24px, body 17px #5C5C5C, two 552 columns, padding 77/76, showcase gap 8, 76 after). Tiles #ECECEC, radius 4.
 
 ## 1. Overview (lead, no tile)
