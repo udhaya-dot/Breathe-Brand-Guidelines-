@@ -54,7 +54,14 @@ export type Block =
   | { type: 'ui-icons'; names: string[] }
   | { type: 'icon-sizes'; brand: number[]; ui: number[] }
   | { type: 'icon-usage' }
-  | { type: 'chart-demo' }
+  | { type: 'dv-principles'; captions: string[] }
+  | { type: 'dv-colour-jobs' }
+  | { type: 'dv-categories'; cards: { title: string; text: string }[] }
+  | { type: 'dv-structures' }
+  | { type: 'dv-examples' }
+  | { type: 'dv-where' }
+  | { type: 'dv-interaction' }
+  | { type: 'dv-files' }
   | { type: 'stats'; items: { value: string; label: string; source: string }[] }
   | { type: 'naming'; items: { name: string; what: string; write: string; never: string }[] }
   | { type: 'slides' }
@@ -81,6 +88,8 @@ export type Hero = {
   mosaic?: 'mint' | 'sky' | 'mixed' | 'night';
   /** Optional CSS gradient painted over `bg` (bg still sets the light/dark tone of the controls). */
   gradient?: string;
+  /** Each word of the title on its own line. */
+  stack?: boolean;
 };
 
 export type Page = {
@@ -89,4 +98,6 @@ export type Page = {
   description: string;
   hero: Hero;
   sections: Section[];
+  /** Light | Dark switch at the top of the page (Data visualisation only). */
+  themeSwitch?: boolean;
 };

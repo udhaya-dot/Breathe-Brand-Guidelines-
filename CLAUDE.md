@@ -61,5 +61,10 @@ The cover is an animated grid drawn on a canvas. **Its motion is exempt from the
 - Brand icons (24, isometric, 64 × 64): PNG per icon on hover, all as SVG and PNG zips (`public/files/icons/`). Interface icons (44 Untitled UI, line and solid, 16 × 16): one SVG per icon on hover, no names shown, no full-set zip.
 - `design-source/` holds the Figma exports (`breathe-icons-v2.json`). Keep it. `node scripts/import-icons.mjs ./design-source/breathe-icons-v2.json` regenerates `lib/icons.ts` and the icon files; don't re-run it unless the icons change.
 
+## Data visualisation
+- Built 1:1 with Figma 1898:788 (light) / 1898:1135 (dark) from `docs/data-visualisation-page-spec.md`. Charts are plain SVG in `components/DataViz.tsx` (no chart library); copy and data in `content/data-visualisation.ts`; tokens in `lib/dataviz.ts` (also generates `public/files/dataviz/` in prebuild/predev via `scripts/generate-dataviz-files.ts`).
+- The only page with dark mode: its Light | Dark switch sets `data-theme="dark"` on `<html>` and removes it on leave (effect cleanup, pagehide). Always starts light, never saved. No other page may read or set `data-theme`.
+- Every chart animates once on scroll (`dv-` keyframes in globals.css, Arrive); switching mode never replays it; reduced motion shows the final state.
+
 ## Waiting on assets (placeholders today)
 Cover image, final palette, photos, application mockups, icon artwork, deck template, social kit, contact for the Contact section.

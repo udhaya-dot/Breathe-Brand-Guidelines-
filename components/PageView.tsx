@@ -9,6 +9,8 @@ import LineReveal from './LineReveal';
 import Mosaic from './Mosaic';
 import CoverGrid from './CoverGrid';
 import { GRID } from '@/lib/coverGrid';
+import { ThemeSwitch } from './DataViz';
+import { pageCss } from '@/lib/dataviz';
 
 const RIGHT = new Set(['numbered', 'list']);
 
@@ -56,11 +58,18 @@ export default function PageView({ page }: { page: Page }) {
       ) : noHero ? null : (
         <header className="hero" data-hero data-dark={dark ? '1' : '0'} style={{ backgroundColor: page.hero.bg, backgroundImage: page.hero.gradient, color: page.hero.fg }}>
           {page.hero.mosaic && <div className="mosaic-bg"><Mosaic tone={page.hero.mosaic} seed={page.slug} cols={16} rows={6} /></div>}
-          <LineReveal className="hero-title" text={page.title} />
+          <LineReveal className={`hero-title ${page.hero.stack ? 'stack' : ''}`} text={page.title} />
         </header>
       )}
 
       <div className={`page-body ${noHero ? 'no-hero' : ''}`}>
+        {page.themeSwitch && (
+          <>
+            {/* This page's chart tokens and its dark frame (only active while the switch sets data-theme="dark"). */}
+            <style>{pageCss()}</style>
+            <div className="dv-pagebar"><ThemeSwitch /></div>
+          </>
+        )}
         {page.sections.map((s) => {
           const lead = s.blocks?.find((b) => b.type === 'lead') as { label: string; text: string } | undefined;
           const right = (s.blocks ?? []).filter((b) => RIGHT.has(b.type));

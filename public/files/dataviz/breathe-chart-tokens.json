@@ -1,0 +1,177 @@
+{
+  "name": "Breathe ESG chart tokens",
+  "light": {
+    "chart": {
+      "chart-ink-text": "#0E1726",
+      "chart-ink-2": "#4A5568",
+      "chart-ink-3": "#6B7585",
+      "chart-grid": "#EEF0F3",
+      "chart-axis": "#CDD3DC",
+      "chart-card-line": "#E6E9EE",
+      "chart-track": "#EEF1F5",
+      "chart-ink": "#13264A",
+      "chart-focus": "#3FA9E6",
+      "chart-context": "#D3D9E1",
+      "ui-primary": "#059669",
+      "status-warning": "#D97706",
+      "status-danger": "#E11D48",
+      "chip-better-bg": "#ECFDF5",
+      "chip-better-text": "#065F46",
+      "chip-worse-bg": "#FFF1F2",
+      "chip-worse-text": "#9F1239",
+      "div-better": "#6BAF6A",
+      "div-worse": "#9A7CC9"
+    },
+    "category": [
+      {
+        "slot": 1,
+        "name": "Deep night",
+        "hex": "#13264A"
+      },
+      {
+        "slot": 2,
+        "name": "Sky",
+        "hex": "#3FA9E6"
+      },
+      {
+        "slot": 3,
+        "name": "Leaf",
+        "hex": "#6BAF6A"
+      },
+      {
+        "slot": 4,
+        "name": "Lilac",
+        "hex": "#9A7CC9"
+      },
+      {
+        "slot": 5,
+        "name": "Light sky",
+        "hex": "#A6E0F7"
+      },
+      {
+        "slot": 6,
+        "name": "Forest",
+        "hex": "#1E4A2A"
+      },
+      {
+        "slot": 7,
+        "name": "Lagoon",
+        "hex": "#1A8FA3"
+      },
+      {
+        "slot": 8,
+        "name": "Plum",
+        "hex": "#5E4A8C"
+      },
+      {
+        "slot": 9,
+        "name": "Mint",
+        "hex": "#BFE8B5"
+      },
+      {
+        "slot": 10,
+        "name": "Depth",
+        "hex": "#1F5F99"
+      }
+    ],
+    "scopes": [
+      "#7FC6EC",
+      "#3FA9E6",
+      "#13264A"
+    ],
+    "sequential": [
+      "#D6EEFA",
+      "#9ED5F2",
+      "#3FA9E6",
+      "#1F5F99",
+      "#13264A"
+    ]
+  },
+  "dark": {
+    "chart": {
+      "chart-ink-text": "#F2F5F9",
+      "chart-ink-2": "#A4ADBB",
+      "chart-ink-3": "#7E8899",
+      "chart-grid": "#262E3B",
+      "chart-axis": "#3A4456",
+      "chart-card-line": "#262E3B",
+      "chart-track": "#222A36",
+      "chart-ink": "#E6F4FC",
+      "chart-focus": "#61BDF0",
+      "chart-context": "#3A4352",
+      "ui-primary": "#10B981",
+      "status-warning": "#F59E0B",
+      "status-danger": "#FB7185",
+      "chip-better-bg": "#0F2A22",
+      "chip-better-text": "#6EE7B7",
+      "chip-worse-bg": "#311620",
+      "chip-worse-text": "#FDA4AF",
+      "div-better": "#78DE6B",
+      "div-worse": "#B599D9"
+    },
+    "category": [
+      {
+        "slot": 1,
+        "name": "Ice",
+        "hex": "#E6F4FC"
+      },
+      {
+        "slot": 2,
+        "name": "Sky",
+        "hex": "#61BDF0"
+      },
+      {
+        "slot": 3,
+        "name": "Leaf",
+        "hex": "#78DE6B"
+      },
+      {
+        "slot": 4,
+        "name": "Lilac",
+        "hex": "#B599D9"
+      },
+      {
+        "slot": 5,
+        "name": "Deep sky",
+        "hex": "#2E6EA6"
+      },
+      {
+        "slot": 6,
+        "name": "Mint",
+        "hex": "#BFF2C7"
+      },
+      {
+        "slot": 7,
+        "name": "Lagoon",
+        "hex": "#3BB8CC"
+      },
+      {
+        "slot": 8,
+        "name": "Plum",
+        "hex": "#7B5FB8"
+      },
+      {
+        "slot": 9,
+        "name": "Forest",
+        "hex": "#3F8F4A"
+      },
+      {
+        "slot": 10,
+        "name": "Periwinkle",
+        "hex": "#8FB4E8"
+      }
+    ],
+    "scopes": [
+      "#2F6F9A",
+      "#61BDF0",
+      "#CBEBFA"
+    ],
+    "sequential": [
+      "#1A2C44",
+      "#1F5F99",
+      "#3FA9E6",
+      "#8CCDF2",
+      "#E6F4FC"
+    ]
+  }
+}

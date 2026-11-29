@@ -434,3 +434,186 @@ a.pager:hover { filter: brightness(0.95); }
   .ic-size { margin-bottom: 28px; }
   .tile-grid.ic-grid-wrap { grid-template-columns: 1fr !important; }
 }
+
+/* =================== Data visualisation page (docs/data-visualisation-page-spec.md) =================== */
+/* Tokens come from lib/dataviz.ts (a <style> on this page only). Dark mode = data-theme="dark" on <html>, set by the page switch. */
+.hero-title.stack > span { display: block; }
+html[data-theme='dark'] .brand-link svg path { fill: var(--ink); }
+html.dv-theme-anim, html.dv-theme-anim *, html.dv-theme-anim *::before, html.dv-theme-anim *::after {
+  transition: background-color 0.3s var(--ease-arrive), color 0.3s var(--ease-arrive), fill 0.3s var(--ease-arrive), stroke 0.3s var(--ease-arrive), border-color 0.3s var(--ease-arrive) !important;
+}
+.dv-k { display: none; }
+html[data-theme='dark'] .dv-l { display: none; }
+html[data-theme='dark'] .dv-k { display: inline; }
+
+/* Hero chart and page bar */
+.dv-pagebar { display: flex; justify-content: flex-end; padding-top: 32px; }
+.dv-pagebar + .g-area .g-row { padding-top: 36px; }
+.dv-switch { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--dv-toggle-track); }
+.dv-switch button { padding: 4px 12px; border-radius: 6px; font-size: 12.5px; line-height: 18px; color: var(--dv-toggle-text); }
+.dv-switch button.on { background: var(--dv-toggle-on); color: var(--dv-toggle-on-text); font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.dv-switch button:focus-visible, .dv-btn:focus-visible { outline: 2px solid #00aeef; outline-offset: 1px; }
+
+/* Shared */
+.dv-tile { position: relative; background: var(--fill-2); border-radius: var(--r); overflow: hidden; }
+.dv-svg { display: block; width: 100%; height: auto; overflow: visible; font-variant-numeric: tabular-nums; }
+.dv-fill { position: absolute; inset: 0; }
+.dv-fill .dv-svg { height: 100%; }
+.dv-t11 { font-size: 11px; }
+.dv-med { font-weight: 500; }
+.dv-num { font-variant-numeric: tabular-nums; }
+.dv-legend { display: flex; flex-wrap: wrap; align-items: center; color: var(--chart-ink-2); line-height: 1.4; }
+.dv-legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dv-legend i { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 2px; overflow: hidden; }
+.dv-legend i i { position: absolute; inset: 0; }
+.dv-int-legend > span.sel { color: var(--chart-ink-text); font-weight: 500; }
+.dv-dim { color: var(--chart-ink-3); }
+.dv-chipx { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 7px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.dv-chipx.better { background: var(--chip-better-bg); color: var(--chip-better-text); }
+.dv-chipx.worse { background: var(--chip-worse-bg); color: var(--chip-worse-text); }
+.dv-chip-right { display: flex; justify-content: flex-end; }
+.dv-tooltip { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18)); }
+
+/* Colour jobs */
+.dv-table-tile { padding: 24px 32px 32px; }
+.dv-jobs-row { display: grid; grid-template-columns: 268fr 220fr 340fr 236fr; align-items: start; padding: 16px 0; border-top: 1px solid var(--dv-divider); min-height: 78px; }
+.dv-jobs-row.dv-jobs-head { border-top: 0; padding: 0 0 12px; min-height: 0; font-size: 12px; color: var(--ink-3); }
+.dv-jobs-row > span:nth-child(3) { padding-right: 30px; }
+.dv-jobs-sw { display: flex; gap: 4px; }
+.dv-jobs-sw i { display: block; width: 104px; height: 40px; border-radius: 4px; }
+.dv-jobs-sw i.dv-chipsw { width: 20px; }
+.dv-jobs-name { display: block; font-size: 15px; font-weight: 500; color: var(--ink); }
+.dv-jobs-row code, .dv-cat code { font-family: var(--font-mono), ui-monospace, monospace; }
+.dv-jobs-row code { display: block; margin-top: 4px; font-size: 11.5px; color: var(--ink-3); }
+.dv-jobs-job { font-size: 13.5px; line-height: 19px; color: var(--ink); }
+.dv-jobs-never { font-size: 13.5px; line-height: 19px; color: var(--ink-2); }
+
+/* Category colours */
+.dv-cats { padding: 32px; }
+.dv-cats-labels { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; font-size: 12px; line-height: 18px; color: var(--ink-3); margin-bottom: 10px; }
+.dv-cats-labels span:nth-child(2) { grid-column: 6 / span 5; }
+.dv-cats-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.dv-cat i { display: block; height: 120px; border-radius: 4px; margin-bottom: 12px; }
+.dv-cat code, .dv-cat b { display: block; }
+.dv-cat-n { font-size: 11px; line-height: 16px; color: var(--ink-3); }
+.dv-cat b { font-size: 14px; font-weight: 500; line-height: 20px; color: var(--ink); }
+.dv-cat-hex { font-size: 11.5px; line-height: 16px; color: var(--ink-2); }
+.dv-mini { padding: 20px; min-height: 170px; }
+.dv-mini b { display: block; font-size: 15px; font-weight: 500; }
+.dv-mini p { margin: 10px 0 0; font-size: 13.5px; line-height: 20px; color: var(--ink-2); }
+
+/* Structures */
+.dv-struct { padding: 24px 20px 22px; min-height: 600px; display: flex; flex-direction: column; }
+.dv-struct-name { font-size: 17px; font-weight: 500; line-height: 20px; }
+.dv-struct-rule { margin: 8px 0 0; font-size: 13.5px; line-height: 20px; color: var(--ink-2); min-height: 40px; max-width: 520px; }
+.dv-struct-card { margin-top: 20px; }
+.dv-used { margin: auto 0 0; padding-top: 20px; font-size: 12px; line-height: 17px; color: var(--ink-3); }
+.dv-scope-col { display: flex; flex-direction: column; gap: 6px; color: var(--chart-ink-2); line-height: 1.3; }
+.dv-scope-col b { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--chart-ink-text); }
+.dv-scope-col i { display: inline-block; border-radius: 2px; }
+.dv-scope-col span { font-variant-numeric: tabular-nums; }
+.dv-scope-col small { color: var(--chart-ink-3); line-height: 1.35; }
+
+/* Examples: cards on the canvas */
+.dv-examples { grid-template-columns: 1fr 1fr; }
+.dv-ex-wide { grid-column: 1 / -1; }
+.dv-metric { display: flex; align-items: center; gap: 8px; }
+.dv-big { font-size: 36px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; color: var(--chart-ink-text); font-variant-numeric: tabular-nums; }
+.dv-unit { font-size: 14px; color: var(--chart-ink-3); margin-right: 8px; align-self: flex-end; padding-bottom: 2px; }
+
+/* What goes where */
+.dv-scroll { overflow-x: auto; }
+.dv-where { min-width: 1064px; }
+.dv-where-row { display: grid; grid-template-columns: 168fr 360fr 220fr 316fr; align-items: center; padding: 14px 0; font-size: 13.5px; line-height: 19px; color: var(--ink); }
+.dv-where-row.dv-jobs-head { padding: 0 0 12px; font-size: 12px; color: var(--ink-3); border-bottom: 1px solid var(--dv-divider); }
+.dv-where-row.dv-group:not(:nth-child(2)) { border-top: 1px solid var(--dv-divider); }
+.dv-where-row b { font-weight: 500; }
+.dv-where-struct { color: var(--ink-2); }
+.dv-where-col { display: flex; align-items: center; gap: 12px; color: var(--ink-2); }
+.dv-where-sw { display: flex; gap: 4px; }
+.dv-where-sw i { width: 16px; height: 16px; border-radius: 3px; }
+
+/* Interaction */
+.dv-int { aspect-ratio: 560 / 400; }
+.dv-int-head { position: absolute; left: 20px; right: 20px; top: 20px; }
+.dv-int-head b { font-size: 15px; font-weight: 500; }
+.dv-int-head p { margin: 6px 0 0; font-size: 12.5px; line-height: 18px; color: var(--ink-2); }
+.dv-int-card { position: absolute; left: 3.5714%; top: 25%; width: 92.8571%; }
+
+/* Files and tokens */
+.dv-file { padding: 20px; aspect-ratio: 276 / 180; }
+.dv-file b { display: block; font-size: 15px; font-weight: 500; }
+.dv-file p { margin: 6px 0 0; font-size: 12.5px; line-height: 18px; color: var(--ink-2); }
+.dv-btn { position: absolute; left: 20px; bottom: 20px; height: 26px; padding: 0 10px; border-radius: 6px; background: var(--dv-btn); color: var(--ink); font-size: 11.5px; font-weight: 500; display: inline-flex; align-items: center; }
+.dv-btn.off { color: var(--ink-3); cursor: default; }
+
+/* ---- Chart motion: plays once on scroll (.dv-in), Arrive curve, final state under reduced motion ---- */
+.dv-a { transform-box: fill-box; }
+.dv-gy, .dv-stk { transform-origin: 50% 100%; }
+.dv-gx, .dv-seg { transform-origin: 0 50%; }
+.dv-gxr { transform-origin: 100% 50%; }
+.dv-pop, .dv-cell, .dv-sw { transform-origin: 50% 50%; }
+.dv-draw, .dv-sweep { stroke-dasharray: 1 1; }
+.dv-out { opacity: 0; }
+path.dv-togrey { opacity: 0.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .g-live .dv-chart:not(.dv-in) :is(.dv-gy, .dv-stk) { transform: scaleY(0); }
+  .g-live .dv-chart:not(.dv-in) :is(.dv-gx, .dv-gxr, .dv-seg) { transform: scaleX(0); }
+  .g-live .dv-chart:not(.dv-in) :is(.dv-draw, .dv-sweep) { stroke-dashoffset: 1; }
+  .g-live .dv-chart:not(.dv-in) :is(.dv-pop) { transform: scale(0); }
+  .g-live .dv-chart:not(.dv-in) :is(.dv-fade, .dv-ref, .dv-cell, .dv-chip, .dv-sw, .dv-rise, .dv-tip, .dv-togrey) { opacity: 0; }
+  .g-live .dv-chart:not(.dv-in) .dv-out { opacity: 1; }
+  .g-live .dv-chart:not(.dv-in) .dv-dim { color: inherit; }
+  .dv-in .dv-gy { animation: dv-sy 0.8s var(--ease-arrive) both; }
+  .dv-in .dv-stk { animation: dv-sy 0.5s var(--ease-arrive) both; }
+  .dv-in :is(.dv-gx, .dv-gxr) { animation: dv-sx 0.8s var(--ease-arrive) both; }
+  .dv-in .dv-seg { animation: dv-sx 0.5s var(--ease-arrive) both; }
+  .dv-in .dv-draw { animation: dv-draw 1.2s var(--ease-arrive) both; }
+  .dv-in .dv-sweep { animation: dv-draw 1.1s var(--ease-arrive) both; }
+  .dv-in .dv-pop { animation: dv-pop 0.3s var(--ease-arrive) both; }
+  .dv-in .dv-fade { animation: dv-fade 0.3s var(--ease-arrive) both; }
+  .dv-in .dv-ref { animation: dv-ref 0.4s linear both; }
+  .dv-in .dv-cell { animation: dv-cell 0.4s var(--ease-arrive) both; }
+  .dv-in .dv-chip { animation: dv-chip 0.3s var(--ease-arrive) both; }
+  .dv-in .dv-sw { animation: dv-sw 0.5s var(--ease-arrive) both; }
+  .dv-in .dv-rise { animation: dv-rise 0.6s var(--ease-arrive) both; }
+  .dv-in .dv-tip { animation: dv-tip 0.3s var(--ease-arrive) both; }
+  .dv-in .dv-togrey { animation: dv-ref 0.4s var(--ease-arrive) both; }
+  .dv-in .dv-out { animation: dv-out 0.4s var(--ease-arrive) both; }
+  .dv-in .dv-dim { animation: dv-dim 0.4s var(--ease-arrive) both; }
+  .dv-in .dv-a { animation-delay: calc(var(--base, 330ms) + var(--d, 0ms)); }
+}
+@keyframes dv-sy { from { transform: scaleY(0); } }
+@keyframes dv-sx { from { transform: scaleX(0); } }
+@keyframes dv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dv-pop { from { transform: scale(0); } }
+@keyframes dv-fade { from { opacity: 0; transform: translateY(4px); } }
+@keyframes dv-ref { from { opacity: 0; } }
+@keyframes dv-cell { from { opacity: 0; transform: scale(0.9); } }
+@keyframes dv-chip { from { opacity: 0; transform: translateX(-6px); } }
+@keyframes dv-sw { from { opacity: 0; transform: scale(0.9); } }
+@keyframes dv-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes dv-tip { from { opacity: 0; transform: translateY(6px); } }
+@keyframes dv-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dv-dim { from { color: var(--chart-ink-2); } }
+
+/* Narrow screens: two-up and three-up layouts stack; only the What goes where table scrolls sideways */
+@media (max-width: 900px) {
+  .tile-grid.dv-two, .tile-grid.dv-stack3, .tile-grid.dv-examples, .tile-grid.dv-one { grid-template-columns: 1fr !important; }
+  .dv-ex-wide { grid-column: auto; }
+  .dv-struct { min-height: 0; }
+  .dv-int { aspect-ratio: auto; padding: 20px; }
+  .dv-int-head, .dv-int-card { position: static; width: auto; }
+  .dv-int-card { margin-top: 16px; }
+  .dv-table-tile:not(.dv-scroll) { padding: 20px; }
+  .dv-jobs-row { grid-template-columns: 1fr; gap: 8px; min-height: 0; }
+  .dv-jobs-row.dv-jobs-head { display: none; }
+  .dv-jobs-row:nth-child(2) { border-top: 0; }
+  .dv-jobs-row > span:nth-child(3) { padding-right: 0; }
+  .dv-cats { padding: 20px; min-height: 0; }
+  .dv-cats-labels { display: none; }
+  .dv-cats-row { grid-template-columns: repeat(5, 1fr); row-gap: 16px; }
+  .dv-cat i { height: 72px; }
+  .dv-file { aspect-ratio: auto; min-height: 150px; }
+  .dv-mini { min-height: 0; }
+}

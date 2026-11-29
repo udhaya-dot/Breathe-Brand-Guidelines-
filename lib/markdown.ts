@@ -98,8 +98,16 @@ function block(b: Block): string {
       return 'Construction: 64px square, true isometric (30°), one 1px line from #5BD302 (top) to #53D0E9 (bottom), lilac #B566FE at 20–30% on faces turned away from the light.';
     case 'icon-usage':
       return "Don't mix brand and interface icons. Don't recolour brand icons. Don't mix line and solid interface icons.";
-    case 'chart-demo':
-      return 'Example: title states the insight ("Scope 3 is 82% of our footprint"), stacked bar per year with Scope 1, 2, 3 in their fixed colours, direct labels, source line under the chart.';
+    case 'dv-principles':
+    case 'dv-colour-jobs':
+    case 'dv-structures':
+    case 'dv-examples':
+    case 'dv-where':
+    case 'dv-interaction':
+    case 'dv-files':
+      return ''; // the section's ai text carries the rules
+    case 'dv-categories':
+      return b.cards.map((c) => `- **${c.title}.** ${c.text}`).join('\n');
     case 'stats':
       return b.items.map((s) => `- ${s.value}: ${s.label} (source: ${s.source})`).join('\n');
     case 'naming':

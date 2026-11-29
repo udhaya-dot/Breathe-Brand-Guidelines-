@@ -1,0 +1,578 @@
+<title>Breathe Dataviz Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the brand guide's frame (canvas, hairline rows, two text columns) with product-style white chart cards. */
+:root{
+  --page:#F4F4F4; --surface:#FFFFFF; --tile:#ECECEC; --ink:#1B1B1B; --ink2:#5C5C5C; --ink3:#8A8A8F;
+  --hair:#E3E3E6; --grid:#EDEDF0; --axis:#CDCDD3; --chip:#1B1B1B; --chipText:#FFFFFF;
+  --good:#047857; --warn:#B45309; --bad:#BE123C; --focus:#2563EB;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#080B12; --surface:#121419; --tile:#171A20; --ink:#F7F7F7; --ink2:#A4A7AE; --ink3:#7A7E87;
+  --hair:#23262D; --grid:#1F2228; --axis:#3A3E46; --chip:#F7F7F7; --chipText:#080B12;
+  --good:#34D399; --warn:#FBBF24; --bad:#FB7185; --focus:#60A5FA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#080B12; --surface:#121419; --tile:#171A20; --ink:#F7F7F7; --ink2:#A4A7AE; --ink3:#7A7E87;
+  --hair:#23262D; --grid:#1F2228; --axis:#3A3E46; --chip:#F7F7F7; --chipText:#080B12;
+  --good:#34D399; --warn:#FBBF24; --bad:#FB7185; --focus:#60A5FA; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--axis);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding-block:56px 40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:72px}
+.eyebrow{font-size:13px;color:var(--ink2);letter-spacing:-.01em}
+.seg{display:inline-flex;gap:2px;background:var(--tile);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-size:12px;border:0;background:transparent;color:var(--ink2);padding:3px 10px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+h1{font-weight:300;font-size:clamp(44px,9vw,120px);line-height:.92;letter-spacing:-.035em;margin:0 0 28px;text-wrap:balance}
+.lead{font-size:clamp(19px,2.2vw,26px);line-height:1.32;letter-spacing:-.02em;max-width:860px;margin:0;text-wrap:pretty}
+section.row{border-top:1px solid var(--hair);padding-block:64px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols>*{min-width:0}
+h2{font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.03em;margin:0}
+h3{font-weight:500;font-size:15px;margin:0 0 6px;letter-spacing:-.01em}
+.body{color:var(--ink2);font-size:16px;line-height:1.45;margin:0;max-width:62ch}
+.body+.body{margin-top:12px}
+ul.list{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+ul.list li{color:var(--ink2);font-size:15px;padding-left:18px;position:relative}
+ul.list li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;border-radius:2px;background:var(--axis)}
+ul.list b{color:var(--ink);font-weight:500}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}
+.finding{background:var(--surface);border-radius:4px;padding:20px;min-width:0}
+.finding .k{font-family:var(--mono);font-size:11px;color:var(--ink3);margin-bottom:10px}
+.finding p{margin:0;font-size:14px;color:var(--ink2)}
+.finding p b{color:var(--ink);font-weight:500}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:40px}
+.rule{background:var(--surface);border-radius:4px;padding:18px 20px;min-width:0}
+.rule h3{font-size:14px}
+.rule p{margin:0;font-size:13.5px;color:var(--ink2)}
+/* option */
+.opt-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.opt-head>*{min-width:0}
+.opt-name{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.opt-letter{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.opt-title{font-weight:300;font-size:clamp(36px,5vw,64px);line-height:.95;letter-spacing:-.035em;margin:0}
+.meta{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;font-size:14px;margin:0}
+.meta dt{color:var(--ink3)}
+.meta dd{margin:0;color:var(--ink2)}
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
+.card{background:var(--surface);border-radius:4px;padding:18px 20px 16px;min-width:0;position:relative}
+.card .ct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
+.card .ttl{font-size:14px;font-weight:500;letter-spacing:-.01em}
+.card .sub{font-size:12px;color:var(--ink2);margin-bottom:12px}
+.tbtn{font:inherit;font-size:11.5px;color:var(--ink2);background:transparent;border:1px solid var(--hair);border-radius:999px;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{color:var(--ink);border-color:var(--axis)}
+.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.legend i.ln{width:14px;height:2px;border-radius:2px}
+.legend i.dash{width:14px;height:0;border-top:2px dashed;border-radius:0;background:none!important}
+.chart{width:100%;overflow:hidden}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--sans)}
+.kpi .val{font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.kpi .unit{font-size:13px;color:var(--ink2);font-weight:400;margin-left:4px;letter-spacing:0}
+.kpi .delta{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;margin-top:6px;color:var(--ink2)}
+.kpi .delta b{font-weight:500;color:var(--good)}
+.kpi .delta b.behind{color:var(--warn)}
+.tablewrap{overflow-x:auto}
+table.dt{border-collapse:collapse;width:100%;font-size:12.5px}
+table.dt th,table.dt td{padding:6px 8px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt th{color:var(--ink2);font-weight:500}
+.palette{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-start}
+.pgroup{min-width:0}
+.pgroup .pl{font-size:11px;color:var(--ink3);margin-bottom:8px}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw div{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:10.5px;color:var(--ink2)}
+.sw div i{display:block;width:52px;height:28px;border-radius:3px}
+.check{font-size:12.5px;color:var(--ink2);margin-top:14px;display:grid;gap:4px}
+.check span{display:flex;gap:8px;align-items:baseline}
+.check em{font-style:normal;font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:4px;background:var(--tile);color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.note{background:var(--surface);border-radius:4px;padding:18px 20px;min-width:0}
+.note p{margin:0;font-size:13.5px;color:var(--ink2)}
+.note ul{margin:0;padding-left:16px;font-size:13.5px;color:var(--ink2);display:grid;gap:4px}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.refs a{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tile);text-decoration:none;color:var(--ink)}
+.refs a:hover{background:var(--hair)}
+.cmp{overflow-x:auto;margin-top:40px;background:var(--surface);border-radius:4px}
+.cmp table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--hair);vertical-align:top}
+.cmp thead th{font-weight:500;font-size:13px;color:var(--ink2)}
+.cmp tbody th{font-weight:400;color:var(--ink3);width:180px}
+.cmp td{color:var(--ink)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.rec{background:var(--surface);border-radius:4px;padding:32px;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.rec>*{min-width:0}
+.rec .big{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.22;margin:0}
+.src{columns:2;column-gap:32px;font-size:13.5px;color:var(--ink2);margin-top:24px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--hair);box-shadow:0 6px 24px rgba(0,0,0,.12);border-radius:6px;padding:8px 10px;font-size:12px;min-width:120px;opacity:0;transition:opacity .12s}
+#tip .th{color:var(--ink2);margin-bottom:4px}
+#tip .tr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#tip .tr span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+#tip .tr i{display:inline-block;width:10px;height:2px;border-radius:2px}
+#tip .tr b{font-weight:500;font-variant-numeric:tabular-nums}
+footer{padding-block:48px 80px;color:var(--ink3);font-size:12.5px;border-top:1px solid var(--hair)}
+@media (max-width:900px){
+  .cols,.opt-head,.rec{grid-template-columns:1fr}
+  .findings,.notes{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr 1fr}
+  .span4,.span5,.span6,.span7,.span8{grid-column:span 12}
+  .src{columns:1}
+}
+@media (max-width:520px){.rules{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.meta dt{margin-top:6px}}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<header class="hero wrap">
+  <div class="topbar">
+    <span class="eyebrow">Breathe ESG · Data visualisation · Three directions · 28 Nov 2026</span>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" id="th-system" data-t="system" aria-pressed="true">System</button>
+      <button type="button" id="th-light" data-t="light" aria-pressed="false">Light</button>
+      <button type="button" id="th-dark" data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <h1>Data<br>visualisation</h1>
+  <p class="lead">Three cool-only directions for the brand guide and the platform revamp. Each one draws the same emissions dashboard from the same sample data, so you can compare them chart by chart, in light and dark. Every palette has been run through a colour-blindness and contrast check.</p>
+</header>
+
+<main>
+<section class="row wrap" id="found">
+  <div class="cols">
+    <h2>What the platform does today</h2>
+    <p class="body">I went through the Emissions overview and Insights screens on esg-dev (FY 2024-25, annual). The charts are Recharts, which is good news: everything below can be built with the same library, or with shadcn charts, which sit on Recharts.</p>
+  </div>
+  <div class="findings">
+    <div class="finding"><div class="k">Colour</div><p><b>Data is drawn in brand green and lime</b> (#528169, #D3F9A6). Green is meant to stay brand-only, and lime on white is about 1.2:1, so the second series almost disappears.</p></div>
+    <div class="finding"><div class="k">Ink</div><p><b>Full-height grey pills sit behind every bar.</b> On a 12-month chart the tracks carry more ink than the data, and the eye reads the grey first.</p></div>
+    <div class="finding"><div class="k">Form</div><p><b>Donuts with one or two slices</b> (source and business-unit breakdowns). A two-slice donut is a number dressed up as a chart.</p></div>
+    <div class="finding"><div class="k">Legend</div><p><b>Legend order doesn't follow the stack</b>, and the legend is titled "Labels". Readers have to match colours by hand.</p></div>
+    <div class="finding"><div class="k">Reference</div><p><b>The org average is a number above the chart</b> (0.272 kgCO2e/kWh), not a line on it, so you can't see which sites sit above it.</p></div>
+    <div class="finding"><div class="k">Tokens</div><p><b>The UI kit's chart tokens disagree</b>: series use the 600 steps, data/*/chart uses 500. Teal and cyan are too close to tell apart, and pink leans warm.</p></div>
+  </div>
+</section>
+
+<section class="row wrap" id="research">
+  <div class="cols">
+    <h2>What the research says</h2>
+    <div>
+      <ul class="list">
+        <li><b>Start with grey, add colour for what matters.</b> Context in neutrals, one hue for the focus. (Visualising Data; Nastengraph on Substack)</li>
+        <li><b>Order is lightness, not hue.</b> Shades of one hue read as a sequence; many hues read as "different things". (Data Science at Microsoft, Medium)</li>
+        <li><b>Bars over donuts</b> unless there are two or three parts. Horizontal bars for categories, vertical for time. (Nastengraph)</li>
+        <li><b>One meaning per colour across a dashboard</b>; status colours are reserved and never decorative. (Datarocks, Design Matters)</li>
+        <li><b>Sparse grids, bars from zero, direct labels, compact numbers.</b> (Carta Ink)</li>
+        <li><b>On Mobbin, the calm products</b> (Steep, Midday, Cloudflare, Stripe) use one or two hues with lots of grey. The busy ones (Monarch, folk, Expensify) use rainbow palettes and look like consumer apps.</li>
+        <li><b>ESG peers don't publish a chart colour system.</b> Persefoni and Watershed treat scope as a filter and breakdown, which leaves room for Breathe to own a recognisable look.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rules">
+    <div class="rule"><h3>Cool only</h3><p>Data uses teal, cyan, sky, blue, indigo and violet. Green stays with the brand mark.</p></div>
+    <div class="rule"><h3>Thin marks</h3><p>Bars up to 24px, 4px rounded tops, square at the baseline. Lines 2px. A 2px gap between stacked parts.</p></div>
+    <div class="rule"><h3>Quiet frame</h3><p>Solid hairline grid, about five ticks, numbers like 250 / 500 / 1K. No chart borders or fills.</p></div>
+    <div class="rule"><h3>Legend and labels</h3><p>8px swatch, 12px secondary text, same order as the marks. Text never takes the data colour.</p></div>
+    <div class="rule"><h3>One reference</h3><p>An average or target is a line with a dark ink chip, like "Org avg 0.29".</p></div>
+    <div class="rule"><h3>Hover and table</h3><p>Every chart has a tooltip on hover and focus, and a table view. Try the Table buttons below.</p></div>
+    <div class="rule"><h3>No donuts</h3><p>Part-to-whole is a segmented bar (up to 6 parts) or ranked bars.</p></div>
+    <div class="rule"><h3>Status is the exception</h3><p>Amber and rose appear only for status (behind target, overdue), always with an icon and a word.</p></div>
+  </div>
+</section>
+
+<section class="row wrap" id="opt-a" data-opt="a">
+  <div class="opt-head">
+    <div>
+      <div class="opt-name"><span class="opt-letter">Option A</span></div>
+      <h2 class="opt-title">Quiet ink</h2>
+    </div>
+    <div>
+      <p class="body">Charts are drawn in graphite. Blue appears only where you should look: the latest month, the biggest source, the sites above average. The three scopes are three greys, from dark (Scope 1) to light (Scope 3). Hover a month and the blue moves with you.</p>
+      <dl class="meta" style="margin-top:20px">
+        <dt>Feels like</dt><dd>Steep, Midday, Linear. Calm and serious, like a financial report.</dd>
+        <dt>Best at</dt><dd>Telling one story per chart. Works with any number of categories, because everything that isn't the focus is grey.</dd>
+        <dt>Watch out</dt><dd>Less colourful in demos. Comparing three or more named series over time relies on grey steps.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="board" data-board="a"></div>
+</section>
+
+<section class="row wrap" id="opt-b" data-opt="b">
+  <div class="opt-head">
+    <div>
+      <div class="opt-name"><span class="opt-letter">Option B</span></div>
+      <h2 class="opt-title">Cool spectrum</h2>
+    </div>
+    <div>
+      <p class="body">A six-colour categorical palette using only cool hues: teal, indigo, violet, cyan, blue and deep sky. Each scope has its own fixed colour on every screen. The order alternates light and dark so neighbours stay apart for colour-blind readers.</p>
+      <dl class="meta" style="margin-top:20px">
+        <dt>Feels like</dt><dd>Stripe's climate pages, Mixpanel, shadcn charts. Familiar SaaS analytics.</dd>
+        <dt>Best at</dt><dd>Many named things at once: scopes, business units, frameworks. Maps straight onto shadcn's --chart-1 to --chart-6 tokens.</dd>
+        <dt>Watch out</dt><dd>The busiest of the three. Scatter plots and maps can only use the first three colours safely.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="board" data-board="b"></div>
+</section>
+
+<section class="row wrap" id="opt-c" data-opt="c">
+  <div class="opt-head">
+    <div>
+      <div class="opt-name"><span class="opt-letter">Option C</span></div>
+      <h2 class="opt-title">Pixel</h2>
+    </div>
+    <div>
+      <p class="body">Built from the brand's own pixels: the 8px bars of the cover become ticks, unit squares and dots. Data is in the Sky family, three steps for the three scopes, with the empty ticks left as a faint track. Lilac marks the one reference on each chart, such as a target or an average.</p>
+      <dl class="meta" style="margin-top:20px">
+        <dt>Feels like</dt><dd>The brand guide cover, Wise's spending pills, Copilot Money. Unmistakably Breathe.</dd>
+        <dt>Best at</dt><dd>Overview screens, KPI tiles, targets and progress. Counts you can feel ("one square is 100 t").</dd>
+        <dt>Watch out</dt><dd>Ticks round values to their unit, so exact numbers live in labels and tooltips. Needs custom Recharts shapes. Sky and lilac look alike to some colour-blind readers, so lilac is never a series.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="board" data-board="c"></div>
+</section>
+
+<section class="row wrap" id="compare">
+  <div class="cols">
+    <h2>Side by side</h2>
+    <p class="body">The same rules apply to all three: thin marks, one reference, legends in mark order, tooltips and tables. What changes is how much colour the data gets and what shape the marks take.</p>
+  </div>
+  <div class="cmp">
+    <table>
+      <thead><tr><th></th><th>A · Quiet ink</th><th>B · Cool spectrum</th><th>C · Pixel</th></tr></thead>
+      <tbody>
+        <tr><th>Hues on a chart</th><td>Greys plus one blue</td><td>Up to six</td><td>One (Sky, three steps) plus a lilac reference</td></tr>
+        <tr><th>Scope 1 / 2 / 3</th><td>Graphite #27272A / #71717A / #A1A1AA, blue steps when highlighted</td><td>Teal #0D9488 / indigo #6366F1 / violet #5B21B6</td><td>Sky #075985 / #0284C7 / #38BDF8</td></tr>
+        <tr><th>Many categories</th><td>Yes: grey with one highlight</td><td>Yes, up to six, then "Other"</td><td>Sky steps up to four, then ranked bars</td></tr>
+        <tr><th>Colour-blind safety</th><td>Passes (lightness only)</td><td>Passes, worst neighbour ΔE 13.6</td><td>Passes; lilac only as a labelled line</td></tr>
+        <tr><th>Link to the brand</th><td>Low, neutral</td><td>Medium, cool family</td><td>High: the cover's pixels and Sky</td></tr>
+        <tr><th>Recharts effort</th><td>Low: stock Bar, Line and Cell</td><td>Lowest: shadcn chart config</td><td>Medium: custom bar shapes and a small unit-grid component</td></tr>
+        <tr><th>Biggest risk</th><td>Feels plain next to competitors</td><td>Generic, close to every SaaS dashboard</td><td>Rounding in ticks; build time</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rec">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px">Recommendation</div>
+      <p class="big">Go with C as the face of Breathe, built on A's discipline, with B's palette kept as a backup for many named series.</p>
+    </div>
+    <div>
+      <p class="body">Pixel marks give the platform a look nobody else has, and they tie the product to the brand guide. Use them where people get the overview: KPI tiles, targets, scope splits, monthly totals.</p>
+      <p class="body">For dense analysis (long time series, drill-downs, tables with sparklines), use A's thin bars and lines in the same Sky steps, with grey for context. Keep B's six colours as tokens for the rare chart with four or more named series, such as business units over time.</p>
+      <p class="body">Next step: I design the Data visualisation page in Figma with this system, then we write the tokens and the Recharts components.</p>
+    </div>
+  </div>
+</section>
+
+<section class="row wrap" id="sources">
+  <div class="cols">
+    <h2>Sources</h2>
+    <p class="body">Articles from Medium, Substack and design blogs, plus Mobbin screens. The sample company, sites and numbers on this page are made up for the comparison.</p>
+  </div>
+  <ol class="src">
+    <li><a href="https://visualisingdata.com/?p=11726" target="_blank" rel="noopener">Make grey your best friend</a>, Visualising Data</li>
+    <li><a href="https://nastengraph.substack.com/p/7-steps-to-elevate-your-chart" target="_blank" rel="noopener">7 steps to elevate your chart</a>, Nastengraph (Substack)</li>
+    <li><a href="https://medium.com/data-science-at-microsoft/using-color-in-data-visualization-and-information-design-ec33ee7cc764" target="_blank" rel="noopener">Using color in data visualization</a>, Data Science at Microsoft (Medium)</li>
+    <li><a href="https://buttondown.com/datarocksnz/archive/design-matters-7-ultimate-dashboard-palette-practice" target="_blank" rel="noopener">Design Matters #7: dashboard palette practice</a>, Datarocks</li>
+    <li><a href="https://ink.carta.com/patterns/data-visualization/charts" target="_blank" rel="noopener">Charts</a>, Carta Ink design system</li>
+    <li><a href="https://www.eleken.co/blog-posts/data-visualization-design-for-data-intensive-saas-applications" target="_blank" rel="noopener">Data visualisation for data-intensive SaaS</a>, Eleken</li>
+    <li><a href="https://www.persefoni.com/blog/enhanced-dashboards" target="_blank" rel="noopener">Enhanced dashboards</a>, Persefoni</li>
+    <li>Mobbin, calm: <a href="https://mobbin.com/screens/98165087-0cc2-43cb-b183-db50bc7b7ca0" target="_blank" rel="noopener">Steep</a>, <a href="https://mobbin.com/screens/1e3e2eb8-ed81-4893-9742-ea0c83cfd99d" target="_blank" rel="noopener">Midday</a>, <a href="https://mobbin.com/screens/5cfd2aab-b900-484e-bca8-7bec7cbdcc27" target="_blank" rel="noopener">Cloudflare</a></li>
+    <li>Mobbin, cool categorical: <a href="https://mobbin.com/screens/1cb1cc5a-c3a0-41e3-b948-a0b88dbda335" target="_blank" rel="noopener">Stripe Climate</a>, <a href="https://mobbin.com/screens/22eb1fe3-2c20-4547-9292-49520fc7feee" target="_blank" rel="noopener">Mixpanel</a>, <a href="https://mobbin.com/screens/ca781e73-e162-47ba-8e0f-f432040454ba" target="_blank" rel="noopener">Gorgias</a></li>
+    <li>Mobbin, pills and units: <a href="https://mobbin.com/screens/beb35598-8d09-47f0-bad4-b6fd790663d4" target="_blank" rel="noopener">Wise</a>, <a href="https://mobbin.com/screens/041828be-f0e2-47bf-81b2-5d45c14d37aa" target="_blank" rel="noopener">Copilot Money</a>, <a href="https://mobbin.com/screens/e1cee849-36e4-49da-a1d8-2fd11a7fac30" target="_blank" rel="noopener">Amplitude</a></li>
+    <li>Mobbin, what to avoid: <a href="https://mobbin.com/screens/4e593603-4d7a-4da0-bcaa-4d27457d0ff7" target="_blank" rel="noopener">Docusign (green bars on grey tracks)</a>, <a href="https://mobbin.com/screens/5ccd25f4-5075-497d-93ad-d742ae49345b" target="_blank" rel="noopener">Monarch (rainbow stacks)</a></li>
+  </ol>
+</section>
+</main>
+<footer class="wrap">Palettes checked with the dataviz validator (OKLab ΔE under protanopia and deuteranopia, Machado 2009; WCAG contrast against #FFFFFF and #121419). Sample data only.</footer>
+
+<script>
+(function(){
+"use strict";
+// ---------- sample data (made up) ----------
+const M=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const S1=[182,176,171,168,174,190,205,214,220,208,196,188];
+const S2=[310,328,345,352,338,322,316,309,301,296,288,280];
+const S3=[402,415,398,421,436,452,470,488,462,441,430,418];
+const TOT=M.map((_,i)=>S1[i]+S2[i]+S3[i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const FY=sum(TOT), FY1=sum(S1), FY2=sum(S2), FY3=sum(S3), PREV=11708;
+const SOURCES=[['Purchased electricity',3785,2],['Purchased goods',2610,3],['Diesel generators',1420,1],['Business travel',1240,3],['Employee commute',820,3],['Refrigerants',510,1],['Company vehicles',362,1],['Upstream transport',333,3],['Waste',230,3]];
+const SITES=[['Pune plant',0.41],['Chennai data centre',0.36],['Bengaluru HQ',0.31],['Kolkata depot',0.28],['Delhi office',0.24],['Mumbai office',0.22],['Hyderabad hub',0.19]];
+const AVG=0.29;
+const YEARS=['FY20','FY21','FY22','FY23','FY24','FY25','FY26','FY27','FY28','FY29','FY30'];
+const ACTUAL=[12900,11950,12480,12210,11940,11708,FY];
+const BASE=12900, GOAL=0.42, TARGET=YEARS.map((_,i)=>Math.round(BASE*(1-GOAL*i/10)));
+const CUT=(BASE-FY)/BASE, EXPECT=GOAL*6/10;
+const BASES=[260,210,160,90,70,75,60];
+const HEAT=SITES.map((s,r)=>M.map((_,c)=>Math.round(BASES[r]*TOT[c]/(FY/12)*(1+0.06*Math.sin(r*2.1+c*1.3)))));
+
+// ---------- palettes (validated) ----------
+const PAL={
+ a:{light:{s:['#27272A','#71717A','#A1A1AA'],h:['#1E40AF','#2563EB','#60A5FA'],hl:'#2563EB',ctx:'#D4D4D8',ref:'#1B1B1B',track:'rgba(37,99,235,.10)',seq:['#DBEAFE','#93C5FD','#3B82F6','#1D4ED8','#1E3A8A']},
+    dark:{s:['#F4F4F5','#A1A1AA','#52525B'],h:['#93C5FD','#3B82F6','#1D4ED8'],hl:'#60A5FA',ctx:'#3F3F46',ref:'#F7F7F7',track:'rgba(96,165,250,.14)',seq:['#172554','#1E40AF','#2563EB','#60A5FA','#BFDBFE']}},
+ b:{light:{s:['#0D9488','#6366F1','#5B21B6'],cat:['#0D9488','#6366F1','#5B21B6','#0891B2','#2563EB','#075985'],hl:'#0D9488',ctx:'#D4D4D8',ref:'#1B1B1B',track:'rgba(13,148,136,.10)',seq:['#CCFBF1','#5EEAD4','#14B8A6','#0F766E','#134E4A']},
+    dark:{s:['#0D9488','#818CF8','#7C3AED'],cat:['#0D9488','#818CF8','#7C3AED','#0891B2','#2563EB','#0EA5E9'],hl:'#2DD4BF',ctx:'#3F3F46',ref:'#F7F7F7',track:'rgba(45,212,191,.14)',seq:['#042F2E','#115E59','#0D9488','#2DD4BF','#99F6E4']}},
+ c:{light:{s:['#075985','#0284C7','#38BDF8'],hl:'#0284C7',ctx:'#D4D4D8',ref:'#8B5CF6',track:'rgba(14,165,233,.10)',seq:['#E0F2FE','#7DD3FC','#0EA5E9','#0369A1','#0C4A6E']},
+    dark:{s:['#7DD3FC','#0EA5E9','#0369A1'],hl:'#38BDF8',ctx:'#3F3F46',ref:'#A78BFA',track:'rgba(56,189,248,.12)',seq:['#082F49','#075985','#0284C7','#38BDF8','#BAE6FD']}}
+};
+const CHECKS={
+ a:[['Scope greys, ordinal','PASS light and dark · lightest step 2.6:1'],['Highlight blues, ordinal','PASS light and dark'],['Blue accent','5.2:1 on white · 7.3:1 on #121419']],
+ b:[['Six-colour categorical','PASS light and dark'],['Worst neighbours','CVD ΔE 14.0 light / 13.6 dark (target 8) · normal 16.3'],['Scatter and maps','First three pass all-pairs; cap at three']],
+ c:[['Sky steps, ordinal','PASS light and dark'],['Lilac reference','4.2:1 on white · 6.8:1 on #121419'],['Sky vs lilac','ΔE 3–7.5 for deuteranopia, so lilac is never a series']]
+};
+
+// ---------- helpers ----------
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+function h(tag,cls,parent,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const kfmt=n=>n>=1000?(n/1000).toFixed(n%1000===0?0:1).replace(/\.0$/,'')+'K':String(n);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function lum(hex){const c=hex.replace('#','');const v=[0,2,4].map(i=>{let x=parseInt(c.substr(i,2),16)/255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2];}
+const onFill=hex=>lum(hex)>0.36?'#0B0B0B':'#FFFFFF';
+function mode(){const t=document.documentElement.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+// rect with rounded top only (data end), square at baseline
+function topRound(x,y,w,hh,r){r=Math.min(r,w/2,hh);if(hh<=0)return '';return `M${x},${y+hh}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+hh}Z`;}
+function rightRound(x,y,w,hh,r){r=Math.min(r,hh/2,w);if(w<=0)return '';return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+hh-r}Q${x+w},${y+hh} ${x+w-r},${y+hh}H${x}Z`;}
+
+// ---------- tooltip ----------
+const tip=document.getElementById('tip');
+function showTip(evt,title,rows){
+  tip.textContent='';h('div','th',tip,title);
+  rows.forEach(r=>{const tr=h('div','tr',tip);const s=h('span',null,tr);const i=h('i',null,s);i.style.background=r[2]||'transparent';s.appendChild(document.createTextNode(r[0]));h('b',null,tr,r[1]);});
+  let x,y;if(evt&&evt.clientX!=null&&evt.type!=='focus'){x=evt.clientX;y=evt.clientY;}else{const b=evt.target.getBoundingClientRect();x=b.left+b.width/2;y=b.top;}
+  tip.style.opacity='1';const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let lx=x+14,ly=y-th-10;if(lx+tw>innerWidth-8)lx=x-tw-14;if(ly<8)ly=y+16;tip.style.left=lx+'px';tip.style.top=ly+'px';
+}
+function hideTip(){tip.style.opacity='0';}
+function hit(node,title,rowsFn,onEnter,onLeave){
+  node.setAttribute('tabindex','0');node.setAttribute('role','img');node.setAttribute('aria-label',title+': '+rowsFn().map(r=>r[0]+' '+r[1]).join(', '));
+  node.style.cursor='default';node.style.outline='none';
+  const on=e=>{showTip(e,title,rowsFn());onEnter&&onEnter();};
+  node.addEventListener('pointermove',on);node.addEventListener('focus',on);
+  node.addEventListener('pointerleave',()=>{hideTip();onLeave&&onLeave();});node.addEventListener('blur',()=>{hideTip();onLeave&&onLeave();});
+}
+
+// ---------- card scaffold ----------
+function card(board,span,title,sub,tableFn){
+  const c=h('div','card '+span,board);const ct=h('div','ct',c);const t=h('div',null,ct);h('div','ttl',t,title);
+  let tb=null;
+  if(tableFn){tb=h('button','tbtn',ct,'Table');tb.type='button';}
+  if(sub)h('div','sub',c,sub);
+  const body=h('div',null,c);const chart=h('div','chart',body);const tbl=h('div','tablewrap',body);tbl.hidden=true;
+  if(tb){tb.setAttribute('aria-pressed','false');tb.addEventListener('click',()=>{const show=tbl.hidden;tbl.hidden=!show;chart.hidden=show;const lg=c.querySelector('.legend');if(lg)lg.hidden=show;tb.textContent=show?'Chart':'Table';tb.setAttribute('aria-pressed',String(show));if(show&&!tbl.firstChild)buildTable(tbl,tableFn());});}
+  return {c,chart,body};
+}
+function buildTable(wrap,{head,rows}){const t=h('table','dt',wrap);const tr=h('tr',null,h('thead',null,t));head.forEach(x=>h('th',null,tr,x));const tb=h('tbody',null,t);rows.forEach(r=>{const row=h('tr',null,tb);r.forEach(x=>h('td',null,row,x));});}
+function legend(parent,items,before){const l=h('div','legend');items.forEach(([name,color,kind])=>{const s=h('span',null,l);const i=h('i',kind||null,s);if(kind==='dash')i.style.borderTopColor=color;else i.style.background=color;s.appendChild(document.createTextNode(name));});parent.insertBefore(l,before);return l;}
+function svgFor(chart,height){chart.textContent='';const w=Math.max(260,chart.clientWidth||600);const s=el('svg',{width:w,height:height,viewBox:`0 0 ${w} ${height}`},chart);return [s,w];}
+
+// ---------- KPI tiles ----------
+function kpis(board,o,P){
+  // 1 total + spark
+  {const k=card(board,'span4','Total emissions','FY 2025-26 · Scope 1, 2 and 3');k.c.classList.add('kpi');
+   const v=h('div','val',k.body);v.textContent=fmt(FY);h('span','unit',v,'tCO2e');
+   const d=h('div','delta',k.body);const b=h('b',null,d,'↓ '+((PREV-FY)/PREV*100).toFixed(1)+'%');d.appendChild(document.createTextNode(' vs FY 2024-25'));
+   const sp=h('div','chart',k.body);sp.style.marginTop='14px';k.spark=sp;
+   const draw=()=>{const [s,w]=svgFor(sp,48);const max=Math.max(...TOT),min=Math.min(...TOT);
+     if(o==='c'){const n=12,gap=4,cw=(w-gap*(n-1))/n,ticks=10,pitch=4.6;TOT.forEach((t,i)=>{const on=Math.round((t-min*0.92)/(max-min*0.92)*ticks);for(let j=0;j<ticks;j++){el('rect',{x:i*(cw+gap),y:48-(j+1)*pitch,width:cw,height:pitch-1.6,rx:1,fill:j<on?(i===11?P.s[0]:P.hl):P.track},s);}});}
+     else{const x=i=>4+i*(w-8)/11,y=t=>42-(t-min)/(max-min)*34;const d='M'+TOT.map((t,i)=>x(i)+','+y(t)).join('L');
+       if(o==='b')el('path',{d:d+`L${x(11)},48L${x(0)},48Z`,fill:P.track},s);
+       el('path',{d,fill:'none',stroke:o==='a'?P.ctx:P.hl,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+       el('circle',{cx:x(11),cy:y(TOT[11]),r:4,fill:P.hl,stroke:cssv('--surface'),'stroke-width':2},s);}
+   };k.draw=draw;REG.push(draw);}
+  // 2 intensity
+  {const k=card(board,'span4','Emission intensity','Energy-weighted average of 7 sites');k.c.classList.add('kpi');
+   const v=h('div','val',k.body);v.textContent='0.29';h('span','unit',v,'kgCO2e/kWh');
+   const d=h('div','delta',k.body);d.appendChild(document.createTextNode('3 of 7 sites above average'));
+   const sp=h('div','chart',k.body);sp.style.marginTop='14px';
+   REG.push(()=>{const [s,w]=svgFor(sp,48);const n=SITES.length,gap=o==='c'?6:8,cw=Math.min(24,(w-gap*(n-1))/n);const max=0.45;
+     SITES.forEach(([nm,val],i)=>{const x=i*(cw+gap),above=val>AVG;
+       if(o==='c'){const ticks=9,pitch=5.2,on=Math.round(val/max*ticks);for(let j=0;j<ticks;j++)el('rect',{x,y:48-(j+1)*pitch,width:cw,height:pitch-1.8,rx:1,fill:j<on?(above?P.hl:P.ctx):P.track},s);}
+       else{const hh=val/max*44;el('path',{d:topRound(x,48-hh,cw,hh,3),fill:above?P.hl:P.ctx},s);}
+     });const ay=48-AVG/max*(o==='c'?46.8:44);el('line',{x1:0,x2:n*(cw+gap)-gap,y1:ay,y2:ay,stroke:P.ref,'stroke-width':1.5,'stroke-dasharray':'3 3'},s);});}
+  // 3 target meter
+  {const k=card(board,'span4','Progress to 2030 target','−42% from FY20 baseline (near-term, 1.5°C)');k.c.classList.add('kpi');
+   const v=h('div','val',k.body);v.textContent=(CUT*100).toFixed(1)+'%';h('span','unit',v,'cut so far');
+   const d=h('div','delta',k.body);const b=h('b','behind',d,'▲ Behind pathway');d.appendChild(document.createTextNode(' · expected '+(EXPECT*100).toFixed(1)+'% by now'));
+   const sp=h('div','chart',k.body);sp.style.marginTop='14px';
+   REG.push(()=>{const [s,w]=svgFor(sp,48);const frac=CUT/GOAL,exp=EXPECT/GOAL;
+     if(o==='c'){const n=30,gap=3,tw=(w-gap*(n-1))/n,on=Math.round(frac*n);for(let i=0;i<n;i++)el('rect',{x:i*(tw+gap),y:14,width:tw,height:18,rx:2,fill:i<on?P.hl:P.track},s);
+       const ex=Math.round(exp*n)*(tw+gap)-gap/2;el('line',{x1:ex,x2:ex,y1:8,y2:38,stroke:P.ref,'stroke-width':2,'stroke-linecap':'round'},s);el('text',{x:ex,y:48,'text-anchor':'middle','font-size':10.5,fill:cssv('--ink2'),text:'Pathway'},s);}
+     else{el('rect',{x:0,y:18,width:w,height:10,rx:5,fill:P.track},s);el('rect',{x:0,y:18,width:Math.max(10,w*frac),height:10,rx:5,fill:P.hl},s);
+       const ex=w*exp;el('line',{x1:ex,x2:ex,y1:11,y2:35,stroke:P.ref,'stroke-width':2,'stroke-linecap':'round'},s);el('text',{x:ex,y:47,'text-anchor':'middle','font-size':10.5,fill:cssv('--ink2'),text:'Pathway'},s);}
+   });}
+}
+
+// ---------- scope by month ----------
+function scopes(board,o,P){
+  const k=card(board,'span8','Emissions by scope','Monthly, tCO2e · FY 2025-26',()=>({head:['Month','Scope 1','Scope 2','Scope 3','Total'],rows:M.map((m,i)=>[m,fmt(S1[i]),fmt(S2[i]),fmt(S3[i]),fmt(TOT[i])])}));
+  const cols=o==='a'?P.s:P.s;
+  legend(k.body,[['Scope 1',cols[0]],['Scope 2',cols[1]],['Scope 3',cols[2]]],k.chart);
+  let hiIdx=11;
+  const draw=()=>{const H=250,pl=40,pb=24,pt=18;const [s,w]=svgFor(k.chart,H);const pw=w-pl-4,ph=H-pb-pt,base=pt+ph;const band=pw/12,bw=Math.min(24,band*0.56);const max=1000;
+    const y=v=>base-v/max*ph;const ink2=cssv('--ink2'),grid=cssv('--grid'),axis=cssv('--axis');
+    if(o!=='c'){[0,250,500,750,1000].forEach(t=>{el('line',{x1:pl,x2:w,y1:y(t)+.5,y2:y(t)+.5,stroke:t===0?axis:grid,'stroke-width':1},s);el('text',{x:pl-8,y:y(t)+4,'text-anchor':'end','font-size':11,fill:ink2,text:kfmt(t)},s);});}
+    else{[0,500,1000].forEach(t=>el('text',{x:pl-8,y:y(t)+4,'text-anchor':'end','font-size':11,fill:ink2,text:kfmt(t)},s));}
+    const groups=[];
+    M.forEach((m,i)=>{const cx=pl+band*i+band/2,x=cx-bw/2;const g=el('g',{},s);groups.push(g);
+      if(band>=30||i%2===0)el('text',{x:cx,y:H-6,'text-anchor':'middle','font-size':11,fill:ink2,text:m},s);
+      const vals=[S1[i],S2[i],S3[i]];
+      if(o==='c'){const u=25,pitch=ph/40,on=[];let cum=0;vals.forEach(v=>{cum+=v;on.push(Math.round(cum/u));});
+        for(let j=0;j<40;j++){const f=j<on[0]?0:j<on[1]?1:j<on[2]?2:-1;el('rect',{x,y:base-(j+1)*pitch+1,width:bw,height:pitch-2,rx:1.5,'data-f':f,fill:f<0?P.track:P.s[f]},g);}}
+      else{let cum=0;vals.forEach((v,si)=>{const y0=y(cum+v),hh=v/max*ph-(si>0?2:0);const top=si===2;
+          const d=top?topRound(x,y0,bw,hh,4):`M${x},${y0}h${bw}v${hh}h${-bw}Z`;el('path',{d,'data-s':si,fill:P.s[si]},g);cum+=v;});}
+      const hr=el('rect',{x:pl+band*i,y:pt,width:band,height:ph,fill:'transparent'},s);
+      hit(hr,m+' · '+fmt(TOT[i])+' tCO2e',()=>[['Scope 3',fmt(S3[i]),P.s[2]],['Scope 2',fmt(S2[i]),P.s[1]],['Scope 1',fmt(S1[i]),P.s[0]],['Total',fmt(TOT[i]),'']],()=>paint(i),()=>paint(11));
+    });
+    // label the latest total
+    const lx=pl+band*11+band/2;el('text',{x:lx,y:y(TOT[11])-8,'text-anchor':'middle','font-size':11,'font-weight':500,fill:cssv('--ink'),text:fmt(TOT[11])},s);
+    function paint(idx){hiIdx=idx;if(o!=='a')return;groups.forEach((g,i)=>{g.querySelectorAll('path').forEach(p=>{const si=+p.getAttribute('data-s');p.setAttribute('fill',i===idx?P.h[si]:P.s[si]);});});}
+    paint(hiIdx);
+  };REG.push(draw);
+}
+
+// ---------- sources ----------
+function sources(board,o,P){
+  const k=card(board,'span4','Where emissions come from','FY 2025-26, tCO2e',()=>({head:['Source','Scope','tCO2e','Share'],rows:SOURCES.map(([n,v,sc])=>[n,String(sc),fmt(v),(v/FY*100).toFixed(1)+'%'])}));
+  const draw=()=>{k.chart.textContent='';
+    // share by scope
+    const shares=[FY1/FY,FY2/FY,FY3/FY];
+    const sh=h('div',null,k.chart);sh.style.marginBottom='18px';
+    {const [s,w]=(()=>{const W=Math.max(220,k.chart.clientWidth);const sv=el('svg',{width:W,height:o==='c'?44:46,viewBox:`0 0 ${W} ${o==='c'?44:46}`},sh);return [sv,W];})();
+     if(o==='c'){const n=50,gap=2,tw=(w-gap*(n-1))/n;let idx=0;const on=[Math.round(shares[0]*n),Math.round((shares[0]+shares[1])*n)];
+       for(let i=0;i<n;i++){const f=i<on[0]?0:i<on[1]?1:2;const r=el('rect',{x:i*(tw+gap),y:0,width:tw,height:22,rx:1.5,fill:P.s[f]},s);}
+       let acc=0;shares.forEach((p,si)=>{const x=acc*w;el('text',{x:x+1,y:38,'font-size':11,fill:cssv('--ink2'),text:'S'+(si+1)+' '+Math.round(p*100)+'%'},s);acc+=p;});}
+     else{let acc=0;shares.forEach((p,si)=>{const x=acc*w+(si?1:0),ww=p*w-(si<2?1:0)-(si?1:0);const fill=P.s[si];el('path',{d:roundAll(x,0,ww,28,4),fill},s);
+        const lbl=Math.round(p*100)+'%';el('text',{x:x+8,y:18.5,'font-size':11.5,'font-weight':500,fill:onFill(fill),text:lbl},s);acc+=p;});
+       let ac=0;shares.forEach((p,si)=>{el('text',{x:ac*w+(si?2:0),y:43,'font-size':11,fill:cssv('--ink2'),text:'Scope '+(si+1)},s);ac+=p;});}
+    }
+    // ranked list
+    const W=Math.max(220,k.chart.clientWidth);const rowH=o==='c'?26:24;const H=SOURCES.length*rowH;
+    const s=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},k.chart);const ink2=cssv('--ink2'),ink=cssv('--ink');const max=SOURCES[0][1];
+    const labW=Math.min(150,W*0.42),valW=44,bx=labW,bwMax=W-labW-valW;
+    if(o==='c'){const pitch=7;const perRow=Math.floor(bwMax/pitch);const unit=Math.ceil(max/perRow/50)*50;
+      SOURCES.forEach(([n,v],i)=>{const y=i*rowH;el('text',{x:0,y:y+14,'font-size':12,fill:ink,text:n},s);const cnt=Math.max(1,Math.round(v/unit));
+        for(let j=0;j<cnt;j++)el('rect',{x:bx+j*pitch,y:y+6,width:pitch-2,height:pitch-2+4,rx:1.5,fill:i===0?P.s[0]:P.hl},s);
+        el('text',{x:bx+cnt*pitch+6,y:y+14,'font-size':11,fill:ink2,text:kfmt(v)},s);
+        const hr=el('rect',{x:0,y,width:W,height:rowH,fill:'transparent'},s);hit(hr,n,()=>[['tCO2e',fmt(v),P.hl],['Share',(v/FY*100).toFixed(1)+'%','']]);});
+      const note=h('div',null,k.chart);note.style.cssText='font-size:11.5px;color:var(--ink2);margin-top:8px';note.textContent='One square = '+unit+' tCO2e';}
+    else{SOURCES.forEach(([n,v],i)=>{const y=i*rowH;el('text',{x:0,y:y+15,'font-size':12,fill:ink,text:n},s);const bw=v/max*bwMax;
+        const fill=o==='a'?(i===0?P.hl:P.ctx):P.hl;el('path',{d:rightRound(bx,y+6,bw,12,3),fill},s);
+        el('text',{x:bx+bw+6,y:y+15.5,'font-size':11,fill:ink2,text:kfmt(v)},s);
+        const hr=el('rect',{x:0,y,width:W,height:rowH,fill:'transparent'},s);hit(hr,n,()=>[['tCO2e',fmt(v),fill],['Share',(v/FY*100).toFixed(1)+'%','']]);});}
+  };REG.push(draw);
+}
+function roundAll(x,y,w,hh,r){r=Math.min(r,w/2,hh/2);return `M${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+hh-r}Q${x+w},${y+hh} ${x+w-r},${y+hh}H${x+r}Q${x},${y+hh} ${x},${y+hh-r}V${y+r}Q${x},${y} ${x+r},${y}Z`;}
+
+// ---------- hotspot ----------
+function hotspot(board,o,P){
+  const k=card(board,'span6','Hotspots: intensity by site','kgCO2e per kWh · sites above the org average are coloured',()=>({head:['Site','kgCO2e/kWh','vs average'],rows:SITES.map(([n,v])=>[n,v.toFixed(2),(v>AVG?'+':'')+(v-AVG).toFixed(2)])}));
+  legend(k.body,[['Above average',P.hl],['At or below',P.ctx],['Org average',P.ref,'dash']],k.chart);
+  const draw=()=>{const nar=(k.chart.clientWidth||600)<440;const rowH=nar?40:30,pt=26,H=pt+SITES.length*rowH+20;const [s,w]=svgFor(k.chart,H);const labW=nar?0:Math.min(140,w*0.36),pr=36,pw=w-labW-pr,max=0.45;const x=v=>labW+v/max*pw;const oy=nar?10:0;
+    const ink=cssv('--ink'),ink2=cssv('--ink2'),grid=cssv('--grid'),surf=cssv('--surface');
+    [0,0.1,0.2,0.3,0.4].forEach(t=>{el('line',{x1:x(t)+.5,x2:x(t)+.5,y1:pt,y2:H-20,stroke:grid},s);el('text',{x:x(t),y:H-4,'text-anchor':'middle','font-size':10.5,fill:ink2,text:t.toFixed(1)},s);});
+    SITES.forEach(([n,v],i)=>{const y=pt+i*rowH+oy,above=v>AVG,fill=above?P.hl:P.ctx;el('text',{x:0,y:nar?y+2:y+19,'font-size':12,fill:ink,text:n},s);
+      if(o==='c'){el('line',{x1:labW,x2:x(v),y1:y+15,y2:y+15,stroke:P.track.replace(/[\d.]+\)$/,'.35)'),'stroke-width':2,'stroke-linecap':'round'},s);el('circle',{cx:x(v),cy:y+15,r:5.5,fill,stroke:surf,'stroke-width':2},s);}
+      else{el('path',{d:rightRound(labW,y+8,x(v)-labW,14,3),fill},s);}
+      el('text',{x:x(v)+(o==='c'?12:6),y:y+19,'font-size':11,fill:ink2,text:v.toFixed(2)},s);
+      const hr=el('rect',{x:0,y,width:w,height:rowH,fill:'transparent'},s);hit(hr,n,()=>[['kgCO2e/kWh',v.toFixed(2),fill],['vs average',(v>AVG?'+':'')+(v-AVG).toFixed(2),'']]);});
+    const ax=x(AVG);el('line',{x1:ax,x2:ax,y1:pt-4,y2:H-20,stroke:P.ref,'stroke-width':1.5,'stroke-dasharray':'4 3'},s);
+    const chipTxt='Org avg 0.29';const cw=chipTxt.length*6.3+14;const g=el('g',{},s);el('rect',{x:Math.min(ax-cw/2,w-cw),y:0,width:cw,height:20,rx:6,fill:o==='c'?P.ref:cssv('--chip')},g);
+    el('text',{x:Math.min(ax,w-cw/2),y:14,'text-anchor':'middle','font-size':11,'font-weight':500,fill:o==='c'?onFill(P.ref):cssv('--chipText'),text:chipTxt},g);
+  };REG.push(draw);
+}
+
+// ---------- pathway ----------
+function pathway(board,o,P){
+  const k=card(board,'span6','Pathway to 2030','Total tCO2e by financial year, actual against the −42% target',()=>({head:['Year','Actual','Target'],rows:YEARS.map((yr,i)=>[yr,ACTUAL[i]!=null?fmt(ACTUAL[i]):'–',fmt(TARGET[i])])}));
+  legend(k.body,[['Actual',o==='a'?cssv('--ink'):P.hl,o==='c'?null:'ln'],['Target',P.ref,'dash']],k.chart);
+  const draw=()=>{const H=250,pl=44,pb=24,pt=14;const [s,w]=svgFor(k.chart,H);const pw=w-pl-10,ph=H-pb-pt,base=pt+ph;const max=14000;const y=v=>base-v/max*ph;const band=pw/YEARS.length;const cx=i=>pl+band*i+band/2;
+    const ink=cssv('--ink'),ink2=cssv('--ink2'),grid=cssv('--grid'),axis=cssv('--axis'),surf=cssv('--surface');
+    [0,3500,7000,10500,14000].forEach(t=>{if(o!=='c'||t%7000===0){if(o!=='c')el('line',{x1:pl,x2:w,y1:y(t)+.5,y2:y(t)+.5,stroke:t===0?axis:grid},s);el('text',{x:pl-8,y:y(t)+4,'text-anchor':'end','font-size':11,fill:ink2,text:kfmt(t)},s);}});
+    YEARS.forEach((yr,i)=>{if(w<520&&i%2)return;el('text',{x:cx(i),y:H-6,'text-anchor':'middle','font-size':11,fill:ink2,text:yr},s);});
+    const tpath='M'+TARGET.map((t,i)=>cx(i)+','+y(t)).join('L');
+    if(o==='c'){const pitch=ph/40,u=max/40,bw=Math.min(24,band*0.5);
+      YEARS.forEach((yr,i)=>{const x=cx(i)-bw/2;const on=ACTUAL[i]!=null?Math.round(ACTUAL[i]/u):0;for(let j=0;j<40;j++){if(ACTUAL[i]==null&&j>=Math.round(TARGET[i]/u))break;el('rect',{x,y:base-(j+1)*pitch+1,width:bw,height:pitch-2,rx:1.5,fill:j<on?(i===6?P.s[0]:P.hl):P.track},s);}});
+      el('path',{d:tpath,fill:'none',stroke:P.ref,'stroke-width':2,'stroke-dasharray':'5 4','stroke-linecap':'round'},s);}
+    else{const apath='M'+ACTUAL.map((t,i)=>cx(i)+','+y(t)).join('L');
+      if(o==='b')el('path',{d:apath+`L${cx(6)},${base}L${cx(0)},${base}Z`,fill:P.track},s);
+      if(o==='a'){const gap=`M${cx(6)},${y(ACTUAL[6])}L${cx(6)},${y(TARGET[6])}`;el('path',{d:gap,stroke:P.hl,'stroke-width':2,'stroke-linecap':'round'},s);}
+      el('path',{d:tpath,fill:'none',stroke:P.ref,'stroke-width':1.5,'stroke-dasharray':'5 4',opacity:o==='a'?.55:1},s);
+      el('path',{d:apath,fill:'none',stroke:o==='a'?ink:P.hl,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+      ACTUAL.forEach((t,i)=>{if(i===6)el('circle',{cx:cx(i),cy:y(t),r:4.5,fill:o==='a'?P.hl:P.hl,stroke:surf,'stroke-width':2},s);});}
+    // gap label
+    const gx=cx(6),gtxt='Gap '+fmt(ACTUAL[6]-TARGET[6])+' t';el('text',{x:gx+12,y:(y(ACTUAL[6])+y(TARGET[6]))/2+4,'font-size':11,'font-weight':500,fill:ink,text:gtxt},s);
+    // crosshair
+    const ch=el('line',{x1:0,x2:0,y1:pt,y2:base,stroke:axis,'stroke-width':1,opacity:0},s);
+    YEARS.forEach((yr,i)=>{const r=el('rect',{x:pl+band*i,y:pt,width:band,height:ph,fill:'transparent'},s);
+      hit(r,yr,()=>[['Actual',ACTUAL[i]!=null?fmt(ACTUAL[i]):'–',o==='a'?ink:P.hl],['Target',fmt(TARGET[i]),P.ref]],()=>{if(o!=='c'){ch.setAttribute('x1',cx(i));ch.setAttribute('x2',cx(i));ch.setAttribute('opacity',1);}},()=>ch.setAttribute('opacity',0));});
+  };REG.push(draw);
+}
+
+// ---------- heatmap ----------
+function heat(board,o,P){
+  const k=card(board,'span8','Emissions by site and month','tCO2e · stronger colour means more',()=>({head:['Site',...M],rows:SITES.map(([n],r)=>[n,...HEAT[r].map(v=>String(v))])}));
+  const bins=[60,100,150,220];const binOf=v=>v<bins[0]?0:v<bins[1]?1:v<bins[2]?2:v<bins[3]?3:4;
+  const draw=()=>{const labW=Math.min(150,k.chart.clientWidth*0.3),pt=4;const W=Math.max(300,k.chart.clientWidth);const cw=(W-labW)/12,chh=Math.min(26,cw*0.9),gap=2;const H=pt+SITES.length*chh+22;
+    const [s]=svgFor(k.chart,H);const ink=cssv('--ink'),ink2=cssv('--ink2'),surf=cssv('--surface');
+    SITES.forEach(([n],r)=>{const y=pt+r*chh;el('text',{x:0,y:y+chh/2+4,'font-size':12,fill:ink,text:n},s);
+      HEAT[r].forEach((v,c)=>{const x=labW+c*cw;const fill=P.seq[binOf(v)];let node;
+        if(o==='c'){const rad=Math.min(cw,chh)/2-2.5;node=el('circle',{cx:x+cw/2,cy:y+chh/2,r:rad,fill},s);}
+        else node=el('rect',{x:x+gap/2,y:y+gap/2,width:cw-gap,height:chh-gap,rx:3,fill},s);
+        hit(node,n+' · '+M[c],()=>[['tCO2e',String(v),fill]]);});});
+    M.forEach((m,c)=>{if(cw<26&&c%2)return;el('text',{x:labW+c*cw+cw/2,y:H-6,'text-anchor':'middle','font-size':10.5,fill:ink2,text:m},s);});
+  };REG.push(draw);
+  // scale legend
+  const lg=h('div','legend');lg.style.marginTop='10px';const labels=['<60','60–99','100–149','150–219','220+'];
+  REG.push(()=>{lg.textContent='';P.seq.forEach((c,i)=>{const sp=h('span',null,lg);const ii=h('i',null,sp);ii.style.background=c;if(o==='c')ii.style.borderRadius='50%';sp.appendChild(document.createTextNode(labels[i]));});});
+  k.body.appendChild(lg);
+}
+
+// ---------- palette card ----------
+function paletteCard(board,o,P){
+  const k=card(board,'span4','Palette and checks',mode()==='dark'?'Dark values':'Light values');
+  const draw=()=>{k.chart.textContent='';k.c.querySelector('.sub').textContent=mode()==='dark'?'Dark values (on #121419)':'Light values (on #FFFFFF)';
+    const wrap=h('div','palette',k.chart);
+    const grp=(label,arr)=>{const g=h('div','pgroup',wrap);h('div','pl',g,label);const sw=h('div','sw',g);arr.forEach(([c,t])=>{const d=h('div',null,sw);const i=h('i',null,d);i.style.background=c;d.appendChild(document.createTextNode(t||c.toUpperCase()));});};
+    grp('Scope 1 · 2 · 3',P.s.map(c=>[c]));
+    if(o==='a')grp('Highlight · context · reference',[[P.hl],[P.ctx],[P.ref]]);
+    if(o==='b')grp('Slots 4 · 5 · 6',P.cat.slice(3).map(c=>[c]));
+    if(o==='c')grp('Reference (lilac) · context',[[P.ref],[P.ctx]]);
+    const ch=h('div','check',k.chart);CHECKS[o].forEach(([a,b])=>{const sp=h('span',null,ch);h('em',null,sp,a);sp.appendChild(document.createTextNode(b));});
+  };REG.push(draw);
+}
+
+// ---------- build ----------
+let REG=[];
+function build(){
+  REG=[];const m=mode();
+  document.querySelectorAll('[data-board]').forEach(b=>{b.textContent='';const o=b.getAttribute('data-board');const P=PAL[o][m];
+    kpis(b,o,P);scopes(b,o,P);sources(b,o,P);hotspot(b,o,P);pathway(b,o,P);heat(b,o,P);paletteCard(b,o,P);});
+  REG.forEach(f=>f());
+}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>REG.forEach(f=>f()),120);});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',build);
+document.querySelectorAll('.seg button').forEach(btn=>btn.addEventListener('click',()=>{const t=btn.getAttribute('data-t');
+  if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));if(t==='system')build();}));
+new MutationObserver(()=>build()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>REG.forEach(f=>f()));
+build();
+})();
+</script>
