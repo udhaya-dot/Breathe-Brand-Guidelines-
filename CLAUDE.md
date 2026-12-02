@@ -35,8 +35,8 @@ A brand guidelines site for Breathe ESG, built as a 1:1 copy of Joisti's frame a
 ## Decisions
 - No AI-mode toggle; AI content is served as markdown files plus a "For AI" row on the Introduction.
 - No "Made in" badge.
-- Mosaic only on the cover and the Graphics header; other headers are solid brand colours.
-- 15 pages (Joisti's 13 adapted plus Products & naming, Data visualisation, Presentations, Social media, Made with AI; Imagery and Layout removed by the owner on 2026-11-28, Applications on 2026-12-02). Phase 2: Co-branding, Claims & proof.
+- Every page header is a solid brand colour (the Logo page uses the mark gradient). The mosaic lives in the cover and in the Visual identity video, never in a header.
+- 12 pages: Introduction, Strategy, Products & naming, Logo, Colour, Typography, Visual identity, Iconography, Data visualisation, Language, Presentations, Resources. Removed by the owner: Imagery and Layout (2026-11-28); Applications, Motion, Social media and Made with AI (2026-12-02). The old addresses /graphics, /motion, /social-media and /made-with-ai are small forwarding pages (`components/Forward.tsx`), never in the sidebar or search. The motion system itself (easing, reveals, `useInView`) stays. Phase 2: Co-branding, Claims & proof.
 - British spelling, sentence case. INARA always in capitals.
 - Interface icons (Untitled UI, from the Breathe UI kit) are downloadable one SVG at a time; never as a full-set zip (licence).
 
@@ -65,6 +65,11 @@ The cover is an animated grid drawn on a canvas. **Its motion is exempt from the
 - Built 1:1 with Figma 1898:788 (light) / 1898:1135 (dark) from `docs/data-visualisation-page-spec.md`. Charts are plain SVG in `components/DataViz.tsx` (no chart library); copy and data in `content/data-visualisation.ts`; tokens in `lib/dataviz.ts` (also generates `public/files/dataviz/` in prebuild/predev via `scripts/generate-dataviz-files.ts`).
 - The only page with dark mode: its Light | Dark switch sets `data-theme="dark"` on `<html>` and removes it on leave (effect cleanup, pagehide). Always starts light, never saved. No other page may read or set `data-theme`.
 - Every chart animates once on scroll (`dv-` keyframes in globals.css, Arrive); switching mode never replays it; reduced motion shows the final state.
+
+## Visual identity (was Graphics)
+- Built from `docs/visual-identity-page-spec.md` (Figma 2122:790) in `components/VisualIdentity.tsx`; content in `content/visual-identity.ts`. `/graphics` is a small page that forwards to `/visual-identity` (meta refresh + canonical).
+- "The mosaic" is the first section (title row + the mosaic video `public/files/visual-identity/mosaic.mp4` as its showcase); art direction tiles drawn from `docs/visual-identity-tiles.json`, animated as one story (`vi-` keyframes) that loops: play ~3.7s, hold 2.5s, fade out, replay (owner's decision, like the cover). It only replays while visible; reduced motion shows the final picture.
+- Gallery: drop square images in `public/files/visual-identity/posts/` (01-…, 02-… sets the order; alt text from the file name) and rebuild. `scripts/generate-posts.ts` writes `content/visual-identity-posts.json` (git-ignored) in predev/prebuild.
 
 ## Waiting on assets (placeholders today)
 Cover image, final palette, photos, icon artwork, deck template, social kit, contact for the Contact section.

@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prebuild": "tsx scripts/generate-md.ts && tsx scripts/generate-dataviz-files.ts",
-    "predev": "tsx scripts/generate-md.ts && tsx scripts/generate-dataviz-files.ts"
+    "prebuild": "tsx scripts/generate-posts.ts && tsx scripts/generate-md.ts && tsx scripts/generate-dataviz-files.ts",
+    "predev": "tsx scripts/generate-posts.ts && tsx scripts/generate-md.ts && tsx scripts/generate-dataviz-files.ts"
   },
   "dependencies": {
     "geist": "1.4.2",

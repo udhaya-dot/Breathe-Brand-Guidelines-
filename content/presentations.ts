@@ -60,7 +60,7 @@ const page: Page = {
     {
       id: 'template',
       title: 'Template',
-      text: 'The Breathe deck template will live here, for Google Slides, PowerPoint and Figma. Until it is published, ask an AI to build decks from Made with AI, which follows the rules on this page.',
+      text: 'The Breathe deck template will live here, for Google Slides, PowerPoint and Figma. Until it is published, give an AI the brand file (/brand.md) and ask it to build the deck; it follows the rules on this page.',
       blocks: [{ type: 'downloads', files: [{ name: 'Breathe deck template', kind: 'Google Slides, PowerPoint', note: 'Coming soon' }] }],
     },
   ],

@@ -5,19 +5,16 @@ import products from './products';
 import logo from './logo';
 import color from './color';
 import typography from './typography';
-import graphics from './graphics';
+import visualIdentity from './visual-identity';
 import iconography from './iconography';
 import dataVis from './data-visualisation';
-import motion from './motion';
 import language from './language';
 import presentations from './presentations';
-import social from './social-media';
-import ai from './made-with-ai';
 import resources from './resources';
 
 export const PAGES: Page[] = [
-  introduction, strategy, products, logo, color, typography, graphics, iconography,
-  dataVis, motion, language, presentations, social, ai, resources,
+  introduction, strategy, products, logo, color, typography, visualIdentity, iconography,
+  dataVis, language, presentations, resources,
 ];
 
 export const getPage = (slug: string) => PAGES.find((p) => p.slug === slug);

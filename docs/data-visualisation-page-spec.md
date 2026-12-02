@@ -155,7 +155,7 @@ The brand page charts are **not interactive** (no hover tooltips); the motion is
   9. Files and tokens
 
   The scroll spy works as on other pages.
-- **Pager**: previous Iconography, next Motion.
+- **Pager**: previous Iconography, next Language (Motion, Layout and Applications were removed).
 
 ---
 

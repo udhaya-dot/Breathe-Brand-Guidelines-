@@ -42,12 +42,9 @@ export type Block =
   | { type: 'clearspace' }
   | { type: 'mosaic'; tone: 'mint' | 'sky' | 'mixed' | 'night'; label?: string; height?: number }
   | { type: 'patterns' }
-  | { type: 'curve'; curves: { name: string; value: string; use: string }[]; durations: { name: string; ms: number; use: string }[] }
-  | { type: 'motion-demos' }
   | { type: 'voice'; traits: { name: string; summary: string; are: string[]; areNot: string[] }[] }
   | { type: 'examples'; items: { text: string; rule: string; explain: string }[] }
   | { type: 'downloads'; files: { name: string; kind: string; href?: string; note?: string }[] }
-  | { type: 'prompts'; items: { title: string; when: string; prompt: string }[] }
   | { type: 'brand-icons' }
   | { type: 'icon-construction' }
   | { type: 'icon-principles'; items: { icon: string; text: string }[] }
@@ -62,12 +59,13 @@ export type Block =
   | { type: 'dv-where' }
   | { type: 'dv-interaction' }
   | { type: 'dv-files' }
+  | { type: 'vi-video'; src: string; poster: string }
+  | { type: 'vi-art'; steps: { name: string; text: string }[] }
+  | { type: 'vi-gallery'; posts: { src: string; alt: string }[]; empty: string }
   | { type: 'stats'; items: { value: string; label: string; source: string }[] }
   | { type: 'naming'; items: { name: string; what: string; write: string; never: string }[] }
   | { type: 'slides' }
-  | { type: 'social' }
   | { type: 'signature' }
-  | { type: 'ai-file' }
   | { type: 'grid-demo' };
 
 export type Section = {

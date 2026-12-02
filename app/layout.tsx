@@ -9,7 +9,7 @@ import { SITE } from '@/lib/brand';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: 'Breathe ESG brand guidelines',
-  description: 'How the Breathe ESG brand looks, sounds and writes: logo, colour, type, graphics, language, decks and AI prompts.',
+  description: 'How the Breathe ESG brand looks, sounds and writes: logo, colour, type, visual identity, data visualisation, language and decks.',
   openGraph: { title: 'Breathe ESG brand guidelines', description: 'How the Breathe ESG brand looks, sounds and writes.', siteName: 'Breathe ESG' },
   alternates: { types: { 'text/markdown': '/brand.md' } },
 };

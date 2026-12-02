@@ -65,21 +65,12 @@ function block(b: Block): string {
       return `${b.label ?? 'Mosaic'} squares: ${MOSAIC[b.tone].join(', ')}.`;
     case 'patterns':
       return 'Patterns: pixel stripes, steps and data bars built from mosaic squares, in one family per pattern.';
-    case 'curve':
-      return [
-        ...b.curves.map((c) => `- ${c.name}: \`${c.value}\`. ${c.use}.`),
-        ...b.durations.map((d) => `- ${d.name}: ${d.ms}ms. ${d.use}.`),
-      ].join('\n');
-    case 'motion-demos':
-      return 'Moves: section reveal (rise 32px and fade), tile build (rise 28px, scale from 0.94, 70ms stagger), curtain wipe (left to right, 0.8s), headline line reveal (lines slide up from a mask, 90ms apart), mosaic build (squares fade in at random over 1s), INARA steps (checklist items appear one by one, 300ms apart).';
     case 'voice':
       return b.traits.map((t) => `- **${t.name}.** ${t.summary}\n  - We are: ${t.are.join(', ')}\n  - We are not: ${t.areNot.join(', ')}`).join('\n');
     case 'examples':
       return b.items.map((e) => `- "${e.text}" (${e.rule}: ${e.explain})`).join('\n');
     case 'downloads':
       return b.files.map((f) => `- **${f.name}** (${f.kind}): ${f.href ? abs(f.href) : f.note ?? 'not yet available'}`).join('\n');
-    case 'prompts':
-      return b.items.map((p) => `**${p.title}** (${p.when})\n\n\`\`\`\n${p.prompt}\n\`\`\``).join('\n\n');
     case 'brand-icons':
       return (
         `Brand icons (Breathe's own, isometric, 64 × 64, one 1px line gradient #5BD302 → #53D0E9, lilac #B566FE at 20–30% on shaded faces). One meaning per icon. All icons: ${abs('/files/icons/breathe-brand-icons-svg.zip')} (SVG zip), ${abs('/files/icons/breathe-brand-icons-png.zip')} (PNG zip).\n\n` +
@@ -106,6 +97,13 @@ function block(b: Block): string {
     case 'dv-interaction':
     case 'dv-files':
       return ''; // the section's ai text carries the rules
+    case 'vi-video':
+    case 'vi-art':
+      return '';
+    case 'vi-gallery':
+      return b.posts.length
+        ? `Gallery: ${b.posts.length} LinkedIn post${b.posts.length === 1 ? '' : 's'} made with this system, all square (1080 × 1080). See them on the page.`
+        : 'Gallery: LinkedIn posts made with this system will appear here (square, 1080 × 1080).';
     case 'dv-categories':
       return b.cards.map((c) => `- **${c.title}.** ${c.text}`).join('\n');
     case 'stats':
@@ -114,12 +112,8 @@ function block(b: Block): string {
       return b.items.map((n) => `- **${n.name}**: ${n.what} Write: ${n.write} Never: ${n.never}.`).join('\n');
     case 'slides':
       return 'Slide types: Cover, Section divider, Statement, Content, Data, Quote, Logo wall, Closing.';
-    case 'social':
-      return 'Post types: Statement (type on Paper or Mint), Stat (one big number with source), Mosaic (message panel on a mosaic field), Product (cropped screen on Fog), Quote (customer or speaker, portrait on gradient shape), Event (Breathe Zero, Night ground). Sizes: 1080×1080 or 1080×1350.';
     case 'signature':
       return 'Email signature: name (Geist Medium 14px Ink), role (Geist Mono 12px Stone), Breathe ESG, website link. No images, quotes or banners.';
-    case 'ai-file':
-      return `Brand file: ${SITE.url}/brand.md. Per page: add .md to any page address. Index: ${SITE.url}/llms.txt.`;
     case 'grid-demo':
       return '';
   }
@@ -185,7 +179,7 @@ ${PAGES.map((p) => `- [${p.title}](${SITE.url}/${p.slug}): ${p.description} Mark
 export function llmsTxt(): string {
   return `# Breathe ESG brand guidelines
 
-> How the Breathe ESG brand looks, sounds and writes: strategy, naming, logo, colour, typography, graphics, iconography, data visualisation, motion, language, presentations, social media and AI prompts.
+> How the Breathe ESG brand looks, sounds and writes: strategy, naming, logo, colour, typography, visual identity, iconography, data visualisation, language and presentations.
 
 The complete guide in one file, for AI tools: ${SITE.url}/brand.md
 

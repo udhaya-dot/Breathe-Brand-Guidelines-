@@ -50,7 +50,7 @@ const page: Page = {
     {
       id: 'about-this-guide',
       title: 'About this guide',
-      text: 'This guide shows how Breathe ESG looks, sounds and behaves. Use it whenever you make something in our name: a deck, a LinkedIn post, a one-pager, an event banner or a page on the website.\n\nNew to the team? Read Strategy, Language and Graphics first. They are the quickest way to feel the brand.',
+      text: 'This guide shows how Breathe ESG looks, sounds and behaves. Use it whenever you make something in our name: a deck, a LinkedIn post, a one-pager, an event banner or a page on the website.\n\nNew to the team? Read Strategy, Language and Visual identity first. They are the quickest way to feel the brand.',
     },
     {
       id: 'contact',
@@ -61,7 +61,7 @@ const page: Page = {
       id: 'for-ai',
       title: 'For AI',
       nav: false,
-      text: `Designing with AI? Give it this guide’s brand file: ${SITE.url}/brand.md. It holds every rule and links to every file. Made with AI has ready prompts for decks, posts and one-pagers.`,
+      text: `Designing with AI? Give it this guide’s brand file: ${SITE.url}/brand.md. It holds every rule and links to every file, so decks, posts and one-pagers come out on brand.`,
     },
   ],
 };

@@ -5,6 +5,7 @@ import { COLORS, EASE, SITE } from '@/lib/brand';
 import { contrast, grade, hexToRgb, isDark } from '@/lib/contrast';
 import Mosaic from './Mosaic';
 import Gradients from './GradientBlocks';
+import { ArtDirection, Gallery, MosaicVideo } from './VisualIdentity';
 import { DvCategories, DvColourJobs, DvExamples, DvFiles, DvInteraction, DvPrinciples, DvStructures, DvWhere } from './DataViz';
 import { BrandIcons, IconConstruction, IconPrinciples, IconSizes, IconUsage, InterfaceIcons } from './IconBlocks';
 import { LogoClearspace, LogoConstruction, LogoMisuse, LogoVersions } from './LogoBlocks';
@@ -190,10 +191,6 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       );
     case 'patterns':
       return <Patterns />;
-    case 'curve':
-      return <Curves curves={b.curves} durations={b.durations} />;
-    case 'motion-demos':
-      return <MotionDemos />;
     case 'voice':
       return <Voice traits={b.traits} />;
     case 'examples':
@@ -211,8 +208,6 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       );
     case 'downloads':
       return <Downloads files={b.files} />;
-    case 'prompts':
-      return <Prompts items={b.items} />;
     case 'brand-icons':
       return <BrandIcons />;
     case 'icon-construction':
@@ -241,6 +236,12 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       return <DvInteraction />;
     case 'dv-files':
       return <DvFiles />;
+    case 'vi-video':
+      return <MosaicVideo src={b.src} poster={b.poster} />;
+    case 'vi-art':
+      return <ArtDirection steps={b.steps} />;
+    case 'vi-gallery':
+      return <Gallery posts={b.posts} empty={b.empty} />;
     case 'stats':
       return (
         <div className="tile-grid" style={{ gridTemplateColumns: `repeat(${b.items.length}, 1fr)` }}>
@@ -268,12 +269,8 @@ export default function BlockView({ b, sid }: { b: Block; sid: string }) {
       );
     case 'slides':
       return <Slides />;
-    case 'social':
-      return <Social />;
     case 'signature':
       return <Signature />;
-    case 'ai-file':
-      return <AiFile />;
     case 'grid-demo':
       return <GridDemo />;
   }
@@ -342,122 +339,6 @@ function Patterns() {
   return <div className="bento">{stripes('mint', 'p1')}{stripes('sky', 'p2')}{stripes('night', 'p3')}</div>;
 }
 
-function Curves({ curves, durations }: Omit<Extract<Block, { type: 'curve' }>, 'type'>) {
-  const [flash, setFlash] = useFlash();
-  const pts = (v: string) => v.replace('cubic-bezier', '').match(/-?\d*\.?\d+/g)!.map(Number);
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div className="bento cols-2">
-        {curves.map((c) => {
-          const [x1, y1, x2, y2] = pts(c.value);
-          const P = (x: number, y: number) => `${20 + x * 260},${280 - y * 260}`;
-          return (
-            <div key={c.name} className="surface" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 21, letterSpacing: '-0.03em' }}>{c.name}</span>
-                <span style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{c.use}</span>
-              </div>
-              <svg viewBox="0 0 300 300" style={{ width: '100%', maxHeight: 280 }}>
-                <rect x="20" y="20" width="260" height="260" fill="none" stroke="rgba(17,17,17,.08)" />
-                <line x1={20} y1={280} x2={20 + x1 * 260} y2={280 - y1 * 260} stroke="rgba(17,17,17,.25)" strokeDasharray="3 3" />
-                <line x1={280} y1={20} x2={20 + x2 * 260} y2={280 - y2 * 260} stroke="rgba(17,17,17,.25)" strokeDasharray="3 3" />
-                <path d={`M${P(0, 0)} C${P(x1, y1)} ${P(x2, y2)} ${P(1, 1)}`} fill="none" stroke={COLORS.ink.hex} strokeWidth="2" />
-                <circle cx={20 + x1 * 260} cy={280 - y1 * 260} r="4" fill={COLORS.leaf.hex} stroke={COLORS.ink.hex} />
-                <circle cx={20 + x2 * 260} cy={280 - y2 * 260} r="4" fill={COLORS.leaf.hex} stroke={COLORS.ink.hex} />
-              </svg>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {[['CSS', c.value], ['Figma', c.value.replace('cubic-bezier', '').replace(/[()\s]/g, '')], ['After Effects', `Out ${Math.round((1 - x2) * 100)}% / In ${Math.round(x1 * 100)}%`]].map(([k, v]) => (
-                  <button key={k} className="btn-ghost" style={{ background: 'var(--canvas)' }} onClick={() => { copy(v); setFlash(c.name + k); }}>{flash === c.name + k ? 'Copied' : `Copy for ${k}`}</button>
-                ))}
-              </div>
-              <code className="mono" style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{c.value}</code>
-            </div>
-          );
-        })}
-      </div>
-      <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-        {durations.map((d) => <Duration key={d.name} {...d} />)}
-      </div>
-    </div>
-  );
-}
-
-function Duration({ name, ms, use }: { name: string; ms: number; use: string }) {
-  const [go, set] = useState(false);
-  return (
-    <button className="tile surface" style={{ padding: 20, textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 18 }} onMouseEnter={() => set(true)} onMouseLeave={() => set(false)} onClick={() => set(!go)}>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ fontSize: 17 }}>{name}</span><span className="mono" style={{ fontSize: 13, color: 'var(--ink-3)' }}>{ms}ms</span></div>
-      <div style={{ height: 28, background: 'var(--canvas)', borderRadius: 6, position: 'relative' }}>
-        <span style={{ position: 'absolute', top: 4, left: go ? 'calc(100% - 24px)' : 4, width: 20, height: 20, borderRadius: 4, background: COLORS.leaf.hex, transition: `left ${ms}ms ${EASE.arrive}` }} />
-      </div>
-      <span style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{use}. Hover to play.</span>
-    </button>
-  );
-}
-
-function MotionDemos() {
-  const [k, setK] = useState(0);
-  const demos = [
-    { name: 'Mosaic build', el: <div style={{ position: 'absolute', inset: 0 }}><Mosaic key={k} tone="mint" seed={'m' + k} cols={14} rows={10} /></div>, bg: '#EEF3F3' },
-    { name: 'Tile build', el: <TileBuild key={k} />, bg: '#fff' },
-    { name: 'Line reveal', el: <LineDemo key={k} />, bg: COLORS.mint.hex },
-    { name: 'INARA steps', el: <InaraSteps key={k} />, bg: COLORS.night.hex },
-    { name: 'Curtain', el: <Curtain key={k} />, bg: '#fff' },
-    { name: 'Night mosaic', el: <div style={{ position: 'absolute', inset: 0 }}><Mosaic key={k} tone="night" seed={'n' + k} cols={14} rows={10} /></div>, bg: COLORS.night.hex },
-  ];
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <button className="btn-ghost" style={{ alignSelf: 'flex-end' }} onClick={() => setK(k + 1)}>↻ Replay</button>
-      <div className="bento">
-        {demos.map((d) => (
-          <div key={d.name} className="slot" style={{ aspectRatio: '1', background: d.bg, color: d.bg === COLORS.night.hex ? '#fff' : 'var(--ink)' }}>
-            {d.el}
-            <span className="slot-label">{d.name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function TileBuild() {
-  return (
-    <div style={{ position: 'absolute', inset: 24, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, paddingBottom: 28 }}>
-      {Array.from({ length: 9 }).map((_, i) => (
-        <span key={i} style={{ background: [COLORS.mint.hex, COLORS.ice.hex, COLORS.mist.hex][i % 3], borderRadius: 6, animation: `g-tile-in .6s ${EASE.arrive} backwards`, animationDelay: `${i * 70 + 80}ms` }} />
-      ))}
-    </div>
-  );
-}
-
-function LineDemo() {
-  return (
-    <div style={{ position: 'absolute', inset: 24, fontSize: 'clamp(22px, 2.4vw, 34px)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.05, color: COLORS.ink.hex }}>
-      {['Every number', 'has a source.'].map((l, i) => (
-        <span key={l} className="g-word" style={{ display: 'block' }}><span className="g-word-in" style={{ animation: `g-line-up 1s ${EASE.glide} forwards`, animationDelay: `${i * 90 + 200}ms` }}>{l}</span></span>
-      ))}
-    </div>
-  );
-}
-
-function InaraSteps() {
-  const steps = ['Collecting activity data', 'Applying emission factors', 'Calculating Scope 1, 2 and 3', 'Finding hotspots'];
-  return (
-    <div className="mono" style={{ position: 'absolute', inset: 24, display: 'flex', flexDirection: 'column', gap: 10, fontSize: 12.5 }}>
-      <span style={{ opacity: 0.6, animation: `fade .4s ${EASE.arrive} backwards` }}>INARA</span>
-      {steps.map((s, i) => (
-        <span key={s} style={{ display: 'flex', gap: 8, alignItems: 'center', animation: `g-tile-content-in .5s ${EASE.arrive} backwards`, animationDelay: `${300 + i * 300}ms` }}>
-          <span style={{ color: COLORS.leaf.hex }}>✓</span>{s}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function Curtain() {
-  return <div style={{ position: 'absolute', inset: 24, bottom: 52, background: COLORS.ice.hex, borderRadius: 'var(--r)', animation: `g-curtain .8s ${EASE.arrive} backwards`, animationDelay: '150ms' }} />;
-}
-
 function Voice({ traits }: { traits: Extract<Block, { type: 'voice' }>['traits'] }) {
   const [i, setI] = useState(0);
   const t = traits[i];
@@ -501,45 +382,6 @@ function Downloads({ files }: { files: Extract<Block, { type: 'downloads' }>['fi
   );
 }
 
-function Prompts({ items }: { items: Extract<Block, { type: 'prompts' }>['items'] }) {
-  const [flash, setFlash] = useFlash();
-  return (
-    <div className="tile-grid" style={{ gridTemplateColumns: items.length > 2 ? 'repeat(2, 1fr)' : `repeat(${items.length}, 1fr)` }}>
-      {items.map((p) => (
-        <div key={p.title} className="tile surface" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-            <div><div style={{ fontSize: 19, letterSpacing: '-0.025em' }}>{p.title}</div><div style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{p.when}</div></div>
-            <button className="btn-pill" onClick={() => { copy(p.prompt); setFlash(p.title); }}>{flash === p.title ? 'Copied' : 'Copy'}</button>
-          </div>
-          <p className="mono" style={{ margin: 0, fontSize: 12.5, lineHeight: 1.6, color: 'var(--ink-2)', background: 'var(--canvas)', borderRadius: 6, padding: 14, whiteSpace: 'pre-wrap' }}>{p.prompt}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function AiFile() {
-  const [flash, setFlash] = useFlash();
-  const url = `${SITE.url}/brand.md`;
-  return (
-    <div className="slot" style={{ background: COLORS.night.hex, color: '#fff', padding: 20, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 20, minHeight: 220 }}>
-      <div style={{ position: 'absolute', inset: 0, opacity: 0.5 }}><Mosaic tone="night" seed="aifile" cols={30} rows={7} /></div>
-      <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
-        <div>
-          <div className="mono" style={{ fontSize: 12, opacity: 0.6, letterSpacing: '0.04em' }}>BRAND FILE FOR AI</div>
-          <div style={{ fontSize: 28, fontWeight: 300, letterSpacing: '-0.03em', marginTop: 8 }}>brand.md</div>
-        </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button className="btn-pill light" onClick={() => { copy(url); setFlash('link'); }}>{flash === 'link' ? 'Copied' : 'Copy link'}</button>
-          <button className="btn-pill light" onClick={async () => { try { const t = await (await fetch('/brand.md')).text(); copy(t); setFlash('file'); } catch { /* offline */ } }}>{flash === 'file' ? 'Copied' : 'Copy file'}</button>
-          <a className="btn-pill light" href="/brand.md" target="_blank" rel="noreferrer">Open ↗</a>
-        </div>
-      </div>
-      <code className="mono" style={{ position: 'relative', zIndex: 2, fontSize: 13, opacity: 0.75, marginTop: 'auto', overflowWrap: 'anywhere' }}>{url}</code>
-    </div>
-  );
-}
-
 function Slides() {
   const N = COLORS;
   const S = ({ bg, fg = N.ink.hex, children, name }: { bg: string; fg?: string; children: React.ReactNode; name: string }) => (
@@ -559,28 +401,6 @@ function Slides() {
       <S bg={N.fog.hex} name="6. Quote"><div style={{ ...h(16), maxWidth: '80%' }}>“Every emissions figure is easy to explain.”</div><div className="mono" style={{ fontSize: 9, color: N.stone.hex, position: 'absolute', bottom: '8%' }}>Name, role, company</div></S>
       <S bg="#fff" name="7. Logo wall"><div style={h(14)}>Trusted by 40+ enterprises</div><div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '6%', marginTop: '8%' }}>{Array.from({ length: 10 }).map((_, i) => <span key={i} style={{ height: 10, borderRadius: 2, background: '#D9D9D9' }} />)}</div></S>
       <S bg="#EEF3F3" name="8. Closing"><div style={{ position: 'absolute', inset: 0 }}><Mosaic tone="mixed" seed="s8" cols={24} rows={14} /></div><div style={{ position: 'relative', background: '#fff', borderRadius: 6, padding: '4%', width: '60%', ...h(16) }}>Book a demo<div className="mono" style={{ fontSize: 9, color: N.stone.hex, marginTop: 6 }}>breatheesg.com</div></div></S>
-    </div>
-  );
-}
-
-function Social() {
-  const N = COLORS;
-  const P = ({ bg, fg = N.ink.hex, name, ratio = '4/5', children }: { bg: string; fg?: string; name: string; ratio?: string; children: React.ReactNode }) => (
-    <div className="tile" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ aspectRatio: ratio, background: bg, color: fg, borderRadius: 'var(--r)', position: 'relative', overflow: 'hidden', padding: '7%', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)' }}>{children}</div>
-      <span style={{ fontSize: 13 }}>{name}</span>
-    </div>
-  );
-  const h: React.CSSProperties = { fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.05, fontSize: 'clamp(18px, 2vw, 28px)' };
-  const logo = (c: string) => <div style={{ position: 'absolute', left: '7%', bottom: '6%' }}><Lockup color={c} size={8} /></div>;
-  return (
-    <div className="tile-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-      <P bg={N.mint.hex} fg={N.ink.hex} name="Statement"><div style={h}>Spend less time chasing numbers.</div>{logo(N.ink.hex)}</P>
-      <P bg="#fff" name="Stat"><div style={{ fontSize: 'clamp(56px, 7vw, 96px)', fontWeight: 300, letterSpacing: '-0.05em', lineHeight: 1 }}>40+</div><div className="mono" style={{ fontSize: 11, color: N.stone.hex, marginTop: 8 }}>enterprises run sustainability on Breathe ESG</div>{logo(N.ink.hex)}</P>
-      <P bg="#EEF3F3" name="Mosaic"><div style={{ position: 'absolute', inset: 0 }}><Mosaic tone="mixed" seed="soc3" cols={12} rows={15} /></div><div style={{ position: 'relative', background: '#fff', borderRadius: 6, padding: '6%', ...h, fontSize: 'clamp(15px, 1.5vw, 20px)' }}>Sustainability should run on connected data.</div></P>
-      <P bg={N.fog.hex} name="Product"><div style={{ ...h, fontSize: 'clamp(15px, 1.5vw, 20px)' }}>Every answer shows its evidence.</div><div style={{ position: 'absolute', left: '12%', right: '-6%', bottom: '-4%', height: '58%', background: '#fff', borderRadius: 'var(--r)', boxShadow: '0 10px 30px -12px rgba(0,0,0,.25)' }} /></P>
-      <P bg={N.ice.hex} fg={N.ink.hex} name="Quote"><div style={{ width: '42%', aspectRatio: '1', borderRadius: '50%', background: N.sky.hex, opacity: 0.6 }} /><div style={{ ...h, fontSize: 'clamp(14px, 1.4vw, 19px)', marginTop: '8%' }}>“It gave us confidence.”</div><div className="mono" style={{ fontSize: 10, marginTop: 6, opacity: 0.7 }}>Name, role, company</div></P>
-      <P bg={N.night.hex} fg="#fff" name="Event"><div style={{ position: 'absolute', inset: 0, opacity: 0.6 }}><Mosaic tone="night" seed="soc6" cols={12} rows={15} /></div><div style={{ position: 'relative' }}><div className="mono" style={{ fontSize: 10, opacity: 0.6 }}>BREATHE ZERO</div><div style={{ ...h, marginTop: 8 }}>The CSO roundtable</div></div>{logo('#fff')}</P>
     </div>
   );
 }
